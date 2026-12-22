@@ -10,12 +10,14 @@ Nếu terminal đang ở `ingestion/`, chạy `cd ..` trước các lệnh bên 
 
 ### Kiểm tra đợt 507 ngày có sẵn trong repo
 
-Sau khi cài thư viện, chạy lệnh sau để kiểm tra các tệp của [đợt 20261222T212424_4fff9eb8](staging/20261222T212424_4fff9eb8/) và xem số dòng từng bảng. Lệnh này dùng dữ liệu đã tải cùng repo.
+Cài thư viện rồi kiểm tra [đợt 20261222T212424_4fff9eb8](staging/20261222T212424_4fff9eb8/) ngay trên máy. Lệnh `--resume` dùng các tệp đã tải cùng repo.
 
 ```powershell
 py -m pip install -r ingestion/requirements.txt
 py -m ingestion --resume 20261222T212424_4fff9eb8
 ```
+
+Pipeline kiểm tra SHA-256, đọc lại từng CSV theo ngày, kiểm tra STT, `batch_id`, `ingest_ts` và đối chiếu từng cảnh báo với `_audit.jsonl`. Sau đó pipeline tính lại tổng số dòng, số dòng từng ngày, giờ cao điểm, số mục giờ cao điểm và kết quả so sánh với proposal. Nếu manifest khác kết quả tính từ CSV, pipeline dừng trước khi nạp HDFS.
 
 Thêm `--hdfs` vào cuối lệnh thứ hai để nạp chính đợt này lên Bronze khi cụm HDFS đang chạy.
 
@@ -70,8 +72,26 @@ Mỗi đợt hoàn tất có ba CSV và hai tệp kiểm tra. Bảng dưới đ�
 - `_manifest.json` ghi nguồn, mã đợt, số dòng theo ngày, giờ cao điểm và SHA-256 của các tệp. Khi chạy đủ khoảng ngày của proposal, `proposal_match` cho biết từng bảng có khớp cả ba chỉ tiêu hay không.
 - `_audit.jsonl` ghi một dòng JSON cho từng mục cần rà soát, tra theo ngày, bảng và STT.
 
-Các CSV dùng UTF-8 BOM, giữ 14, 13 và 14 cột nguồn tương ứng, thêm `Ngày lịch`, `batch_id` và `ingest_ts`. Mốc đối chiếu lấy từ bảng 1 của proposal. Nếu Cảng vụ điều chỉnh lịch, pipeline báo chênh lệch và giữ dữ liệu vừa thu thập.
+Các CSV dùng UTF-8 BOM, giữ 14, 13 và 14 cột nguồn tương ứng, thêm `Ngày lịch`, `batch_id` và `ingest_ts`.
+
+## Vì sao số dòng chênh với proposal?
+
+Bảng 1 dùng số nhóm tính khi lập proposal, tổng cộng 115.546 mục. Nhóm chưa thu thập CSV ở thời điểm lập bảng. Hai đợt crawl ngày 22/12/2026 có cùng 115.636 dòng dữ liệu nguồn, cao hơn 30 mục tàu đến, 28 mục tàu rời và 32 mục di chuyển. Thiếu bản ghi gốc của mốc tính toán nên chưa thể quy 90 mục chênh lệch cho ngày hay hoạt động cụ thể. `proposal_match` báo mức khớp với mốc tham khảo. Kiểm tra toàn vẹn dựa trên tệp thực tế của đợt.
+
+## Ô trống, khóa trùng và kiểm tra lại nguồn
 
 Khóa kiểm tra trùng trong cùng ngày và cùng nhóm gồm hô hiệu (dùng tên tàu khi trống), giờ hoạt động, tuyến luồng và vị trí neo đậu. Với tàu di chuyển, khóa gồm cả vị trí đi và đến. `duplicate_of_stt` chỉ tới dòng đầu tiên trùng khóa. `missing_fields` liệt kê các ô trống, kể cả khi lịch không ghi tàu lai.
+
+- Đợt dùng chung đủ ba bảng trong 507 ngày. Có 72.967 dòng chứa ít nhất một ô trống. Các cột trống nhiều nhất là tàu lai (67.330), hô hiệu (35.828) và tuyến luồng (14.644). Một dòng có thể thiếu nhiều trường. Cả 115.636 dòng đều có ngày, tên tàu và giờ hoạt động hợp lệ.
+- Trong 183 dòng trùng khóa, 182 dòng thiếu hô hiệu. Khi dùng tên chung như `SA LAN TU HANH`, các hoạt động khác nhau có thể cùng khóa. Ví dụ, ở bảng tàu đến ngày 07/11/2025, STT 57 và 58 có DWT lần lượt là 1.493 và 1.350, đồng thời khác chiều dài và đại lý.
+- So với các dòng đứng trước trong cùng bảng và ngày, 13 dòng giống toàn bộ cột nguồn trừ STT, 170 dòng còn lại khác nội dung. Bronze giữ đủ các dòng. Nhóm xử lý Silver cần rà soát trước khi gộp hoặc loại bản ghi.
+
+Lệnh dưới đây đọc lại ngày đầu, ngày cuối, mọi ngày có cảnh báo trùng khóa hoặc sai giờ và một ngày mẫu cho từng cột trống của mỗi bảng. Lệnh truy cập website, so sánh từng dòng và báo bảng nào có khác biệt.
+
+```powershell
+py -m ingestion.validation.check_source ingestion/staging/20261222T212424_4fff9eb8
+```
+
+Lần kiểm tra ngày 22/12/2026 bao gồm 80 ngày, trong đó có đủ 72 ngày có cảnh báo trùng khóa. Cả 22.609 dòng và 28.994 ô trống trong mẫu khớp với website. Nếu quá trình tải bị gián đoạn, dùng `--resume` để lấy tiếp ngày còn thiếu. Khi đã xác nhận nguồn có lịch mới, dùng `--start YYYY-MM-DD` để nạp riêng ngày đó thành đợt mới.
 
 Chạy kiểm thử ngoại tuyến bằng `py -m unittest discover -s ingestion/tests -v`.

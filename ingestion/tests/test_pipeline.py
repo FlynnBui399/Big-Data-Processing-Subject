@@ -14,7 +14,8 @@ from lxml import html
 from ingestion.__main__ import run
 from ingestion.crawler.crawl_lich_tau import DATE_COLUMN, TABLES, ScheduleCrawler
 from ingestion.pipeline.collect import create_batch
-from ingestion.validation.audit import TIME_COLUMNS, verify_batch
+from ingestion.validation.audit import TIME_COLUMNS, file_hash, inspect_batch, verify_batch, write_batch
+from ingestion.validation.check_source import review_dates
 
 
 def sample(day):
@@ -42,6 +43,99 @@ class IngestionTests(unittest.TestCase):
 
     def save_day(self, day, tables):
         (self.work / f"{day}.json").write_text(json.dumps(tables), encoding="utf-8")
+
+    def finish_sample(self):
+        first = sample(self.start)
+        first["tau_den"].extend([
+            {**first["tau_den"][0], "STT": "2", "DWT": "1350"},
+            {**first["tau_den"][0], "STT": "3", "DWT": "1350"},
+        ])
+        self.save_day(self.start, first)
+        self.save_day(self.end, sample(self.end))
+        self.folder.mkdir()
+        write_batch(self.work, self.folder)
+        return self.folder / "_manifest.json"
+
+    def test_changed_manifest_rejected_before_hdfs(self):
+        path = self.finish_sample()
+        original = path.read_text(encoding="utf-8")
+        self.args.hdfs = "/bronze"
+        changes = [
+            ("tables", "tau_den", "rows", 1234),
+            ("tables", "tau_roi", "peak_count", 17),
+            ("tables", "tau_di_chuyen", "peak_hour", "23"),
+            ("daily_counts", str(self.start), "tau_den", 1),
+            ("daily_counts", str(self.end), "tau_den", True),
+            ("warnings", "missing_fields", 0),
+            ("proposal_match", {"tau_den": True}),
+        ]
+        for change in changes:
+            with self.subTest(change=change), patch("ingestion.__main__.publish") as publish:
+                manifest = json.loads(original)
+                section = manifest
+                for key in change[:-2]:
+                    section = section[key]
+                section[change[-2]] = change[-1]
+                path.write_text(json.dumps(manifest), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, change[0]):
+                    run(self.args)
+                publish.assert_not_called()
+
+    def test_same_key_can_describe_different_rows_or_an_exact_repeat(self):
+        self.finish_sample()
+        manifest, quality = inspect_batch(self.folder)
+        self.assertEqual(manifest["warnings"]["duplicate_of_stt"], 2)
+        self.assertEqual(quality["exact"], 1)
+        self.assertEqual(quality["same_key"], 1)
+        self.assertEqual(quality["no_call_sign"], 2)
+        self.assertEqual(quality["blanks"]["Hô hiệu"], 8)
+        self.assertEqual(manifest["tables"]["tau_den"]["rows"], 4)
+
+    def test_altered_audit_with_recomputed_hash_is_rejected(self):
+        path = self.finish_sample()
+        manifest = verify_batch(self.folder)
+        audit = self.folder / "_audit.jsonl"
+        events = audit.read_text(encoding="utf-8").splitlines()
+        audit.write_text("\n".join(events[1:]) + "\n", encoding="utf-8")
+        manifest["sha256"][audit.name] = file_hash(audit)
+        path.write_text(json.dumps(manifest), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "_audit.jsonl"):
+            verify_batch(self.folder)
+
+    def test_missing_day_rejected_even_if_hash_matches(self):
+        path = self.finish_sample()
+        manifest = verify_batch(self.folder)
+        csv_path = self.folder / "tau_roi.csv"
+        header, first, _ = csv_path.read_bytes().splitlines(keepends=True)
+        csv_path.write_bytes(header + first)
+        manifest["sha256"][csv_path.name] = file_hash(csv_path)
+        path.write_text(json.dumps(manifest), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, str(self.end)):
+            verify_batch(self.folder)
+
+    def test_wrong_metadata_with_recomputed_hash_is_rejected(self):
+        path = self.finish_sample()
+        manifest = verify_batch(self.folder)
+        csv_path = self.folder / "tau_roi.csv"
+        content = csv_path.read_bytes().replace(self.work.name.encode(), b"wrong_batch", 1)
+        csv_path.write_bytes(content)
+        manifest["sha256"][csv_path.name] = file_hash(csv_path)
+        path.write_text(json.dumps(manifest), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "batch_id"):
+            verify_batch(self.folder)
+
+    def test_review_includes_duplicate_days_and_one_sample_per_missing_column(self):
+        alerts = [
+            {"date": "2026-12-11", "table": "tau_den", "missing_fields": ["Hô hiệu"]},
+            {"date": "2026-12-12", "table": "tau_den", "missing_fields": ["Hô hiệu"]},
+            {"date": "2026-12-13", "table": "tau_roi", "missing_fields": ["Hô hiệu"]},
+            {"date": "2026-12-14", "table": "tau_roi", "duplicate_of_stt": "1"},
+        ]
+        (self.work / "_audit.jsonl").write_text(
+            "\n".join(json.dumps(event) for event in alerts), encoding="utf-8"
+        )
+        days = review_dates(self.work, {"start": "2026-12-10", "end": "2026-12-15"})
+        self.assertEqual(days, {"2026-12-10", "2026-12-11", "2026-12-13", "2026-12-14", "2026-12-15"})
 
     def test_wrong_caption_is_rejected_even_when_picker_matches(self):
         page = html.fromstring(

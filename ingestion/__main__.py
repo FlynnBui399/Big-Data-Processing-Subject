@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 
 from ingestion.hdfs_loader.bronze import DEFAULT_ROOT, publish
 from ingestion.pipeline.collect import STAGING, VIETNAM_TIME, collect, create_batch
-from ingestion.validation.audit import verify_batch, write_batch
+from ingestion.validation.audit import PROPOSAL_STATS, inspect_batch, write_batch
 
 
 def arguments():
@@ -44,7 +44,9 @@ def run(args):
     else:
         work = create_batch(args.start, args.end, staging)
     folder = staging / work.name
-    if not folder.is_dir():
+    if folder.is_dir():
+        manifest, quality = inspect_batch(folder)
+    else:
         if not (work / "batch.json").is_file():
             raise ValueError(f"Không tìm thấy đợt {work.name} trong {staging}.")
         collect(work)
@@ -53,13 +55,19 @@ def run(args):
             prepared = Path(temporary) / work.name
             prepared.mkdir()
             write_batch(work, prepared)
-            verify_batch(prepared)
+            manifest, quality = inspect_batch(prepared)
             prepared.rename(folder)
         shutil.rmtree(work)
 
-    manifest = verify_batch(folder)
+    print_summary(folder, manifest, quality)
+    if args.hdfs is not None:
+        print("Đang kiểm tra HDFS và nạp Bronze...", flush=True)
+        publish(folder, args.hdfs)
+
+
+def print_summary(folder, manifest, quality):
     total = sum(stats["rows"] for stats in manifest["tables"].values())
-    print(f"{len(manifest['daily_counts'])} ngày, tổng {total} dòng tại {folder}")
+    print(f"Đã kiểm tra đủ 3 bảng cho {len(manifest['daily_counts'])} ngày, tổng {total} dòng tại {folder}")
     for name, stats in manifest["tables"].items():
         peak = stats["peak_hour"]
         peak_text = f"{peak}h ({stats['peak_count']} dòng)" if peak else "thiếu giờ hợp lệ"
@@ -67,13 +75,34 @@ def run(args):
     if "proposal_match" in manifest:
         differences = [name for name, match in manifest["proposal_match"].items() if not match]
         if differences:
-            print("Số liệu khác bảng 1 của proposal ở", ", ".join(differences))
+            baseline = sum(stats["rows"] for stats in PROPOSAL_STATS.values())
+            print(f"Chênh lệch với mốc tính toán trong proposal | {total - baseline:+} dòng")
+            for name in differences:
+                current = manifest["tables"][name]
+                reference = PROPOSAL_STATS[name]
+                peak = current["peak_hour"] or "?"
+                print(
+                    f"  {name} | {current['rows'] - reference['rows']:+} dòng | "
+                    f"giờ cao điểm {reference['peak_hour']}h → {peak}h | "
+                    f"{current['peak_count'] - reference['peak_count']:+} mục giờ đỉnh"
+                )
         else:
             print("Cả ba bảng khớp proposal về số dòng, giờ cao điểm và số mục trong giờ cao điểm.")
-    print("Nhật ký _audit.jsonl", manifest["warnings"], flush=True)
-    if args.hdfs is not None:
-        print("Đang kiểm tra HDFS và nạp Bronze...", flush=True)
-        publish(folder, args.hdfs)
+    warnings = manifest["warnings"]
+    print(
+        f"{warnings.get('missing_fields', 0)} dòng có ô trống, "
+        f"{warnings.get('invalid_time', 0)} giờ sai định dạng."
+    )
+    if quality["blanks"]:
+        print("Ô trống theo cột | " + " | ".join(
+            f"{column} {count}" for column, count in quality["blanks"].most_common()
+        ))
+    print(
+        f"{warnings.get('duplicate_of_stt', 0)} dòng trùng khóa | "
+        f"{quality['exact']} giống toàn bộ cột nguồn trừ STT | "
+        f"{quality['same_key']} khác nội dung | {quality['no_call_sign']} thiếu hô hiệu"
+    )
+    print("Chi tiết từng dòng trong _audit.jsonl", flush=True)
 
 
 def main():

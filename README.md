@@ -14,7 +14,9 @@ Thư mục [Dataset/](Dataset/) chứa **115.636 mục kế hoạch trong 507 ng
 
 Cả ba tệp thuộc đợt [20261222T212424_4fff9eb8](ingestion/staging/20261222T212424_4fff9eb8/), bắt đầu lúc 21:24:24 ngày 22/12/2026 theo giờ Việt Nam. Thư mục đợt chứa cùng ba CSV kèm số liệu đối chiếu và nhật ký chất lượng. Khi tổng hợp, chỉ đọc CSV từ một trong hai thư mục để tránh đếm hai lần.
 
-Số liệu của đợt này cao hơn 90 mục so với 115.546 mục trong bảng 1 của proposal. [Nguồn lịch tàu của Cảng vụ Hàng hải TP.HCM](https://cangvuhanghaitphcm.gov.vn/index.aspx?page=shipschedule&cat=3146)
+Nhóm dùng 115.546 mục làm mốc tính toán khi lập proposal. Hai lần thu thập độc lập ngày 22/12/2026 cho cùng 115.636 mục. Dùng số liệu thực tế của đợt trên để đối chiếu các bước xử lý. [Nguồn lịch tàu của Cảng vụ Hàng hải TP.HCM](https://cangvuhanghaitphcm.gov.vn/index.aspx?page=shipschedule&cat=3146)
+
+Khi đọc Bronze trên HDFS, chọn đúng mã đợt cho từng ngày. Với bộ demo, đọc ba CSV trong `/lakehouse/bronze/ship_schedule/20261222T212424_4fff9eb8/`. Cộng tất cả đợt của cùng khoảng ngày sẽ đếm lặp các hoạt động.
 
 ### Cách lấy và đọc dữ liệu
 
