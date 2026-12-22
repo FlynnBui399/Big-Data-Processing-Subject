@@ -14,7 +14,7 @@ Hạ tầng dùng chung nằm trong [infra/](infra/), gồm Docker Compose, Hado
 
 ## Chạy Ingestion
 
-Mở terminal trong `ship-schedule-lakehouse`. Các lệnh dưới đây dùng PowerShell và Python 3.10 trở lên. Trên Linux dùng `python3` thay cho `py`.
+Mở terminal tại thư mục gốc `Big-Data-Processing-Subject`, nơi có `README.md` và `ingestion/`. Các lệnh dưới đây dùng PowerShell và Python 3.10 trở lên. Trên Linux dùng `python3` thay cho `py`.
 
 ### Demo một ngày
 
@@ -55,7 +55,7 @@ Bỏ `--hdfs` để chỉ ghi dữ liệu cục bộ. Lệnh `py -m ingestion --
 
 ## Tệp đầu ra
 
-Mỗi đợt hoàn tất nằm trong `ingestion/staging/<batch_id>/` và, khi có `--hdfs`, tại `/lakehouse/bronze/ship_schedule/<batch_id>/` theo mặc định. Git bỏ qua dữ liệu trong staging.
+Mở [ingestion/staging/](ingestion/staging/) trên máy rồi chọn thư mục có mã `batch_id` mà terminal đã in. Mỗi đợt hoàn tất có ba CSV và hai tệp kiểm tra. Với `--hdfs`, bản sao trên HDFS nằm tại `/lakehouse/bronze/ship_schedule/<batch_id>/` theo mặc định. Git bỏ qua dữ liệu trong staging.
 
 | Tệp | Cột giờ hoặc nội dung | Mốc đối chiếu 507 ngày |
 | --- | --- | --- |
