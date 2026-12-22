@@ -1,7 +1,0 @@
-target/
-output/
-/logs/*.log
-__pycache__/
-.classpath
-.project
-.settings/
