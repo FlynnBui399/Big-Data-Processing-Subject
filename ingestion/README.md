@@ -8,10 +8,20 @@ Mở terminal tại thư mục gốc `Big-Data-Processing-Subject`, nơi có `RE
 
 Nếu terminal đang ở `ingestion/`, chạy `cd ..` trước các lệnh bên dưới.
 
-### Demo một ngày
+### Kiểm tra đợt 507 ngày có sẵn trong repo
+
+Sau khi cài thư viện, chạy lệnh sau để kiểm tra các tệp của [đợt 20261222T212424_4fff9eb8](staging/20261222T212424_4fff9eb8/) và xem số dòng từng bảng. Lệnh này dùng dữ liệu đã tải cùng repo.
 
 ```powershell
 py -m pip install -r ingestion/requirements.txt
+py -m ingestion --resume 20261222T212424_4fff9eb8
+```
+
+Thêm `--hdfs` vào cuối lệnh thứ hai để nạp chính đợt này lên Bronze khi cụm HDFS đang chạy.
+
+### Demo một ngày
+
+```powershell
 py -m ingestion --start 2026-12-20
 ```
 
@@ -47,7 +57,7 @@ Bỏ `--hdfs` để chỉ ghi dữ liệu cục bộ. Lệnh `py -m ingestion --
 
 ## Tệp đầu ra
 
-Mở [ingestion/staging/](staging/) trên máy rồi chọn thư mục có mã `batch_id` mà terminal đã in. Với `--hdfs`, bản sao trên HDFS nằm tại `/lakehouse/bronze/ship_schedule/<batch_id>/` theo mặc định. Git bỏ qua dữ liệu trong staging. Lệnh `--resume` cần thư mục đợt đã có trên máy, kèm tệp kiểm tra hoặc tiến độ trong `.pending/`.
+Mở [ingestion/staging/](staging/) trên máy rồi chọn thư mục có mã `batch_id` mà terminal đã in. Với `--hdfs`, bản sao trên HDFS nằm tại `/lakehouse/bronze/ship_schedule/<batch_id>/` theo mặc định. Git theo dõi năm tệp của đợt dùng chung và bỏ qua các đợt khác. Lệnh `--resume` cần thư mục đợt đã có trên máy, kèm tệp kiểm tra hoặc tiến độ trong `.pending/`.
 
 Mỗi đợt hoàn tất có ba CSV và hai tệp kiểm tra. Bảng dưới đây đối chiếu bản dùng chung `20261222T212424_4fff9eb8` với bảng 1 của proposal.
 

@@ -1,0 +1,2576 @@
+{
+  "batch_id": "20261222T212424_4fff9eb8",
+  "ingest_ts": "2026-12-22T21:24:24+07:00",
+  "start": "2025-08-01",
+  "end": "2026-12-20",
+  "source": "https://cangvuhanghaitphcm.gov.vn/index.aspx?page=shipschedule&cat=3146",
+  "tables": {
+    "tau_den": {
+      "rows": 44829,
+      "peak_hour": "10",
+      "peak_count": 3160
+    },
+    "tau_roi": {
+      "rows": 44536,
+      "peak_hour": "13",
+      "peak_count": 2854
+    },
+    "tau_di_chuyen": {
+      "rows": 26271,
+      "peak_hour": "10",
+      "peak_count": 1719
+    }
+  },
+  "warnings": {
+    "missing_fields": 72967,
+    "duplicate_of_stt": 183
+  },
+  "daily_counts": {
+    "2025-08-01": {
+      "tau_den": 93,
+      "tau_roi": 81,
+      "tau_di_chuyen": 45
+    },
+    "2025-08-02": {
+      "tau_den": 98,
+      "tau_roi": 99,
+      "tau_di_chuyen": 40
+    },
+    "2025-08-03": {
+      "tau_den": 97,
+      "tau_roi": 73,
+      "tau_di_chuyen": 30
+    },
+    "2025-08-04": {
+      "tau_den": 86,
+      "tau_roi": 78,
+      "tau_di_chuyen": 26
+    },
+    "2025-08-05": {
+      "tau_den": 73,
+      "tau_roi": 81,
+      "tau_di_chuyen": 29
+    },
+    "2025-08-06": {
+      "tau_den": 81,
+      "tau_roi": 81,
+      "tau_di_chuyen": 39
+    },
+    "2025-08-07": {
+      "tau_den": 76,
+      "tau_roi": 75,
+      "tau_di_chuyen": 40
+    },
+    "2025-08-08": {
+      "tau_den": 83,
+      "tau_roi": 87,
+      "tau_di_chuyen": 46
+    },
+    "2025-08-09": {
+      "tau_den": 76,
+      "tau_roi": 77,
+      "tau_di_chuyen": 66
+    },
+    "2025-08-10": {
+      "tau_den": 77,
+      "tau_roi": 79,
+      "tau_di_chuyen": 43
+    },
+    "2025-08-11": {
+      "tau_den": 90,
+      "tau_roi": 86,
+      "tau_di_chuyen": 55
+    },
+    "2025-08-12": {
+      "tau_den": 77,
+      "tau_roi": 78,
+      "tau_di_chuyen": 54
+    },
+    "2025-08-13": {
+      "tau_den": 90,
+      "tau_roi": 91,
+      "tau_di_chuyen": 41
+    },
+    "2025-08-14": {
+      "tau_den": 97,
+      "tau_roi": 78,
+      "tau_di_chuyen": 51
+    },
+    "2025-08-15": {
+      "tau_den": 87,
+      "tau_roi": 86,
+      "tau_di_chuyen": 36
+    },
+    "2025-08-16": {
+      "tau_den": 90,
+      "tau_roi": 84,
+      "tau_di_chuyen": 37
+    },
+    "2025-08-17": {
+      "tau_den": 83,
+      "tau_roi": 80,
+      "tau_di_chuyen": 22
+    },
+    "2025-08-18": {
+      "tau_den": 87,
+      "tau_roi": 84,
+      "tau_di_chuyen": 47
+    },
+    "2025-08-19": {
+      "tau_den": 79,
+      "tau_roi": 90,
+      "tau_di_chuyen": 35
+    },
+    "2025-08-20": {
+      "tau_den": 91,
+      "tau_roi": 79,
+      "tau_di_chuyen": 39
+    },
+    "2025-08-21": {
+      "tau_den": 94,
+      "tau_roi": 96,
+      "tau_di_chuyen": 46
+    },
+    "2025-08-22": {
+      "tau_den": 88,
+      "tau_roi": 80,
+      "tau_di_chuyen": 52
+    },
+    "2025-08-23": {
+      "tau_den": 85,
+      "tau_roi": 86,
+      "tau_di_chuyen": 51
+    },
+    "2025-08-24": {
+      "tau_den": 99,
+      "tau_roi": 88,
+      "tau_di_chuyen": 40
+    },
+    "2025-08-25": {
+      "tau_den": 83,
+      "tau_roi": 76,
+      "tau_di_chuyen": 67
+    },
+    "2025-08-26": {
+      "tau_den": 80,
+      "tau_roi": 94,
+      "tau_di_chuyen": 48
+    },
+    "2025-08-27": {
+      "tau_den": 88,
+      "tau_roi": 98,
+      "tau_di_chuyen": 72
+    },
+    "2025-08-28": {
+      "tau_den": 83,
+      "tau_roi": 72,
+      "tau_di_chuyen": 49
+    },
+    "2025-08-29": {
+      "tau_den": 82,
+      "tau_roi": 80,
+      "tau_di_chuyen": 31
+    },
+    "2025-08-30": {
+      "tau_den": 86,
+      "tau_roi": 74,
+      "tau_di_chuyen": 42
+    },
+    "2025-08-31": {
+      "tau_den": 90,
+      "tau_roi": 96,
+      "tau_di_chuyen": 51
+    },
+    "2025-09-01": {
+      "tau_den": 78,
+      "tau_roi": 88,
+      "tau_di_chuyen": 26
+    },
+    "2025-09-02": {
+      "tau_den": 71,
+      "tau_roi": 78,
+      "tau_di_chuyen": 39
+    },
+    "2025-09-03": {
+      "tau_den": 79,
+      "tau_roi": 73,
+      "tau_di_chuyen": 43
+    },
+    "2025-09-04": {
+      "tau_den": 90,
+      "tau_roi": 92,
+      "tau_di_chuyen": 52
+    },
+    "2025-09-05": {
+      "tau_den": 91,
+      "tau_roi": 101,
+      "tau_di_chuyen": 53
+    },
+    "2025-09-06": {
+      "tau_den": 86,
+      "tau_roi": 87,
+      "tau_di_chuyen": 54
+    },
+    "2025-09-07": {
+      "tau_den": 71,
+      "tau_roi": 71,
+      "tau_di_chuyen": 34
+    },
+    "2025-09-08": {
+      "tau_den": 71,
+      "tau_roi": 73,
+      "tau_di_chuyen": 40
+    },
+    "2025-09-09": {
+      "tau_den": 60,
+      "tau_roi": 83,
+      "tau_di_chuyen": 31
+    },
+    "2025-09-10": {
+      "tau_den": 77,
+      "tau_roi": 77,
+      "tau_di_chuyen": 50
+    },
+    "2025-09-11": {
+      "tau_den": 72,
+      "tau_roi": 72,
+      "tau_di_chuyen": 51
+    },
+    "2025-09-12": {
+      "tau_den": 74,
+      "tau_roi": 89,
+      "tau_di_chuyen": 48
+    },
+    "2025-09-13": {
+      "tau_den": 97,
+      "tau_roi": 70,
+      "tau_di_chuyen": 49
+    },
+    "2025-09-14": {
+      "tau_den": 55,
+      "tau_roi": 64,
+      "tau_di_chuyen": 27
+    },
+    "2025-09-15": {
+      "tau_den": 73,
+      "tau_roi": 74,
+      "tau_di_chuyen": 39
+    },
+    "2025-09-16": {
+      "tau_den": 84,
+      "tau_roi": 74,
+      "tau_di_chuyen": 49
+    },
+    "2025-09-17": {
+      "tau_den": 81,
+      "tau_roi": 71,
+      "tau_di_chuyen": 32
+    },
+    "2025-09-18": {
+      "tau_den": 75,
+      "tau_roi": 78,
+      "tau_di_chuyen": 47
+    },
+    "2025-09-19": {
+      "tau_den": 78,
+      "tau_roi": 80,
+      "tau_di_chuyen": 46
+    },
+    "2025-09-20": {
+      "tau_den": 84,
+      "tau_roi": 78,
+      "tau_di_chuyen": 41
+    },
+    "2025-09-21": {
+      "tau_den": 86,
+      "tau_roi": 77,
+      "tau_di_chuyen": 37
+    },
+    "2025-09-22": {
+      "tau_den": 88,
+      "tau_roi": 80,
+      "tau_di_chuyen": 46
+    },
+    "2025-09-23": {
+      "tau_den": 99,
+      "tau_roi": 94,
+      "tau_di_chuyen": 62
+    },
+    "2025-09-24": {
+      "tau_den": 88,
+      "tau_roi": 77,
+      "tau_di_chuyen": 50
+    },
+    "2025-09-25": {
+      "tau_den": 89,
+      "tau_roi": 102,
+      "tau_di_chuyen": 50
+    },
+    "2025-09-26": {
+      "tau_den": 76,
+      "tau_roi": 86,
+      "tau_di_chuyen": 55
+    },
+    "2025-09-27": {
+      "tau_den": 67,
+      "tau_roi": 70,
+      "tau_di_chuyen": 47
+    },
+    "2025-09-28": {
+      "tau_den": 65,
+      "tau_roi": 55,
+      "tau_di_chuyen": 45
+    },
+    "2025-09-29": {
+      "tau_den": 82,
+      "tau_roi": 101,
+      "tau_di_chuyen": 50
+    },
+    "2025-09-30": {
+      "tau_den": 69,
+      "tau_roi": 80,
+      "tau_di_chuyen": 50
+    },
+    "2025-10-01": {
+      "tau_den": 79,
+      "tau_roi": 72,
+      "tau_di_chuyen": 36
+    },
+    "2025-10-02": {
+      "tau_den": 82,
+      "tau_roi": 67,
+      "tau_di_chuyen": 39
+    },
+    "2025-10-03": {
+      "tau_den": 68,
+      "tau_roi": 81,
+      "tau_di_chuyen": 32
+    },
+    "2025-10-04": {
+      "tau_den": 60,
+      "tau_roi": 71,
+      "tau_di_chuyen": 28
+    },
+    "2025-10-05": {
+      "tau_den": 66,
+      "tau_roi": 63,
+      "tau_di_chuyen": 30
+    },
+    "2025-10-06": {
+      "tau_den": 71,
+      "tau_roi": 64,
+      "tau_di_chuyen": 57
+    },
+    "2025-10-07": {
+      "tau_den": 56,
+      "tau_roi": 73,
+      "tau_di_chuyen": 51
+    },
+    "2025-10-08": {
+      "tau_den": 71,
+      "tau_roi": 76,
+      "tau_di_chuyen": 54
+    },
+    "2025-10-09": {
+      "tau_den": 86,
+      "tau_roi": 72,
+      "tau_di_chuyen": 39
+    },
+    "2025-10-10": {
+      "tau_den": 80,
+      "tau_roi": 68,
+      "tau_di_chuyen": 47
+    },
+    "2025-10-11": {
+      "tau_den": 78,
+      "tau_roi": 85,
+      "tau_di_chuyen": 57
+    },
+    "2025-10-12": {
+      "tau_den": 77,
+      "tau_roi": 73,
+      "tau_di_chuyen": 27
+    },
+    "2025-10-13": {
+      "tau_den": 91,
+      "tau_roi": 86,
+      "tau_di_chuyen": 55
+    },
+    "2025-10-14": {
+      "tau_den": 77,
+      "tau_roi": 59,
+      "tau_di_chuyen": 55
+    },
+    "2025-10-15": {
+      "tau_den": 82,
+      "tau_roi": 76,
+      "tau_di_chuyen": 56
+    },
+    "2025-10-16": {
+      "tau_den": 80,
+      "tau_roi": 80,
+      "tau_di_chuyen": 33
+    },
+    "2025-10-17": {
+      "tau_den": 63,
+      "tau_roi": 76,
+      "tau_di_chuyen": 63
+    },
+    "2025-10-18": {
+      "tau_den": 88,
+      "tau_roi": 100,
+      "tau_di_chuyen": 47
+    },
+    "2025-10-19": {
+      "tau_den": 86,
+      "tau_roi": 79,
+      "tau_di_chuyen": 52
+    },
+    "2025-10-20": {
+      "tau_den": 89,
+      "tau_roi": 76,
+      "tau_di_chuyen": 43
+    },
+    "2025-10-21": {
+      "tau_den": 82,
+      "tau_roi": 76,
+      "tau_di_chuyen": 34
+    },
+    "2025-10-22": {
+      "tau_den": 74,
+      "tau_roi": 76,
+      "tau_di_chuyen": 52
+    },
+    "2025-10-23": {
+      "tau_den": 87,
+      "tau_roi": 87,
+      "tau_di_chuyen": 61
+    },
+    "2025-10-24": {
+      "tau_den": 79,
+      "tau_roi": 85,
+      "tau_di_chuyen": 58
+    },
+    "2025-10-25": {
+      "tau_den": 77,
+      "tau_roi": 75,
+      "tau_di_chuyen": 39
+    },
+    "2025-10-26": {
+      "tau_den": 73,
+      "tau_roi": 69,
+      "tau_di_chuyen": 33
+    },
+    "2025-10-27": {
+      "tau_den": 70,
+      "tau_roi": 72,
+      "tau_di_chuyen": 36
+    },
+    "2025-10-28": {
+      "tau_den": 72,
+      "tau_roi": 87,
+      "tau_di_chuyen": 44
+    },
+    "2025-10-29": {
+      "tau_den": 81,
+      "tau_roi": 61,
+      "tau_di_chuyen": 41
+    },
+    "2025-10-30": {
+      "tau_den": 78,
+      "tau_roi": 80,
+      "tau_di_chuyen": 43
+    },
+    "2025-10-31": {
+      "tau_den": 70,
+      "tau_roi": 78,
+      "tau_di_chuyen": 37
+    },
+    "2025-11-01": {
+      "tau_den": 82,
+      "tau_roi": 68,
+      "tau_di_chuyen": 41
+    },
+    "2025-11-02": {
+      "tau_den": 93,
+      "tau_roi": 82,
+      "tau_di_chuyen": 35
+    },
+    "2025-11-03": {
+      "tau_den": 87,
+      "tau_roi": 68,
+      "tau_di_chuyen": 48
+    },
+    "2025-11-04": {
+      "tau_den": 98,
+      "tau_roi": 79,
+      "tau_di_chuyen": 62
+    },
+    "2025-11-05": {
+      "tau_den": 78,
+      "tau_roi": 76,
+      "tau_di_chuyen": 35
+    },
+    "2025-11-06": {
+      "tau_den": 94,
+      "tau_roi": 97,
+      "tau_di_chuyen": 53
+    },
+    "2025-11-07": {
+      "tau_den": 119,
+      "tau_roi": 148,
+      "tau_di_chuyen": 48
+    },
+    "2025-11-08": {
+      "tau_den": 122,
+      "tau_roi": 135,
+      "tau_di_chuyen": 35
+    },
+    "2025-11-09": {
+      "tau_den": 159,
+      "tau_roi": 147,
+      "tau_di_chuyen": 32
+    },
+    "2025-11-10": {
+      "tau_den": 130,
+      "tau_roi": 136,
+      "tau_di_chuyen": 36
+    },
+    "2025-11-11": {
+      "tau_den": 155,
+      "tau_roi": 154,
+      "tau_di_chuyen": 40
+    },
+    "2025-11-12": {
+      "tau_den": 168,
+      "tau_roi": 144,
+      "tau_di_chuyen": 37
+    },
+    "2025-11-13": {
+      "tau_den": 171,
+      "tau_roi": 152,
+      "tau_di_chuyen": 46
+    },
+    "2025-11-14": {
+      "tau_den": 165,
+      "tau_roi": 174,
+      "tau_di_chuyen": 72
+    },
+    "2025-11-15": {
+      "tau_den": 202,
+      "tau_roi": 191,
+      "tau_di_chuyen": 46
+    },
+    "2025-11-16": {
+      "tau_den": 150,
+      "tau_roi": 173,
+      "tau_di_chuyen": 47
+    },
+    "2025-11-17": {
+      "tau_den": 145,
+      "tau_roi": 133,
+      "tau_di_chuyen": 43
+    },
+    "2025-11-18": {
+      "tau_den": 129,
+      "tau_roi": 128,
+      "tau_di_chuyen": 62
+    },
+    "2025-11-19": {
+      "tau_den": 170,
+      "tau_roi": 158,
+      "tau_di_chuyen": 52
+    },
+    "2025-11-20": {
+      "tau_den": 166,
+      "tau_roi": 163,
+      "tau_di_chuyen": 50
+    },
+    "2025-11-21": {
+      "tau_den": 135,
+      "tau_roi": 146,
+      "tau_di_chuyen": 71
+    },
+    "2025-11-22": {
+      "tau_den": 135,
+      "tau_roi": 125,
+      "tau_di_chuyen": 76
+    },
+    "2025-11-23": {
+      "tau_den": 120,
+      "tau_roi": 140,
+      "tau_di_chuyen": 83
+    },
+    "2025-11-24": {
+      "tau_den": 140,
+      "tau_roi": 116,
+      "tau_di_chuyen": 102
+    },
+    "2025-11-25": {
+      "tau_den": 139,
+      "tau_roi": 118,
+      "tau_di_chuyen": 103
+    },
+    "2025-11-26": {
+      "tau_den": 124,
+      "tau_roi": 119,
+      "tau_di_chuyen": 89
+    },
+    "2025-11-27": {
+      "tau_den": 135,
+      "tau_roi": 114,
+      "tau_di_chuyen": 121
+    },
+    "2025-11-28": {
+      "tau_den": 121,
+      "tau_roi": 137,
+      "tau_di_chuyen": 119
+    },
+    "2025-11-29": {
+      "tau_den": 103,
+      "tau_roi": 130,
+      "tau_di_chuyen": 124
+    },
+    "2025-11-30": {
+      "tau_den": 132,
+      "tau_roi": 169,
+      "tau_di_chuyen": 105
+    },
+    "2025-12-01": {
+      "tau_den": 133,
+      "tau_roi": 129,
+      "tau_di_chuyen": 114
+    },
+    "2025-12-02": {
+      "tau_den": 131,
+      "tau_roi": 139,
+      "tau_di_chuyen": 108
+    },
+    "2025-12-03": {
+      "tau_den": 131,
+      "tau_roi": 109,
+      "tau_di_chuyen": 81
+    },
+    "2025-12-04": {
+      "tau_den": 131,
+      "tau_roi": 120,
+      "tau_di_chuyen": 64
+    },
+    "2025-12-05": {
+      "tau_den": 106,
+      "tau_roi": 93,
+      "tau_di_chuyen": 64
+    },
+    "2025-12-06": {
+      "tau_den": 130,
+      "tau_roi": 122,
+      "tau_di_chuyen": 74
+    },
+    "2025-12-07": {
+      "tau_den": 133,
+      "tau_roi": 127,
+      "tau_di_chuyen": 63
+    },
+    "2025-12-08": {
+      "tau_den": 141,
+      "tau_roi": 150,
+      "tau_di_chuyen": 71
+    },
+    "2025-12-09": {
+      "tau_den": 145,
+      "tau_roi": 149,
+      "tau_di_chuyen": 88
+    },
+    "2025-12-10": {
+      "tau_den": 139,
+      "tau_roi": 164,
+      "tau_di_chuyen": 86
+    },
+    "2025-12-11": {
+      "tau_den": 124,
+      "tau_roi": 146,
+      "tau_di_chuyen": 76
+    },
+    "2025-12-12": {
+      "tau_den": 146,
+      "tau_roi": 131,
+      "tau_di_chuyen": 74
+    },
+    "2025-12-13": {
+      "tau_den": 135,
+      "tau_roi": 109,
+      "tau_di_chuyen": 82
+    },
+    "2025-12-14": {
+      "tau_den": 107,
+      "tau_roi": 96,
+      "tau_di_chuyen": 71
+    },
+    "2025-12-15": {
+      "tau_den": 105,
+      "tau_roi": 110,
+      "tau_di_chuyen": 78
+    },
+    "2025-12-16": {
+      "tau_den": 137,
+      "tau_roi": 134,
+      "tau_di_chuyen": 74
+    },
+    "2025-12-17": {
+      "tau_den": 105,
+      "tau_roi": 105,
+      "tau_di_chuyen": 108
+    },
+    "2025-12-18": {
+      "tau_den": 108,
+      "tau_roi": 121,
+      "tau_di_chuyen": 118
+    },
+    "2025-12-19": {
+      "tau_den": 96,
+      "tau_roi": 91,
+      "tau_di_chuyen": 103
+    },
+    "2025-12-20": {
+      "tau_den": 101,
+      "tau_roi": 95,
+      "tau_di_chuyen": 102
+    },
+    "2025-12-21": {
+      "tau_den": 88,
+      "tau_roi": 68,
+      "tau_di_chuyen": 63
+    },
+    "2025-12-22": {
+      "tau_den": 88,
+      "tau_roi": 104,
+      "tau_di_chuyen": 87
+    },
+    "2025-12-23": {
+      "tau_den": 122,
+      "tau_roi": 126,
+      "tau_di_chuyen": 60
+    },
+    "2025-12-24": {
+      "tau_den": 130,
+      "tau_roi": 131,
+      "tau_di_chuyen": 49
+    },
+    "2025-12-25": {
+      "tau_den": 125,
+      "tau_roi": 117,
+      "tau_di_chuyen": 55
+    },
+    "2025-12-26": {
+      "tau_den": 128,
+      "tau_roi": 114,
+      "tau_di_chuyen": 59
+    },
+    "2025-12-27": {
+      "tau_den": 129,
+      "tau_roi": 109,
+      "tau_di_chuyen": 70
+    },
+    "2025-12-28": {
+      "tau_den": 122,
+      "tau_roi": 116,
+      "tau_di_chuyen": 46
+    },
+    "2025-12-29": {
+      "tau_den": 104,
+      "tau_roi": 106,
+      "tau_di_chuyen": 66
+    },
+    "2025-12-30": {
+      "tau_den": 100,
+      "tau_roi": 102,
+      "tau_di_chuyen": 70
+    },
+    "2025-12-31": {
+      "tau_den": 102,
+      "tau_roi": 95,
+      "tau_di_chuyen": 50
+    },
+    "2026-01-01": {
+      "tau_den": 100,
+      "tau_roi": 81,
+      "tau_di_chuyen": 49
+    },
+    "2026-01-02": {
+      "tau_den": 84,
+      "tau_roi": 80,
+      "tau_di_chuyen": 43
+    },
+    "2026-01-03": {
+      "tau_den": 94,
+      "tau_roi": 80,
+      "tau_di_chuyen": 67
+    },
+    "2026-01-04": {
+      "tau_den": 58,
+      "tau_roi": 83,
+      "tau_di_chuyen": 38
+    },
+    "2026-01-05": {
+      "tau_den": 87,
+      "tau_roi": 92,
+      "tau_di_chuyen": 47
+    },
+    "2026-01-06": {
+      "tau_den": 87,
+      "tau_roi": 77,
+      "tau_di_chuyen": 50
+    },
+    "2026-01-07": {
+      "tau_den": 67,
+      "tau_roi": 75,
+      "tau_di_chuyen": 67
+    },
+    "2026-01-08": {
+      "tau_den": 79,
+      "tau_roi": 81,
+      "tau_di_chuyen": 51
+    },
+    "2026-01-09": {
+      "tau_den": 66,
+      "tau_roi": 104,
+      "tau_di_chuyen": 64
+    },
+    "2026-01-10": {
+      "tau_den": 94,
+      "tau_roi": 93,
+      "tau_di_chuyen": 52
+    },
+    "2026-01-11": {
+      "tau_den": 88,
+      "tau_roi": 99,
+      "tau_di_chuyen": 36
+    },
+    "2026-01-12": {
+      "tau_den": 77,
+      "tau_roi": 82,
+      "tau_di_chuyen": 50
+    },
+    "2026-01-13": {
+      "tau_den": 74,
+      "tau_roi": 87,
+      "tau_di_chuyen": 59
+    },
+    "2026-01-14": {
+      "tau_den": 105,
+      "tau_roi": 93,
+      "tau_di_chuyen": 54
+    },
+    "2026-01-15": {
+      "tau_den": 94,
+      "tau_roi": 85,
+      "tau_di_chuyen": 35
+    },
+    "2026-01-16": {
+      "tau_den": 91,
+      "tau_roi": 93,
+      "tau_di_chuyen": 37
+    },
+    "2026-01-17": {
+      "tau_den": 115,
+      "tau_roi": 90,
+      "tau_di_chuyen": 41
+    },
+    "2026-01-18": {
+      "tau_den": 77,
+      "tau_roi": 87,
+      "tau_di_chuyen": 36
+    },
+    "2026-01-19": {
+      "tau_den": 89,
+      "tau_roi": 86,
+      "tau_di_chuyen": 37
+    },
+    "2026-01-20": {
+      "tau_den": 88,
+      "tau_roi": 88,
+      "tau_di_chuyen": 40
+    },
+    "2026-01-21": {
+      "tau_den": 113,
+      "tau_roi": 92,
+      "tau_di_chuyen": 53
+    },
+    "2026-01-22": {
+      "tau_den": 86,
+      "tau_roi": 78,
+      "tau_di_chuyen": 46
+    },
+    "2026-01-23": {
+      "tau_den": 85,
+      "tau_roi": 74,
+      "tau_di_chuyen": 68
+    },
+    "2026-01-24": {
+      "tau_den": 90,
+      "tau_roi": 124,
+      "tau_di_chuyen": 43
+    },
+    "2026-01-25": {
+      "tau_den": 80,
+      "tau_roi": 96,
+      "tau_di_chuyen": 40
+    },
+    "2026-01-26": {
+      "tau_den": 98,
+      "tau_roi": 88,
+      "tau_di_chuyen": 46
+    },
+    "2026-01-27": {
+      "tau_den": 96,
+      "tau_roi": 103,
+      "tau_di_chuyen": 57
+    },
+    "2026-01-28": {
+      "tau_den": 106,
+      "tau_roi": 104,
+      "tau_di_chuyen": 40
+    },
+    "2026-01-29": {
+      "tau_den": 81,
+      "tau_roi": 80,
+      "tau_di_chuyen": 56
+    },
+    "2026-01-30": {
+      "tau_den": 113,
+      "tau_roi": 111,
+      "tau_di_chuyen": 52
+    },
+    "2026-01-31": {
+      "tau_den": 87,
+      "tau_roi": 99,
+      "tau_di_chuyen": 41
+    },
+    "2026-02-01": {
+      "tau_den": 86,
+      "tau_roi": 85,
+      "tau_di_chuyen": 39
+    },
+    "2026-02-02": {
+      "tau_den": 86,
+      "tau_roi": 80,
+      "tau_di_chuyen": 44
+    },
+    "2026-02-03": {
+      "tau_den": 99,
+      "tau_roi": 95,
+      "tau_di_chuyen": 50
+    },
+    "2026-02-04": {
+      "tau_den": 90,
+      "tau_roi": 106,
+      "tau_di_chuyen": 53
+    },
+    "2026-02-05": {
+      "tau_den": 102,
+      "tau_roi": 102,
+      "tau_di_chuyen": 43
+    },
+    "2026-02-06": {
+      "tau_den": 87,
+      "tau_roi": 83,
+      "tau_di_chuyen": 29
+    },
+    "2026-02-07": {
+      "tau_den": 90,
+      "tau_roi": 86,
+      "tau_di_chuyen": 47
+    },
+    "2026-02-08": {
+      "tau_den": 84,
+      "tau_roi": 68,
+      "tau_di_chuyen": 33
+    },
+    "2026-02-09": {
+      "tau_den": 75,
+      "tau_roi": 78,
+      "tau_di_chuyen": 37
+    },
+    "2026-02-10": {
+      "tau_den": 96,
+      "tau_roi": 94,
+      "tau_di_chuyen": 43
+    },
+    "2026-02-11": {
+      "tau_den": 76,
+      "tau_roi": 96,
+      "tau_di_chuyen": 50
+    },
+    "2026-02-12": {
+      "tau_den": 76,
+      "tau_roi": 82,
+      "tau_di_chuyen": 57
+    },
+    "2026-02-13": {
+      "tau_den": 58,
+      "tau_roi": 62,
+      "tau_di_chuyen": 22
+    },
+    "2026-02-14": {
+      "tau_den": 55,
+      "tau_roi": 59,
+      "tau_di_chuyen": 38
+    },
+    "2026-02-15": {
+      "tau_den": 62,
+      "tau_roi": 69,
+      "tau_di_chuyen": 18
+    },
+    "2026-02-16": {
+      "tau_den": 61,
+      "tau_roi": 66,
+      "tau_di_chuyen": 18
+    },
+    "2026-02-17": {
+      "tau_den": 52,
+      "tau_roi": 45,
+      "tau_di_chuyen": 12
+    },
+    "2026-02-18": {
+      "tau_den": 45,
+      "tau_roi": 51,
+      "tau_di_chuyen": 14
+    },
+    "2026-02-19": {
+      "tau_den": 55,
+      "tau_roi": 43,
+      "tau_di_chuyen": 14
+    },
+    "2026-02-20": {
+      "tau_den": 40,
+      "tau_roi": 51,
+      "tau_di_chuyen": 28
+    },
+    "2026-02-21": {
+      "tau_den": 54,
+      "tau_roi": 53,
+      "tau_di_chuyen": 25
+    },
+    "2026-02-22": {
+      "tau_den": 73,
+      "tau_roi": 53,
+      "tau_di_chuyen": 17
+    },
+    "2026-02-23": {
+      "tau_den": 78,
+      "tau_roi": 67,
+      "tau_di_chuyen": 36
+    },
+    "2026-02-24": {
+      "tau_den": 82,
+      "tau_roi": 80,
+      "tau_di_chuyen": 53
+    },
+    "2026-02-25": {
+      "tau_den": 71,
+      "tau_roi": 88,
+      "tau_di_chuyen": 51
+    },
+    "2026-02-26": {
+      "tau_den": 82,
+      "tau_roi": 61,
+      "tau_di_chuyen": 34
+    },
+    "2026-02-27": {
+      "tau_den": 78,
+      "tau_roi": 80,
+      "tau_di_chuyen": 52
+    },
+    "2026-02-28": {
+      "tau_den": 104,
+      "tau_roi": 86,
+      "tau_di_chuyen": 41
+    },
+    "2026-03-01": {
+      "tau_den": 83,
+      "tau_roi": 91,
+      "tau_di_chuyen": 29
+    },
+    "2026-03-02": {
+      "tau_den": 84,
+      "tau_roi": 86,
+      "tau_di_chuyen": 36
+    },
+    "2026-03-03": {
+      "tau_den": 87,
+      "tau_roi": 92,
+      "tau_di_chuyen": 49
+    },
+    "2026-03-04": {
+      "tau_den": 84,
+      "tau_roi": 91,
+      "tau_di_chuyen": 49
+    },
+    "2026-03-05": {
+      "tau_den": 123,
+      "tau_roi": 83,
+      "tau_di_chuyen": 39
+    },
+    "2026-03-06": {
+      "tau_den": 99,
+      "tau_roi": 75,
+      "tau_di_chuyen": 69
+    },
+    "2026-03-07": {
+      "tau_den": 90,
+      "tau_roi": 92,
+      "tau_di_chuyen": 76
+    },
+    "2026-03-08": {
+      "tau_den": 92,
+      "tau_roi": 96,
+      "tau_di_chuyen": 32
+    },
+    "2026-03-09": {
+      "tau_den": 93,
+      "tau_roi": 86,
+      "tau_di_chuyen": 52
+    },
+    "2026-03-10": {
+      "tau_den": 81,
+      "tau_roi": 88,
+      "tau_di_chuyen": 55
+    },
+    "2026-03-11": {
+      "tau_den": 92,
+      "tau_roi": 104,
+      "tau_di_chuyen": 60
+    },
+    "2026-03-12": {
+      "tau_den": 83,
+      "tau_roi": 81,
+      "tau_di_chuyen": 57
+    },
+    "2026-03-13": {
+      "tau_den": 71,
+      "tau_roi": 72,
+      "tau_di_chuyen": 76
+    },
+    "2026-03-14": {
+      "tau_den": 105,
+      "tau_roi": 106,
+      "tau_di_chuyen": 56
+    },
+    "2026-03-15": {
+      "tau_den": 80,
+      "tau_roi": 89,
+      "tau_di_chuyen": 48
+    },
+    "2026-03-16": {
+      "tau_den": 89,
+      "tau_roi": 101,
+      "tau_di_chuyen": 51
+    },
+    "2026-03-17": {
+      "tau_den": 92,
+      "tau_roi": 100,
+      "tau_di_chuyen": 47
+    },
+    "2026-03-18": {
+      "tau_den": 125,
+      "tau_roi": 85,
+      "tau_di_chuyen": 57
+    },
+    "2026-03-19": {
+      "tau_den": 85,
+      "tau_roi": 108,
+      "tau_di_chuyen": 53
+    },
+    "2026-03-20": {
+      "tau_den": 119,
+      "tau_roi": 101,
+      "tau_di_chuyen": 53
+    },
+    "2026-03-21": {
+      "tau_den": 82,
+      "tau_roi": 90,
+      "tau_di_chuyen": 86
+    },
+    "2026-03-22": {
+      "tau_den": 93,
+      "tau_roi": 87,
+      "tau_di_chuyen": 49
+    },
+    "2026-03-23": {
+      "tau_den": 94,
+      "tau_roi": 99,
+      "tau_di_chuyen": 60
+    },
+    "2026-03-24": {
+      "tau_den": 97,
+      "tau_roi": 90,
+      "tau_di_chuyen": 75
+    },
+    "2026-03-25": {
+      "tau_den": 109,
+      "tau_roi": 105,
+      "tau_di_chuyen": 68
+    },
+    "2026-03-26": {
+      "tau_den": 108,
+      "tau_roi": 78,
+      "tau_di_chuyen": 53
+    },
+    "2026-03-27": {
+      "tau_den": 77,
+      "tau_roi": 84,
+      "tau_di_chuyen": 58
+    },
+    "2026-03-28": {
+      "tau_den": 93,
+      "tau_roi": 91,
+      "tau_di_chuyen": 50
+    },
+    "2026-03-29": {
+      "tau_den": 81,
+      "tau_roi": 96,
+      "tau_di_chuyen": 61
+    },
+    "2026-03-30": {
+      "tau_den": 85,
+      "tau_roi": 74,
+      "tau_di_chuyen": 59
+    },
+    "2026-03-31": {
+      "tau_den": 72,
+      "tau_roi": 91,
+      "tau_di_chuyen": 62
+    },
+    "2026-04-01": {
+      "tau_den": 82,
+      "tau_roi": 88,
+      "tau_di_chuyen": 54
+    },
+    "2026-04-02": {
+      "tau_den": 86,
+      "tau_roi": 85,
+      "tau_di_chuyen": 61
+    },
+    "2026-04-03": {
+      "tau_den": 92,
+      "tau_roi": 74,
+      "tau_di_chuyen": 67
+    },
+    "2026-04-04": {
+      "tau_den": 85,
+      "tau_roi": 84,
+      "tau_di_chuyen": 67
+    },
+    "2026-04-05": {
+      "tau_den": 82,
+      "tau_roi": 74,
+      "tau_di_chuyen": 45
+    },
+    "2026-04-06": {
+      "tau_den": 73,
+      "tau_roi": 78,
+      "tau_di_chuyen": 56
+    },
+    "2026-04-07": {
+      "tau_den": 84,
+      "tau_roi": 92,
+      "tau_di_chuyen": 62
+    },
+    "2026-04-08": {
+      "tau_den": 75,
+      "tau_roi": 87,
+      "tau_di_chuyen": 49
+    },
+    "2026-04-09": {
+      "tau_den": 72,
+      "tau_roi": 72,
+      "tau_di_chuyen": 53
+    },
+    "2026-04-10": {
+      "tau_den": 83,
+      "tau_roi": 96,
+      "tau_di_chuyen": 64
+    },
+    "2026-04-11": {
+      "tau_den": 90,
+      "tau_roi": 102,
+      "tau_di_chuyen": 52
+    },
+    "2026-04-12": {
+      "tau_den": 90,
+      "tau_roi": 97,
+      "tau_di_chuyen": 45
+    },
+    "2026-04-13": {
+      "tau_den": 94,
+      "tau_roi": 64,
+      "tau_di_chuyen": 61
+    },
+    "2026-04-14": {
+      "tau_den": 81,
+      "tau_roi": 88,
+      "tau_di_chuyen": 46
+    },
+    "2026-04-15": {
+      "tau_den": 100,
+      "tau_roi": 95,
+      "tau_di_chuyen": 66
+    },
+    "2026-04-16": {
+      "tau_den": 98,
+      "tau_roi": 95,
+      "tau_di_chuyen": 48
+    },
+    "2026-04-17": {
+      "tau_den": 77,
+      "tau_roi": 79,
+      "tau_di_chuyen": 61
+    },
+    "2026-04-18": {
+      "tau_den": 90,
+      "tau_roi": 92,
+      "tau_di_chuyen": 44
+    },
+    "2026-04-19": {
+      "tau_den": 95,
+      "tau_roi": 101,
+      "tau_di_chuyen": 58
+    },
+    "2026-04-20": {
+      "tau_den": 95,
+      "tau_roi": 85,
+      "tau_di_chuyen": 41
+    },
+    "2026-04-21": {
+      "tau_den": 95,
+      "tau_roi": 92,
+      "tau_di_chuyen": 52
+    },
+    "2026-04-22": {
+      "tau_den": 97,
+      "tau_roi": 109,
+      "tau_di_chuyen": 65
+    },
+    "2026-04-23": {
+      "tau_den": 100,
+      "tau_roi": 101,
+      "tau_di_chuyen": 50
+    },
+    "2026-04-24": {
+      "tau_den": 94,
+      "tau_roi": 94,
+      "tau_di_chuyen": 52
+    },
+    "2026-04-25": {
+      "tau_den": 98,
+      "tau_roi": 92,
+      "tau_di_chuyen": 52
+    },
+    "2026-04-26": {
+      "tau_den": 97,
+      "tau_roi": 100,
+      "tau_di_chuyen": 32
+    },
+    "2026-04-27": {
+      "tau_den": 76,
+      "tau_roi": 84,
+      "tau_di_chuyen": 54
+    },
+    "2026-04-28": {
+      "tau_den": 98,
+      "tau_roi": 86,
+      "tau_di_chuyen": 55
+    },
+    "2026-04-29": {
+      "tau_den": 96,
+      "tau_roi": 93,
+      "tau_di_chuyen": 54
+    },
+    "2026-04-30": {
+      "tau_den": 100,
+      "tau_roi": 84,
+      "tau_di_chuyen": 49
+    },
+    "2026-05-01": {
+      "tau_den": 94,
+      "tau_roi": 92,
+      "tau_di_chuyen": 34
+    },
+    "2026-05-02": {
+      "tau_den": 73,
+      "tau_roi": 76,
+      "tau_di_chuyen": 60
+    },
+    "2026-05-03": {
+      "tau_den": 85,
+      "tau_roi": 77,
+      "tau_di_chuyen": 45
+    },
+    "2026-05-04": {
+      "tau_den": 85,
+      "tau_roi": 92,
+      "tau_di_chuyen": 38
+    },
+    "2026-05-05": {
+      "tau_den": 97,
+      "tau_roi": 90,
+      "tau_di_chuyen": 65
+    },
+    "2026-05-06": {
+      "tau_den": 90,
+      "tau_roi": 95,
+      "tau_di_chuyen": 66
+    },
+    "2026-05-07": {
+      "tau_den": 86,
+      "tau_roi": 102,
+      "tau_di_chuyen": 60
+    },
+    "2026-05-08": {
+      "tau_den": 75,
+      "tau_roi": 94,
+      "tau_di_chuyen": 47
+    },
+    "2026-05-09": {
+      "tau_den": 111,
+      "tau_roi": 87,
+      "tau_di_chuyen": 54
+    },
+    "2026-05-10": {
+      "tau_den": 68,
+      "tau_roi": 87,
+      "tau_di_chuyen": 46
+    },
+    "2026-05-11": {
+      "tau_den": 71,
+      "tau_roi": 82,
+      "tau_di_chuyen": 51
+    },
+    "2026-05-12": {
+      "tau_den": 87,
+      "tau_roi": 88,
+      "tau_di_chuyen": 49
+    },
+    "2026-05-13": {
+      "tau_den": 83,
+      "tau_roi": 72,
+      "tau_di_chuyen": 75
+    },
+    "2026-05-14": {
+      "tau_den": 85,
+      "tau_roi": 85,
+      "tau_di_chuyen": 52
+    },
+    "2026-05-15": {
+      "tau_den": 83,
+      "tau_roi": 86,
+      "tau_di_chuyen": 48
+    },
+    "2026-05-16": {
+      "tau_den": 79,
+      "tau_roi": 95,
+      "tau_di_chuyen": 37
+    },
+    "2026-05-17": {
+      "tau_den": 85,
+      "tau_roi": 81,
+      "tau_di_chuyen": 33
+    },
+    "2026-05-18": {
+      "tau_den": 73,
+      "tau_roi": 73,
+      "tau_di_chuyen": 45
+    },
+    "2026-05-19": {
+      "tau_den": 98,
+      "tau_roi": 93,
+      "tau_di_chuyen": 37
+    },
+    "2026-05-20": {
+      "tau_den": 90,
+      "tau_roi": 78,
+      "tau_di_chuyen": 49
+    },
+    "2026-05-21": {
+      "tau_den": 85,
+      "tau_roi": 96,
+      "tau_di_chuyen": 42
+    },
+    "2026-05-22": {
+      "tau_den": 82,
+      "tau_roi": 81,
+      "tau_di_chuyen": 49
+    },
+    "2026-05-23": {
+      "tau_den": 88,
+      "tau_roi": 103,
+      "tau_di_chuyen": 40
+    },
+    "2026-05-24": {
+      "tau_den": 85,
+      "tau_roi": 88,
+      "tau_di_chuyen": 42
+    },
+    "2026-05-25": {
+      "tau_den": 84,
+      "tau_roi": 80,
+      "tau_di_chuyen": 42
+    },
+    "2026-05-26": {
+      "tau_den": 95,
+      "tau_roi": 84,
+      "tau_di_chuyen": 49
+    },
+    "2026-05-27": {
+      "tau_den": 78,
+      "tau_roi": 76,
+      "tau_di_chuyen": 56
+    },
+    "2026-05-28": {
+      "tau_den": 96,
+      "tau_roi": 91,
+      "tau_di_chuyen": 57
+    },
+    "2026-05-29": {
+      "tau_den": 85,
+      "tau_roi": 75,
+      "tau_di_chuyen": 40
+    },
+    "2026-05-30": {
+      "tau_den": 78,
+      "tau_roi": 82,
+      "tau_di_chuyen": 54
+    },
+    "2026-05-31": {
+      "tau_den": 86,
+      "tau_roi": 74,
+      "tau_di_chuyen": 35
+    },
+    "2026-06-01": {
+      "tau_den": 81,
+      "tau_roi": 74,
+      "tau_di_chuyen": 57
+    },
+    "2026-06-02": {
+      "tau_den": 81,
+      "tau_roi": 84,
+      "tau_di_chuyen": 55
+    },
+    "2026-06-03": {
+      "tau_den": 73,
+      "tau_roi": 80,
+      "tau_di_chuyen": 51
+    },
+    "2026-06-04": {
+      "tau_den": 80,
+      "tau_roi": 90,
+      "tau_di_chuyen": 55
+    },
+    "2026-06-05": {
+      "tau_den": 106,
+      "tau_roi": 90,
+      "tau_di_chuyen": 53
+    },
+    "2026-06-06": {
+      "tau_den": 90,
+      "tau_roi": 90,
+      "tau_di_chuyen": 52
+    },
+    "2026-06-07": {
+      "tau_den": 88,
+      "tau_roi": 93,
+      "tau_di_chuyen": 29
+    },
+    "2026-06-08": {
+      "tau_den": 97,
+      "tau_roi": 95,
+      "tau_di_chuyen": 47
+    },
+    "2026-06-09": {
+      "tau_den": 99,
+      "tau_roi": 90,
+      "tau_di_chuyen": 44
+    },
+    "2026-06-10": {
+      "tau_den": 89,
+      "tau_roi": 97,
+      "tau_di_chuyen": 52
+    },
+    "2026-06-11": {
+      "tau_den": 94,
+      "tau_roi": 86,
+      "tau_di_chuyen": 66
+    },
+    "2026-06-12": {
+      "tau_den": 86,
+      "tau_roi": 97,
+      "tau_di_chuyen": 54
+    },
+    "2026-06-13": {
+      "tau_den": 96,
+      "tau_roi": 100,
+      "tau_di_chuyen": 51
+    },
+    "2026-06-14": {
+      "tau_den": 89,
+      "tau_roi": 94,
+      "tau_di_chuyen": 42
+    },
+    "2026-06-15": {
+      "tau_den": 93,
+      "tau_roi": 82,
+      "tau_di_chuyen": 50
+    },
+    "2026-06-16": {
+      "tau_den": 90,
+      "tau_roi": 105,
+      "tau_di_chuyen": 42
+    },
+    "2026-06-17": {
+      "tau_den": 98,
+      "tau_roi": 96,
+      "tau_di_chuyen": 39
+    },
+    "2026-06-18": {
+      "tau_den": 86,
+      "tau_roi": 83,
+      "tau_di_chuyen": 52
+    },
+    "2026-06-19": {
+      "tau_den": 101,
+      "tau_roi": 102,
+      "tau_di_chuyen": 43
+    },
+    "2026-06-20": {
+      "tau_den": 93,
+      "tau_roi": 94,
+      "tau_di_chuyen": 54
+    },
+    "2026-06-21": {
+      "tau_den": 95,
+      "tau_roi": 94,
+      "tau_di_chuyen": 57
+    },
+    "2026-06-22": {
+      "tau_den": 78,
+      "tau_roi": 87,
+      "tau_di_chuyen": 50
+    },
+    "2026-06-23": {
+      "tau_den": 110,
+      "tau_roi": 89,
+      "tau_di_chuyen": 45
+    },
+    "2026-06-24": {
+      "tau_den": 84,
+      "tau_roi": 83,
+      "tau_di_chuyen": 50
+    },
+    "2026-06-25": {
+      "tau_den": 88,
+      "tau_roi": 92,
+      "tau_di_chuyen": 44
+    },
+    "2026-06-26": {
+      "tau_den": 90,
+      "tau_roi": 95,
+      "tau_di_chuyen": 39
+    },
+    "2026-06-27": {
+      "tau_den": 96,
+      "tau_roi": 101,
+      "tau_di_chuyen": 59
+    },
+    "2026-06-28": {
+      "tau_den": 92,
+      "tau_roi": 85,
+      "tau_di_chuyen": 38
+    },
+    "2026-06-29": {
+      "tau_den": 89,
+      "tau_roi": 79,
+      "tau_di_chuyen": 48
+    },
+    "2026-06-30": {
+      "tau_den": 87,
+      "tau_roi": 116,
+      "tau_di_chuyen": 54
+    },
+    "2026-07-01": {
+      "tau_den": 97,
+      "tau_roi": 76,
+      "tau_di_chuyen": 46
+    },
+    "2026-07-02": {
+      "tau_den": 79,
+      "tau_roi": 82,
+      "tau_di_chuyen": 73
+    },
+    "2026-07-03": {
+      "tau_den": 84,
+      "tau_roi": 102,
+      "tau_di_chuyen": 70
+    },
+    "2026-07-04": {
+      "tau_den": 95,
+      "tau_roi": 95,
+      "tau_di_chuyen": 61
+    },
+    "2026-07-05": {
+      "tau_den": 92,
+      "tau_roi": 89,
+      "tau_di_chuyen": 44
+    },
+    "2026-07-06": {
+      "tau_den": 94,
+      "tau_roi": 82,
+      "tau_di_chuyen": 56
+    },
+    "2026-07-07": {
+      "tau_den": 93,
+      "tau_roi": 82,
+      "tau_di_chuyen": 61
+    },
+    "2026-07-08": {
+      "tau_den": 73,
+      "tau_roi": 84,
+      "tau_di_chuyen": 59
+    },
+    "2026-07-09": {
+      "tau_den": 70,
+      "tau_roi": 93,
+      "tau_di_chuyen": 48
+    },
+    "2026-07-10": {
+      "tau_den": 84,
+      "tau_roi": 79,
+      "tau_di_chuyen": 46
+    },
+    "2026-07-11": {
+      "tau_den": 99,
+      "tau_roi": 81,
+      "tau_di_chuyen": 58
+    },
+    "2026-07-12": {
+      "tau_den": 102,
+      "tau_roi": 78,
+      "tau_di_chuyen": 47
+    },
+    "2026-07-13": {
+      "tau_den": 69,
+      "tau_roi": 75,
+      "tau_di_chuyen": 62
+    },
+    "2026-07-14": {
+      "tau_den": 95,
+      "tau_roi": 114,
+      "tau_di_chuyen": 53
+    },
+    "2026-07-15": {
+      "tau_den": 73,
+      "tau_roi": 83,
+      "tau_di_chuyen": 56
+    },
+    "2026-07-16": {
+      "tau_den": 73,
+      "tau_roi": 70,
+      "tau_di_chuyen": 46
+    },
+    "2026-07-17": {
+      "tau_den": 75,
+      "tau_roi": 92,
+      "tau_di_chuyen": 43
+    },
+    "2026-07-18": {
+      "tau_den": 94,
+      "tau_roi": 76,
+      "tau_di_chuyen": 66
+    },
+    "2026-07-19": {
+      "tau_den": 81,
+      "tau_roi": 90,
+      "tau_di_chuyen": 48
+    },
+    "2026-07-20": {
+      "tau_den": 86,
+      "tau_roi": 89,
+      "tau_di_chuyen": 51
+    },
+    "2026-07-21": {
+      "tau_den": 78,
+      "tau_roi": 101,
+      "tau_di_chuyen": 52
+    },
+    "2026-07-22": {
+      "tau_den": 93,
+      "tau_roi": 90,
+      "tau_di_chuyen": 58
+    },
+    "2026-07-23": {
+      "tau_den": 95,
+      "tau_roi": 87,
+      "tau_di_chuyen": 48
+    },
+    "2026-07-24": {
+      "tau_den": 95,
+      "tau_roi": 90,
+      "tau_di_chuyen": 54
+    },
+    "2026-07-25": {
+      "tau_den": 89,
+      "tau_roi": 86,
+      "tau_di_chuyen": 78
+    },
+    "2026-07-26": {
+      "tau_den": 82,
+      "tau_roi": 81,
+      "tau_di_chuyen": 56
+    },
+    "2026-07-27": {
+      "tau_den": 86,
+      "tau_roi": 84,
+      "tau_di_chuyen": 71
+    },
+    "2026-07-28": {
+      "tau_den": 97,
+      "tau_roi": 88,
+      "tau_di_chuyen": 72
+    },
+    "2026-07-29": {
+      "tau_den": 77,
+      "tau_roi": 96,
+      "tau_di_chuyen": 64
+    },
+    "2026-07-30": {
+      "tau_den": 92,
+      "tau_roi": 103,
+      "tau_di_chuyen": 47
+    },
+    "2026-07-31": {
+      "tau_den": 85,
+      "tau_roi": 90,
+      "tau_di_chuyen": 41
+    },
+    "2026-08-01": {
+      "tau_den": 92,
+      "tau_roi": 80,
+      "tau_di_chuyen": 56
+    },
+    "2026-08-02": {
+      "tau_den": 76,
+      "tau_roi": 82,
+      "tau_di_chuyen": 51
+    },
+    "2026-08-03": {
+      "tau_den": 94,
+      "tau_roi": 86,
+      "tau_di_chuyen": 58
+    },
+    "2026-08-04": {
+      "tau_den": 81,
+      "tau_roi": 85,
+      "tau_di_chuyen": 58
+    },
+    "2026-08-05": {
+      "tau_den": 80,
+      "tau_roi": 101,
+      "tau_di_chuyen": 36
+    },
+    "2026-08-06": {
+      "tau_den": 106,
+      "tau_roi": 85,
+      "tau_di_chuyen": 60
+    },
+    "2026-08-07": {
+      "tau_den": 81,
+      "tau_roi": 87,
+      "tau_di_chuyen": 65
+    },
+    "2026-08-08": {
+      "tau_den": 94,
+      "tau_roi": 73,
+      "tau_di_chuyen": 42
+    },
+    "2026-08-09": {
+      "tau_den": 65,
+      "tau_roi": 63,
+      "tau_di_chuyen": 51
+    },
+    "2026-08-10": {
+      "tau_den": 81,
+      "tau_roi": 88,
+      "tau_di_chuyen": 55
+    },
+    "2026-08-11": {
+      "tau_den": 67,
+      "tau_roi": 68,
+      "tau_di_chuyen": 76
+    },
+    "2026-08-12": {
+      "tau_den": 69,
+      "tau_roi": 77,
+      "tau_di_chuyen": 72
+    },
+    "2026-08-13": {
+      "tau_den": 75,
+      "tau_roi": 84,
+      "tau_di_chuyen": 65
+    },
+    "2026-08-14": {
+      "tau_den": 74,
+      "tau_roi": 68,
+      "tau_di_chuyen": 62
+    },
+    "2026-08-15": {
+      "tau_den": 76,
+      "tau_roi": 72,
+      "tau_di_chuyen": 36
+    },
+    "2026-08-16": {
+      "tau_den": 78,
+      "tau_roi": 75,
+      "tau_di_chuyen": 46
+    },
+    "2026-08-17": {
+      "tau_den": 70,
+      "tau_roi": 82,
+      "tau_di_chuyen": 55
+    },
+    "2026-08-18": {
+      "tau_den": 80,
+      "tau_roi": 84,
+      "tau_di_chuyen": 50
+    },
+    "2026-08-19": {
+      "tau_den": 89,
+      "tau_roi": 69,
+      "tau_di_chuyen": 37
+    },
+    "2026-08-20": {
+      "tau_den": 80,
+      "tau_roi": 77,
+      "tau_di_chuyen": 83
+    },
+    "2026-08-21": {
+      "tau_den": 83,
+      "tau_roi": 94,
+      "tau_di_chuyen": 56
+    },
+    "2026-08-22": {
+      "tau_den": 73,
+      "tau_roi": 74,
+      "tau_di_chuyen": 54
+    },
+    "2026-08-23": {
+      "tau_den": 77,
+      "tau_roi": 72,
+      "tau_di_chuyen": 43
+    },
+    "2026-08-24": {
+      "tau_den": 75,
+      "tau_roi": 70,
+      "tau_di_chuyen": 50
+    },
+    "2026-08-25": {
+      "tau_den": 83,
+      "tau_roi": 92,
+      "tau_di_chuyen": 56
+    },
+    "2026-08-26": {
+      "tau_den": 82,
+      "tau_roi": 82,
+      "tau_di_chuyen": 69
+    },
+    "2026-08-27": {
+      "tau_den": 67,
+      "tau_roi": 80,
+      "tau_di_chuyen": 60
+    },
+    "2026-08-28": {
+      "tau_den": 87,
+      "tau_roi": 100,
+      "tau_di_chuyen": 61
+    },
+    "2026-08-29": {
+      "tau_den": 64,
+      "tau_roi": 66,
+      "tau_di_chuyen": 66
+    },
+    "2026-08-30": {
+      "tau_den": 73,
+      "tau_roi": 75,
+      "tau_di_chuyen": 53
+    },
+    "2026-08-31": {
+      "tau_den": 93,
+      "tau_roi": 73,
+      "tau_di_chuyen": 39
+    },
+    "2026-09-01": {
+      "tau_den": 59,
+      "tau_roi": 73,
+      "tau_di_chuyen": 49
+    },
+    "2026-09-02": {
+      "tau_den": 67,
+      "tau_roi": 67,
+      "tau_di_chuyen": 40
+    },
+    "2026-09-03": {
+      "tau_den": 81,
+      "tau_roi": 68,
+      "tau_di_chuyen": 57
+    },
+    "2026-09-04": {
+      "tau_den": 72,
+      "tau_roi": 79,
+      "tau_di_chuyen": 70
+    },
+    "2026-09-05": {
+      "tau_den": 79,
+      "tau_roi": 94,
+      "tau_di_chuyen": 52
+    },
+    "2026-09-06": {
+      "tau_den": 79,
+      "tau_roi": 76,
+      "tau_di_chuyen": 38
+    },
+    "2026-09-07": {
+      "tau_den": 61,
+      "tau_roi": 68,
+      "tau_di_chuyen": 44
+    },
+    "2026-09-08": {
+      "tau_den": 72,
+      "tau_roi": 68,
+      "tau_di_chuyen": 55
+    },
+    "2026-09-09": {
+      "tau_den": 98,
+      "tau_roi": 85,
+      "tau_di_chuyen": 53
+    },
+    "2026-09-10": {
+      "tau_den": 64,
+      "tau_roi": 75,
+      "tau_di_chuyen": 40
+    },
+    "2026-09-11": {
+      "tau_den": 84,
+      "tau_roi": 73,
+      "tau_di_chuyen": 41
+    },
+    "2026-09-12": {
+      "tau_den": 76,
+      "tau_roi": 74,
+      "tau_di_chuyen": 44
+    },
+    "2026-09-13": {
+      "tau_den": 77,
+      "tau_roi": 75,
+      "tau_di_chuyen": 38
+    },
+    "2026-09-14": {
+      "tau_den": 70,
+      "tau_roi": 79,
+      "tau_di_chuyen": 69
+    },
+    "2026-09-15": {
+      "tau_den": 78,
+      "tau_roi": 92,
+      "tau_di_chuyen": 52
+    },
+    "2026-09-16": {
+      "tau_den": 74,
+      "tau_roi": 70,
+      "tau_di_chuyen": 43
+    },
+    "2026-09-17": {
+      "tau_den": 75,
+      "tau_roi": 71,
+      "tau_di_chuyen": 37
+    },
+    "2026-09-18": {
+      "tau_den": 63,
+      "tau_roi": 70,
+      "tau_di_chuyen": 38
+    },
+    "2026-09-19": {
+      "tau_den": 86,
+      "tau_roi": 76,
+      "tau_di_chuyen": 45
+    },
+    "2026-09-20": {
+      "tau_den": 77,
+      "tau_roi": 67,
+      "tau_di_chuyen": 33
+    },
+    "2026-09-21": {
+      "tau_den": 77,
+      "tau_roi": 78,
+      "tau_di_chuyen": 38
+    },
+    "2026-09-22": {
+      "tau_den": 83,
+      "tau_roi": 66,
+      "tau_di_chuyen": 48
+    },
+    "2026-09-23": {
+      "tau_den": 81,
+      "tau_roi": 68,
+      "tau_di_chuyen": 50
+    },
+    "2026-09-24": {
+      "tau_den": 79,
+      "tau_roi": 92,
+      "tau_di_chuyen": 60
+    },
+    "2026-09-25": {
+      "tau_den": 83,
+      "tau_roi": 77,
+      "tau_di_chuyen": 50
+    },
+    "2026-09-26": {
+      "tau_den": 80,
+      "tau_roi": 97,
+      "tau_di_chuyen": 39
+    },
+    "2026-09-27": {
+      "tau_den": 81,
+      "tau_roi": 84,
+      "tau_di_chuyen": 45
+    },
+    "2026-09-28": {
+      "tau_den": 65,
+      "tau_roi": 65,
+      "tau_di_chuyen": 44
+    },
+    "2026-09-29": {
+      "tau_den": 83,
+      "tau_roi": 80,
+      "tau_di_chuyen": 51
+    },
+    "2026-09-30": {
+      "tau_den": 69,
+      "tau_roi": 65,
+      "tau_di_chuyen": 40
+    },
+    "2026-10-01": {
+      "tau_den": 85,
+      "tau_roi": 81,
+      "tau_di_chuyen": 58
+    },
+    "2026-10-02": {
+      "tau_den": 97,
+      "tau_roi": 91,
+      "tau_di_chuyen": 51
+    },
+    "2026-10-03": {
+      "tau_den": 85,
+      "tau_roi": 94,
+      "tau_di_chuyen": 53
+    },
+    "2026-10-04": {
+      "tau_den": 68,
+      "tau_roi": 71,
+      "tau_di_chuyen": 46
+    },
+    "2026-10-05": {
+      "tau_den": 72,
+      "tau_roi": 71,
+      "tau_di_chuyen": 57
+    },
+    "2026-10-06": {
+      "tau_den": 77,
+      "tau_roi": 94,
+      "tau_di_chuyen": 47
+    },
+    "2026-10-07": {
+      "tau_den": 78,
+      "tau_roi": 91,
+      "tau_di_chuyen": 56
+    },
+    "2026-10-08": {
+      "tau_den": 100,
+      "tau_roi": 77,
+      "tau_di_chuyen": 46
+    },
+    "2026-10-09": {
+      "tau_den": 80,
+      "tau_roi": 84,
+      "tau_di_chuyen": 57
+    },
+    "2026-10-10": {
+      "tau_den": 77,
+      "tau_roi": 76,
+      "tau_di_chuyen": 46
+    },
+    "2026-10-11": {
+      "tau_den": 86,
+      "tau_roi": 81,
+      "tau_di_chuyen": 48
+    },
+    "2026-10-12": {
+      "tau_den": 90,
+      "tau_roi": 80,
+      "tau_di_chuyen": 52
+    },
+    "2026-10-13": {
+      "tau_den": 81,
+      "tau_roi": 94,
+      "tau_di_chuyen": 64
+    },
+    "2026-10-14": {
+      "tau_den": 91,
+      "tau_roi": 94,
+      "tau_di_chuyen": 45
+    },
+    "2026-10-15": {
+      "tau_den": 81,
+      "tau_roi": 91,
+      "tau_di_chuyen": 43
+    },
+    "2026-10-16": {
+      "tau_den": 83,
+      "tau_roi": 74,
+      "tau_di_chuyen": 52
+    },
+    "2026-10-17": {
+      "tau_den": 92,
+      "tau_roi": 86,
+      "tau_di_chuyen": 65
+    },
+    "2026-10-18": {
+      "tau_den": 87,
+      "tau_roi": 77,
+      "tau_di_chuyen": 43
+    },
+    "2026-10-19": {
+      "tau_den": 72,
+      "tau_roi": 85,
+      "tau_di_chuyen": 63
+    },
+    "2026-10-20": {
+      "tau_den": 90,
+      "tau_roi": 97,
+      "tau_di_chuyen": 58
+    },
+    "2026-10-21": {
+      "tau_den": 89,
+      "tau_roi": 82,
+      "tau_di_chuyen": 55
+    },
+    "2026-10-22": {
+      "tau_den": 92,
+      "tau_roi": 87,
+      "tau_di_chuyen": 51
+    },
+    "2026-10-23": {
+      "tau_den": 80,
+      "tau_roi": 82,
+      "tau_di_chuyen": 69
+    },
+    "2026-10-24": {
+      "tau_den": 89,
+      "tau_roi": 100,
+      "tau_di_chuyen": 57
+    },
+    "2026-10-25": {
+      "tau_den": 78,
+      "tau_roi": 86,
+      "tau_di_chuyen": 51
+    },
+    "2026-10-26": {
+      "tau_den": 87,
+      "tau_roi": 74,
+      "tau_di_chuyen": 64
+    },
+    "2026-10-27": {
+      "tau_den": 72,
+      "tau_roi": 79,
+      "tau_di_chuyen": 62
+    },
+    "2026-10-28": {
+      "tau_den": 85,
+      "tau_roi": 85,
+      "tau_di_chuyen": 46
+    },
+    "2026-10-29": {
+      "tau_den": 73,
+      "tau_roi": 80,
+      "tau_di_chuyen": 46
+    },
+    "2026-10-30": {
+      "tau_den": 82,
+      "tau_roi": 77,
+      "tau_di_chuyen": 52
+    },
+    "2026-10-31": {
+      "tau_den": 75,
+      "tau_roi": 74,
+      "tau_di_chuyen": 29
+    },
+    "2026-11-01": {
+      "tau_den": 79,
+      "tau_roi": 73,
+      "tau_di_chuyen": 40
+    },
+    "2026-11-02": {
+      "tau_den": 67,
+      "tau_roi": 69,
+      "tau_di_chuyen": 41
+    },
+    "2026-11-03": {
+      "tau_den": 95,
+      "tau_roi": 89,
+      "tau_di_chuyen": 49
+    },
+    "2026-11-04": {
+      "tau_den": 92,
+      "tau_roi": 77,
+      "tau_di_chuyen": 47
+    },
+    "2026-11-05": {
+      "tau_den": 77,
+      "tau_roi": 96,
+      "tau_di_chuyen": 73
+    },
+    "2026-11-06": {
+      "tau_den": 82,
+      "tau_roi": 73,
+      "tau_di_chuyen": 39
+    },
+    "2026-11-07": {
+      "tau_den": 81,
+      "tau_roi": 71,
+      "tau_di_chuyen": 47
+    },
+    "2026-11-08": {
+      "tau_den": 72,
+      "tau_roi": 73,
+      "tau_di_chuyen": 57
+    },
+    "2026-11-09": {
+      "tau_den": 80,
+      "tau_roi": 57,
+      "tau_di_chuyen": 57
+    },
+    "2026-11-10": {
+      "tau_den": 88,
+      "tau_roi": 69,
+      "tau_di_chuyen": 53
+    },
+    "2026-11-11": {
+      "tau_den": 72,
+      "tau_roi": 83,
+      "tau_di_chuyen": 54
+    },
+    "2026-11-12": {
+      "tau_den": 67,
+      "tau_roi": 106,
+      "tau_di_chuyen": 52
+    },
+    "2026-11-13": {
+      "tau_den": 72,
+      "tau_roi": 87,
+      "tau_di_chuyen": 37
+    },
+    "2026-11-14": {
+      "tau_den": 76,
+      "tau_roi": 80,
+      "tau_di_chuyen": 43
+    },
+    "2026-11-15": {
+      "tau_den": 80,
+      "tau_roi": 80,
+      "tau_di_chuyen": 34
+    },
+    "2026-11-16": {
+      "tau_den": 96,
+      "tau_roi": 75,
+      "tau_di_chuyen": 32
+    },
+    "2026-11-17": {
+      "tau_den": 95,
+      "tau_roi": 86,
+      "tau_di_chuyen": 53
+    },
+    "2026-11-18": {
+      "tau_den": 92,
+      "tau_roi": 78,
+      "tau_di_chuyen": 52
+    },
+    "2026-11-19": {
+      "tau_den": 94,
+      "tau_roi": 73,
+      "tau_di_chuyen": 46
+    },
+    "2026-11-20": {
+      "tau_den": 89,
+      "tau_roi": 86,
+      "tau_di_chuyen": 61
+    },
+    "2026-11-21": {
+      "tau_den": 67,
+      "tau_roi": 76,
+      "tau_di_chuyen": 53
+    },
+    "2026-11-22": {
+      "tau_den": 62,
+      "tau_roi": 81,
+      "tau_di_chuyen": 48
+    },
+    "2026-11-23": {
+      "tau_den": 76,
+      "tau_roi": 84,
+      "tau_di_chuyen": 58
+    },
+    "2026-11-24": {
+      "tau_den": 77,
+      "tau_roi": 74,
+      "tau_di_chuyen": 50
+    },
+    "2026-11-25": {
+      "tau_den": 84,
+      "tau_roi": 70,
+      "tau_di_chuyen": 49
+    },
+    "2026-11-26": {
+      "tau_den": 82,
+      "tau_roi": 83,
+      "tau_di_chuyen": 55
+    },
+    "2026-11-27": {
+      "tau_den": 78,
+      "tau_roi": 74,
+      "tau_di_chuyen": 38
+    },
+    "2026-11-28": {
+      "tau_den": 71,
+      "tau_roi": 85,
+      "tau_di_chuyen": 56
+    },
+    "2026-11-29": {
+      "tau_den": 72,
+      "tau_roi": 73,
+      "tau_di_chuyen": 44
+    },
+    "2026-11-30": {
+      "tau_den": 66,
+      "tau_roi": 58,
+      "tau_di_chuyen": 63
+    },
+    "2026-12-01": {
+      "tau_den": 83,
+      "tau_roi": 80,
+      "tau_di_chuyen": 57
+    },
+    "2026-12-02": {
+      "tau_den": 84,
+      "tau_roi": 77,
+      "tau_di_chuyen": 50
+    },
+    "2026-12-03": {
+      "tau_den": 78,
+      "tau_roi": 80,
+      "tau_di_chuyen": 62
+    },
+    "2026-12-04": {
+      "tau_den": 91,
+      "tau_roi": 85,
+      "tau_di_chuyen": 49
+    },
+    "2026-12-05": {
+      "tau_den": 82,
+      "tau_roi": 94,
+      "tau_di_chuyen": 54
+    },
+    "2026-12-06": {
+      "tau_den": 78,
+      "tau_roi": 75,
+      "tau_di_chuyen": 44
+    },
+    "2026-12-07": {
+      "tau_den": 87,
+      "tau_roi": 66,
+      "tau_di_chuyen": 55
+    },
+    "2026-12-08": {
+      "tau_den": 98,
+      "tau_roi": 93,
+      "tau_di_chuyen": 47
+    },
+    "2026-12-09": {
+      "tau_den": 71,
+      "tau_roi": 70,
+      "tau_di_chuyen": 56
+    },
+    "2026-12-10": {
+      "tau_den": 86,
+      "tau_roi": 87,
+      "tau_di_chuyen": 57
+    },
+    "2026-12-11": {
+      "tau_den": 78,
+      "tau_roi": 81,
+      "tau_di_chuyen": 52
+    },
+    "2026-12-12": {
+      "tau_den": 77,
+      "tau_roi": 76,
+      "tau_di_chuyen": 51
+    },
+    "2026-12-13": {
+      "tau_den": 67,
+      "tau_roi": 75,
+      "tau_di_chuyen": 51
+    },
+    "2026-12-14": {
+      "tau_den": 94,
+      "tau_roi": 60,
+      "tau_di_chuyen": 59
+    },
+    "2026-12-15": {
+      "tau_den": 74,
+      "tau_roi": 66,
+      "tau_di_chuyen": 51
+    },
+    "2026-12-16": {
+      "tau_den": 92,
+      "tau_roi": 80,
+      "tau_di_chuyen": 77
+    },
+    "2026-12-17": {
+      "tau_den": 85,
+      "tau_roi": 95,
+      "tau_di_chuyen": 57
+    },
+    "2026-12-18": {
+      "tau_den": 75,
+      "tau_roi": 76,
+      "tau_di_chuyen": 65
+    },
+    "2026-12-19": {
+      "tau_den": 76,
+      "tau_roi": 77,
+      "tau_di_chuyen": 71
+    },
+    "2026-12-20": {
+      "tau_den": 88,
+      "tau_roi": 65,
+      "tau_di_chuyen": 53
+    }
+  },
+  "sha256": {
+    "tau_den.csv": "12bc4aa87d5342eacb84bfac1cf0defae983c9538e8c33caf2f1019bc7811430",
+    "tau_roi.csv": "f94db29459f52a535c68e2c0583d5c583ff9a78a9ccc814ece431ea283701142",
+    "tau_di_chuyen.csv": "531c6a4c3823df4e7af7b4d58d80c58d059b2bea35b85a3fca9723dca3d6d644",
+    "_audit.jsonl": "f25379e269925177cce93ac9bf17170872aebf1bf3743f1392a8afa40a8d2ef5"
+  },
+  "proposal_match": {
+    "tau_den": false,
+    "tau_roi": false,
+    "tau_di_chuyen": false
+  }
+}

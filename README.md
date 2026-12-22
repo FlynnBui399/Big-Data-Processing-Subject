@@ -12,7 +12,9 @@ Thư mục [Dataset/](Dataset/) chứa **115.636 mục kế hoạch trong 507 ng
 | Tàu rời | [tau_roi.csv](Dataset/tau_roi.csv) | 44.536 | Dự kiến rời SG | 13:00–13:59 |
 | Tàu di chuyển | [tau_di_chuyen.csv](Dataset/tau_di_chuyen.csv) | 26.271 | Giờ dời | 10:00–10:59 |
 
-Cả ba tệp thuộc đợt `20261222T212424_4fff9eb8`, bắt đầu lúc 21:24:24 ngày 22/12/2026 theo giờ Việt Nam. Số liệu của đợt này cao hơn 90 mục so với 115.546 mục trong bảng 1 của proposal. [Nguồn lịch tàu của Cảng vụ Hàng hải TP.HCM](https://cangvuhanghaitphcm.gov.vn/index.aspx?page=shipschedule&cat=3146)
+Cả ba tệp thuộc đợt [20261222T212424_4fff9eb8](ingestion/staging/20261222T212424_4fff9eb8/), bắt đầu lúc 21:24:24 ngày 22/12/2026 theo giờ Việt Nam. Thư mục đợt chứa cùng ba CSV kèm số liệu đối chiếu và nhật ký chất lượng. Khi tổng hợp, chỉ đọc CSV từ một trong hai thư mục để tránh đếm hai lần.
+
+Số liệu của đợt này cao hơn 90 mục so với 115.546 mục trong bảng 1 của proposal. [Nguồn lịch tàu của Cảng vụ Hàng hải TP.HCM](https://cangvuhanghaitphcm.gov.vn/index.aspx?page=shipschedule&cat=3146)
 
 ### Cách lấy và đọc dữ liệu
 
