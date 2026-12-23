@@ -15,7 +15,10 @@ def main():
     data = json.loads((OUTPUT_DIR / "benchmark_results.json").read_text(encoding="utf-8"))
     records = data["benchmarks"]
 
-    scales = [f"{r['scale']}\n({r['rows']:,} dòng)" for r in records]
+    def short_rows(n: int) -> str:
+        return f"{n / 1e6:.2f}M" if n >= 1_000_000 else f"{n / 1e3:.0f}K"
+
+    scales = [f"{r['scale']}\n({short_rows(r['rows'])})" for r in records]
     x = np.arange(len(scales))
     w = 0.34
 
