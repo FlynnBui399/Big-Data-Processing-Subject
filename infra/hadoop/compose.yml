@@ -10,12 +10,16 @@ services:
     hostname: dinhkhuong-master
     profiles: [master]
     command: [master]
+    environment:
+      PYTHONPATH: /workspace
     ports:
       - "127.0.0.1:9870:9870"
       - "127.0.0.1:8088:8088"
       - "127.0.0.1:19888:19888"
     volumes:
       - master-data:/hadoop
+      - ../spark/spark-defaults.conf:/opt/spark/conf/spark-defaults.conf:ro
+      - ../..:/workspace
 
   xuanthanh-slave1:
     <<: *hadoop

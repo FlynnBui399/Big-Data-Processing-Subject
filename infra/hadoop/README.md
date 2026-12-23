@@ -31,24 +31,60 @@ sudo docker swarm join --advertise-addr "$SLAVE_IP" \
 
 Master chạy `sudo docker node ls` để xác nhận ba máy ở trạng thái `Ready`. Cho phép TCP `2377` đến master và TCP/UDP `7946`, UDP `4789` giữa ba máy trong mạng riêng. [Docker overlay](https://docs.docker.com/engine/network/drivers/overlay/)
 
-## 2. Chạy một service trên mỗi máy
+## 2. Chạy một service trên mỗi máy (Chế độ cụm 3 máy `lakehouse-cluster`)
 
-Chép cùng thư mục project đến ba máy. Mở terminal tại thư mục gốc project. Chạy lệnh của **Đình Khương trước**, sau đó hai người còn lại chạy lệnh tương ứng trên máy của mình.
+Chép cùng thư mục project đến ba máy. Mở terminal tại thư mục gốc project. Dùng tên project `-p lakehouse-cluster` và mạng `HADOOP_NETWORK=hadoop-multi` để tách hẳn bộ volume của cụm 3 máy thật khỏi bộ volume dev 1 máy (tránh lỗi `Incompatible clusterIDs`). Chạy lệnh của **Đình Khương trước**, sau đó hai người còn lại chạy lệnh tương ứng trên máy của mình.
 
 ```bash
 # Máy Đình Khương
-sudo docker compose -f infra/hadoop/compose.yml up -d --build dinhkhuong-master
+sudo HADOOP_NETWORK=hadoop-multi docker compose -p lakehouse-cluster \
+  -f infra/hadoop/compose.yml up -d --build dinhkhuong-master
 
 # Máy Xuân Thanh
-sudo docker compose -f infra/hadoop/compose.yml up -d --build xuanthanh-slave1
+sudo HADOOP_NETWORK=hadoop-multi docker compose -p lakehouse-cluster \
+  -f infra/hadoop/compose.yml up -d --build xuanthanh-slave1
 
 # Máy Tấn Phát
-sudo docker compose -f infra/hadoop/compose.yml up -d --build tanphat-slave2
+sudo HADOOP_NETWORK=hadoop-multi docker compose -p lakehouse-cluster \
+  -f infra/hadoop/compose.yml up -d --build tanphat-slave2
 ```
 
-Lần build đầu tải Hadoop và Java. Mỗi máy lưu dữ liệu trong volume của service mình chạy. Từ thư mục gốc, `sudo docker compose -f infra/hadoop/compose.yml stop <tên-node>` dừng service và giữ volume. Khi khởi động lần sau, dùng lại cùng thư mục project và volume. Ba giao diện quản trị trên master có cổng loopback `9870` (HDFS), `8088` (YARN) và `19888` (JobHistory).
+Lần build đầu tải Hadoop và Java. Mỗi máy lưu dữ liệu trong volume riêng của project `lakehouse-cluster` (`lakehouse-cluster_master-data`, `lakehouse-cluster_slave1-data`, `lakehouse-cluster_slave2-data`).
 
-## 3. Kiểm tra từ máy master
+- Để dừng tạm và giữ nguyên cụm 3 máy cho lần bật lại nhanh:
+  `sudo HADOOP_NETWORK=hadoop-multi docker compose -p lakehouse-cluster -f infra/hadoop/compose.yml stop <tên-node>`
+- Nếu cần chuyển máy về **chế độ dev 1 máy (`lakehouse-local`)**, dùng `down` (**tuyệt đối không thêm `-v`**) để gỡ container nhằm nhả tên `dinhkhuong-master`/`xuanthanh-slave1`/`tanphat-slave2` nhưng **vẫn giữ nguyên 100% volume dữ liệu cụm 3 máy**:
+  `sudo HADOOP_NETWORK=hadoop-multi docker compose -p lakehouse-cluster -f infra/hadoop/compose.yml --profile master --profile slave1 --profile slave2 down`
+
+Ba giao diện quản trị trên master có cổng loopback `9870` (HDFS), `8088` (YARN) và `19888` (JobHistory).
+
+## 3. Tự chạy cả 3 node trên 1 máy khi phát triển (Chế độ `lakehouse-local`)
+
+Trong lúc dev Spark, Delta Lake, Hive Metastore hoặc kiểm thử pipeline mà chưa cần ghép 3 máy vật lý qua Tailscale, mỗi thành viên có thể chạy đủ 1 Master + 2 Slave ngay trên 1 máy (nên chạy trong chính Ubuntu có Docker Engine để dùng chung image đã build). Không cần tạo 3 máy ảo Ubuntu lồng nhau.
+
+```bash
+# 1. Tạo mạng bridge cục bộ (chỉ cần làm 1 lần)
+sudo docker network create hadoop-local
+
+# 2. Bật đủ cả 3 node trên cùng 1 máy với project -p lakehouse-local (volume riêng)
+sudo HADOOP_NETWORK=hadoop-local docker compose -p lakehouse-local \
+  -f infra/hadoop/compose.yml \
+  --profile master --profile slave1 --profile slave2 \
+  up -d --build
+```
+
+Khi kết thúc phiên dev 1 máy (hoặc trước khi bật cụm 3 máy `lakehouse-cluster`), tắt và nhả tên container nhưng giữ nguyên volume dev:
+
+```bash
+sudo HADOOP_NETWORK=hadoop-local docker compose -p lakehouse-local \
+  -f infra/hadoop/compose.yml \
+  --profile master --profile slave1 --profile slave2 down
+```
+
+- **Quy tắc chuyển đổi an toàn:** Không bao giờ dùng chung `-p` giữa 1 máy và 3 máy; không bao giờ chạy `down -v` trừ khi chủ đích xóa trắng toàn bộ HDFS của chế độ đó.
+- **Lưu ý RAM trên 1 máy:** Hiện `yarn-site.xml` cấp `4096 MB` mỗi NodeManager. Máy ≥ 16 GB RAM (cấp Docker/Ubuntu ≥ 8–10 GB) chạy trực tiếp không cần chỉnh; máy 8 GB RAM giữ nguyên `yarn-site.xml` và chỉ hạ tham số lúc `spark-submit` (`--driver-memory 1024m --executor-memory 1024m --conf spark.executor.memoryOverhead=384m`).
+
+## 4. Kiểm tra từ máy master
 
 ```bash
 sudo docker exec -u hadoopminhchau dinhkhuong-master hdfs dfsadmin -report

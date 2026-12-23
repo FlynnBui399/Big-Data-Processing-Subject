@@ -23,7 +23,7 @@ Khi đọc Bronze trên HDFS, chọn đúng mã đợt cho từng ngày. Với b
 Để lấy cả dự án và dữ liệu về máy lần đầu, chạy lệnh sau.
 
 ```sh
-git clone --branch feature/ingestion --single-branch https://github.com/FlynnBui399/Big-Data-Processing-Subject.git
+git clone https://github.com/FlynnBui399/Big-Data-Processing-Subject.git
 ```
 
 - Đọc từng tệp theo tiêu đề cột, dùng UTF-8 có BOM, dấu phẩy phân cách và dấu ngoặc kép bao quanh ô chứa dấu phẩy. Cột `Tàu lai` có thể chứa nhiều tên trong một ô.
@@ -42,4 +42,4 @@ Xem [hướng dẫn Ingestion](ingestion/README.md) để chạy crawler, kiểm
 | 4. Metadata, Catalog & Governance | [governance/](governance/) | Quản lý lược đồ, đăng ký bảng với Hive Metastore và lưu vết chất lượng dữ liệu |
 | 5. Consumption | [consumption/](consumption/) | Trực quan hóa lịch tàu và dự báo lưu lượng theo giờ từ Gold |
 
-Hạ tầng [Hadoop trên Docker](infra/hadoop/README.md) chạy HDFS và YARN với một master và hai worker trên ba máy. Spark và Hive Metastore nằm trong phạm vi triển khai tiếp theo.
+Hạ tầng [Hadoop + Spark + Delta Lake + Hive Metastore trên Docker](infra/HANDOFF.md) hỗ trợ chạy cả **1 máy 3 node (`lakehouse-local`)** khi phát triển lẫn **3 máy vật lý (`lakehouse-cluster`)** khi demo ([hướng dẫn chi tiết cụm Hadoop](infra/hadoop/README.md)). Kế hoạch chia việc từng ngày đến hạn nộp 27/12/2026 nằm tại [docs/reports/tasks/lakehouse-team-plan/](docs/reports/tasks/lakehouse-team-plan/README.md).

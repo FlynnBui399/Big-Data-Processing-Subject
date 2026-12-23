@@ -36,8 +36,8 @@ case "$role" in
         as_hadoop hdfs --daemon start secondarynamenode
         as_hadoop yarn --daemon start resourcemanager
         as_hadoop hdfs dfsadmin -safemode wait
-        as_hadoop hdfs dfs -mkdir -p /mr-history/tmp /mr-history/done
-        as_hadoop hdfs dfs -chmod 1777 /mr-history/tmp
+        as_hadoop hdfs dfs -mkdir -p /mr-history/tmp /mr-history/done /lakehouse/warehouse
+        as_hadoop hdfs dfs -chmod 1777 /mr-history/tmp /lakehouse/warehouse
         as_hadoop mapred --daemon start historyserver
         ;;
     worker)

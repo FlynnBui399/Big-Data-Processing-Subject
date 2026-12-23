@@ -34,4 +34,37 @@ RUN set -eux; \
 COPY config/common/ config/cluster/ ${HADOOP_CONF_DIR}/
 COPY --chmod=0755 entrypoint.sh test.sh /usr/local/bin/
 
+# Cài Python 3, thư viện Ingestion và Spark 3.5.10 + Delta Lake 3.3.0 trên cùng image
+# để Master và 2 Slave có chung môi trường khi chạy PySpark trên YARN.
+ARG SPARK_VERSION=3.5.10
+ARG DELTA_VERSION=3.3.0
+ENV SPARK_HOME=/opt/spark \
+    PYSPARK_PYTHON=/usr/bin/python3 \
+    PYSPARK_DRIVER_PYTHON=/usr/bin/python3
+ENV PATH=${SPARK_HOME}/bin:${PATH}
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+       python3 python3-pip python3-setuptools python3-requests python3-lxml \
+    && rm -rf /var/lib/apt/lists/* \
+    && pip3 install --no-cache-dir --break-system-packages --no-deps "delta-spark==${DELTA_VERSION}"
+
+RUN set -eux; \
+    archive="spark-${SPARK_VERSION}-bin-hadoop3.tgz"; \
+    cd /tmp; \
+    for base in https://dlcdn.apache.org/spark https://archive.apache.org/dist/spark; do \
+        if curl -fLsS --retry 2 --connect-timeout 15 --max-time 900 -o "$archive" "$base/spark-${SPARK_VERSION}/$archive"; then \
+            break; \
+        fi; \
+        rm -f "$archive"; \
+    done; \
+    mkdir -p "$SPARK_HOME"; \
+    tar -xzf "$archive" -C "$SPARK_HOME" --strip-components=1; \
+    rm -f "$archive"; \
+    curl -fLsS -o "${SPARK_HOME}/jars/delta-spark_2.12-${DELTA_VERSION}.jar" \
+      "https://repo1.maven.org/maven2/io/delta/delta-spark_2.12/${DELTA_VERSION}/delta-spark_2.12-${DELTA_VERSION}.jar"; \
+    curl -fLsS -o "${SPARK_HOME}/jars/delta-storage-${DELTA_VERSION}.jar" \
+      "https://repo1.maven.org/maven2/io/delta/delta-storage/${DELTA_VERSION}/delta-storage-${DELTA_VERSION}.jar"; \
+    chown -R "$HADOOP_USER:$HADOOP_USER" "$SPARK_HOME"
+
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
