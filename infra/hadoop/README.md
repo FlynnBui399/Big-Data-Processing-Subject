@@ -87,9 +87,9 @@ sudo HADOOP_NETWORK=hadoop-local docker compose -p lakehouse-local \
 ## 4. Kiểm tra từ máy master
 
 ```bash
-sudo docker exec -u hadoopminhchau dinhkhuong-master hdfs dfsadmin -report
-sudo docker exec -u hadoopminhchau dinhkhuong-master yarn node -list
-sudo docker exec -u hadoopminhchau dinhkhuong-master test.sh
+sudo docker exec -u hadoopdinhkhuong dinhkhuong-master hdfs dfsadmin -report
+sudo docker exec -u hadoopdinhkhuong dinhkhuong-master yarn node -list
+sudo docker exec -u hadoopdinhkhuong dinhkhuong-master test.sh
 ```
 
 Kiểm tra `Live datanodes (2)` và hai NodeManager `RUNNING` để xác nhận các daemon đã đăng ký. Bài WordCount phải cho `Hadoop 1`, `Hello 2`, `World 1`. Mỗi lượt demo ghi vào một thư mục HDFS riêng.

@@ -51,8 +51,8 @@ docker compose -p lakehouse-local -f infra/hive/compose.yml up -d --build
 
 ```bash
 docker ps
-docker exec -u hadoopminhchau dinhkhuong-master hdfs dfsadmin -report
-docker exec -u hadoopminhchau dinhkhuong-master yarn node -list
+docker exec -u hadoopdinhkhuong dinhkhuong-master hdfs dfsadmin -report
+docker exec -u hadoopdinhkhuong dinhkhuong-master yarn node -list
 ```
 
 - Mở xem trực tiếp trên trình duyệt: HDFS UI `http://127.0.0.1:9870`, YARN UI `http://127.0.0.1:8088`, JobHistory `http://127.0.0.1:19888`.
@@ -71,15 +71,15 @@ Thư mục gốc project trên máy bạn đã được mount sẵn vào `/works
 
 ```bash
 # 1. Nạp batch chuẩn 507 ngày (115.636 dòng) lên HDFS Bronze
-docker exec -u hadoopminhchau -w /workspace dinhkhuong-master \
+docker exec -u hadoopdinhkhuong -w /workspace dinhkhuong-master \
   python3 -m ingestion --resume 20261222T212424_4fff9eb8 --hdfs
 
 # 2. (Tùy chọn cho Phát test MERGE INTO) Nạp thêm 1 đợt riêng ngày 2026-12-20
-docker exec -u hadoopminhchau -w /workspace dinhkhuong-master \
+docker exec -u hadoopdinhkhuong -w /workspace dinhkhuong-master \
   python3 -m ingestion --start 2026-12-20 --hdfs
 
 # 3. Chạy smoke test Spark on YARN + Delta Lake + Hive Metastore (2 phiên độc lập)
-docker exec -u hadoopminhchau -w /workspace dinhkhuong-master \
+docker exec -u hadoopdinhkhuong -w /workspace dinhkhuong-master \
   spark-submit /workspace/infra/spark/smoke_test.py
 ```
 
@@ -103,7 +103,7 @@ spark = get_spark("Ten-Job-Cua-Ban")         # Chạy trên cụm YARN + Hive Me
 Cách chạy bất kỳ script `.py` nào của Phát hoặc Thanh trên cụm YARN:
 
 ```bash
-docker exec -u hadoopminhchau -w /workspace dinhkhuong-master \
+docker exec -u hadoopdinhkhuong -w /workspace dinhkhuong-master \
   spark-submit /workspace/processing/<duong_dan_script>.py
 ```
 

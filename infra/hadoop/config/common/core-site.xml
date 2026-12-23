@@ -28,11 +28,11 @@
 
     <!-- Cho phép user hadoop mạo danh (proxy) user khác - cần cho JobHistoryServer. -->
     <property>
-        <name>hadoop.proxyuser.hadoopminhchau.hosts</name>
+        <name>hadoop.proxyuser.hadoopdinhkhuong.hosts</name>
         <value>*</value>
     </property>
     <property>
-        <name>hadoop.proxyuser.hadoopminhchau.groups</name>
+        <name>hadoop.proxyuser.hadoopdinhkhuong.groups</name>
         <value>*</value>
     </property>
 

@@ -25,9 +25,12 @@ services:
       hms-postgres:
         condition: service_healthy
     environment:
-      SERVICE_NAME: metastore
-      DB_DRIVER: postgres
-      HADOOP_USER_NAME: hadoopminhchau
+      HADOOP_USER_NAME: hadoopdinhkhuong
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        /opt/hive/bin/schematool -dbType postgres -info || /opt/hive/bin/schematool -dbType postgres -initSchema
+        exec /opt/hive/bin/hive --service metastore
     volumes:
       - ./hive-site.xml:/opt/hive/conf/hive-site.xml:ro
       - ../hadoop/config/common/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro

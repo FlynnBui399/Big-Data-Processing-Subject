@@ -84,10 +84,10 @@
     ```
   - [ ] Chạy kiểm tra thông mạng cụm 3 máy ngay trong tối:
     ```bash
-    sudo docker exec -u hadoopminhchau dinhkhuong-master jps
-    sudo docker exec -u hadoopminhchau dinhkhuong-master hdfs dfsadmin -report
-    sudo docker exec -u hadoopminhchau dinhkhuong-master yarn node -list
-    sudo docker exec -u hadoopminhchau dinhkhuong-master test.sh
+    sudo docker exec -u hadoopdinhkhuong dinhkhuong-master jps
+    sudo docker exec -u hadoopdinhkhuong dinhkhuong-master hdfs dfsadmin -report
+    sudo docker exec -u hadoopdinhkhuong dinhkhuong-master yarn node -list
+    sudo docker exec -u hadoopdinhkhuong dinhkhuong-master test.sh
     ```
   - [ ] Ngay khi đã qua WordCount & chụp đủ ảnh 3 máy (`docker node ls`, `9870`, `8088`, `jps`), cả 3 máy chạy `down` (**không có `-v`**) trên `-p lakehouse-cluster` để giải phóng máy Thanh & Phát (giữ nguyên volume cụm thật cho ngày 25/12), và Khương tạo sẵn mạng `sudo docker network create hadoop-local` để sáng 24/12 dev tự chủ cả 3 node trên 1 máy!
   - [ ] Nếu phát sinh lỗi mạng (DataNode không kết nối được NameNode `9000`, hoặc WordCount timeout), ghi rõ triệu chứng (`docker logs`, `nc -zv dinhkhuong-master 9000` từ container slave) để sáng 24/12 xử lý dứt điểm trước 10:00.
@@ -391,7 +391,7 @@
   - Nạp `/spark-jars/*`, nạp batch Bronze chuẩn `20261222T212424_4fff9eb8` (kèm test nạp lại idempotent + `hdfs fsck` `Live_repl=2`) và nạp batch điều chỉnh `<ADJUST_BATCH_ID>` lên HDFS cụm 3 máy thật.
   - Chạy `smoke_test.py` qua `spark-submit --master yarn` trên cụm 3 máy thật, lưu YARN Application ID `FINISHED / SUCCEEDED` + ảnh YARN UI `8088` vào `docs/reports/evidence/khuong/`. (**Chốt LH-01 & LH-02 bản 3 máy thật!**)
 - [ ] **08:45 – 09:45 · Giám sát cụm khi Phát chạy Silver trên YARN:**
-  - Theo dõi `yarn node -list`, `yarn application -list`, `hdfs fsck /lakehouse/silver`, xử lý ngay nếu gặp lỗi quyền HDFS (`/lakehouse/silver` chown `hadoopminhchau`), thiếu RAM executor hoặc timeout.
+  - Theo dõi `yarn node -list`, `yarn application -list`, `hdfs fsck /lakehouse/silver`, xử lý ngay nếu gặp lỗi quyền HDFS (`/lakehouse/silver` chown `hadoopdinhkhuong`), thiếu RAM executor hoặc timeout.
 - [ ] **09:45 – 12:00 · Hoàn thiện bộ script Benchmark `processing/benchmark/` (đã test thử logic trước trên `lakehouse-local`):**
   - `processing/benchmark/run_benchmark.py`:
     - Truy vấn chuẩn giống hệt nhau trên 2 định dạng (CSV thô tại `/lakehouse/bronze/ship_schedule/20261222T212424_4fff9eb8/` vs Delta Silver phân vùng tháng tại `/lakehouse/silver/silver_ship_events`):

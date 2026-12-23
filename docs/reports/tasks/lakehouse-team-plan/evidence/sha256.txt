@@ -1,6 +1,6 @@
 # Paths relative to the task bundle. Markdown is normalized to LF.
 0a633051f2b9fbdab90c5219248e464e97b28c6ce8fb5dd8b1454d42d13949d6  README.md
-e79a0967d2496c33ae2964237df8349d0081dc2b5ec59d0e699fc421938a5360  daily-plan.md
+c3289625facd5619fd3aa956b7740ae81d741b7f88bb828f0c62541689659285  daily-plan.md
 1b8442d587c498d5a293cca191238bd792d3c3cf9163cf953952f7005ffe284e  superpowers/spec.md
 2fc1cf9930562d593580c0aa32ca479b86d2758ca3299d5bc18fe25fa610f1da  superpowers/plan.md
 ffa59956d8801798904ba9393466a0ac1b6073320c1b55dc4b10571d65dc4e52  evidence/workflow.md

@@ -1,7 +1,7 @@
 FROM ubuntu:24.04
 
 ARG HADOOP_VERSION=3.4.3
-ENV HADOOP_USER=hadoopminhchau \
+ENV HADOOP_USER=hadoopdinhkhuong \
     HADOOP_HOME=/opt/hadoop \
     JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
 ENV HADOOP_CONF_DIR=${HADOOP_HOME}/etc/hadoop \
