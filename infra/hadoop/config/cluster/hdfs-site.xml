@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<!--
+  hdfs-site.xml - PHIÊN BẢN CLUSTER (1 master + 2 slave)
+  Có 2 DataNode nên replication = 2 như tài liệu.
+  Tương ứng mục 7.4 trong tài liệu.
+-->
+<configuration>
+
+    <!-- Số bản sao mỗi block. Có 2 DataNode -> để 2.
+         LƯU Ý: giá trị này KHÔNG được lớn hơn số DataNode đang sống,
+         nếu không HDFS sẽ luôn báo "under-replicated blocks".
+         Tài liệu gốc để 2 nhưng chỉ tạo 1 slave -> đó là lỗi. -->
+    <property>
+        <name>dfs.replication</name>
+        <value>2</value>
+    </property>
+
+    <!-- Nơi NameNode lưu metadata (fsimage + edits). Mất thư mục này = mất cluster. -->
+    <property>
+        <name>dfs.namenode.name.dir</name>
+        <value>file:///hadoop/dfs/name</value>
+    </property>
+
+    <!-- Nơi DataNode lưu block dữ liệu thật. -->
+    <property>
+        <name>dfs.datanode.data.dir</name>
+        <value>file:///hadoop/dfs/data</value>
+    </property>
+
+    <!-- Kích thước 1 block. Mặc định 128 MB; tài liệu dùng 256 MB. -->
+    <property>
+        <name>dfs.blocksize</name>
+        <value>268435456</value>
+    </property>
+
+    <!-- Số luồng NameNode phục vụ RPC. Cluster nhỏ không cần 100. -->
+    <property>
+        <name>dfs.namenode.handler.count</name>
+        <value>20</value>
+    </property>
+
+    <!-- ====== Riêng cho Docker ====== -->
+    <!-- Lắng nghe trên mọi network interface, nếu không sẽ chỉ bind vào IP nội bộ
+         của container và bạn không mở được Web UI từ máy thật. -->
+    <property>
+        <name>dfs.namenode.rpc-bind-host</name>
+        <value>0.0.0.0</value>
+    </property>
+    <property>
+        <name>dfs.namenode.http-bind-host</name>
+        <value>0.0.0.0</value>
+    </property>
+    <property>
+        <name>dfs.namenode.http-address</name>
+        <value>0.0.0.0:9870</value>
+    </property>
+
+    <!-- Cho client liên hệ DataNode bằng hostname thay vì IP container. -->
+    <property>
+        <name>dfs.client.use.datanode.hostname</name>
+        <value>true</value>
+    </property>
+    <property>
+        <name>dfs.datanode.use.datanode.hostname</name>
+        <value>true</value>
+    </property>
+
+    <!-- Bỏ kiểm tra dung lượng đĩa dự phòng - container thường chật. -->
+    <property>
+        <name>dfs.datanode.du.reserved</name>
+        <value>0</value>
+    </property>
+
+</configuration>

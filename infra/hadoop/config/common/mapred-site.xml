@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<!--
+  mapred-site.xml - cấu hình MapReduce. Tương ứng mục 7.6 trong tài liệu.
+  Tài liệu ghi "chỉ cấu hình ở master". Trong Docker ta để giống nhau mọi node
+  cho đơn giản - không gây hại gì, và tránh lỗi khi bạn nộp job từ slave.
+-->
+<configuration>
+
+    <!-- Chạy MapReduce trên YARN (thay vì chế độ local 1 tiến trình). -->
+    <property>
+        <name>mapreduce.framework.name</name>
+        <value>yarn</value>
+    </property>
+
+    <!-- Classpath để container tìm thấy thư viện MapReduce. -->
+    <property>
+        <name>mapreduce.application.classpath</name>
+        <value>$HADOOP_MAPRED_HOME/share/hadoop/mapreduce/*:$HADOOP_MAPRED_HOME/share/hadoop/mapreduce/lib/*</value>
+    </property>
+
+    <!-- ====== 3 dòng QUAN TRỌNG mà tài liệu gốc thiếu ======
+         Không có chúng, job sẽ chết ngay với lỗi:
+         "Error: Could not find or load main class
+          org.apache.hadoop.mapreduce.v2.app.MRAppMaster"
+         vì container của YARN không biết HADOOP_MAPRED_HOME nằm ở đâu. -->
+    <property>
+        <name>yarn.app.mapreduce.am.env</name>
+        <value>HADOOP_MAPRED_HOME=/opt/hadoop</value>
+    </property>
+    <property>
+        <name>mapreduce.map.env</name>
+        <value>HADOOP_MAPRED_HOME=/opt/hadoop</value>
+    </property>
+    <property>
+        <name>mapreduce.reduce.env</name>
+        <value>HADOOP_MAPRED_HOME=/opt/hadoop</value>
+    </property>
+
+    <!-- Bộ nhớ cho từng task. java.opts nên để ~75% memory.mb,
+         phần dư dành cho bộ nhớ ngoài heap của JVM. -->
+    <property>
+        <name>mapreduce.map.memory.mb</name>
+        <value>1024</value>
+    </property>
+    <property>
+        <name>mapreduce.map.java.opts</name>
+        <value>-Xmx768M</value>
+    </property>
+    <property>
+        <name>mapreduce.reduce.memory.mb</name>
+        <value>1536</value>
+    </property>
+    <property>
+        <name>mapreduce.reduce.java.opts</name>
+        <value>-Xmx1152M</value>
+    </property>
+    <property>
+        <name>yarn.app.mapreduce.am.resource.mb</name>
+        <value>1024</value>
+    </property>
+
+    <!-- Tinh chỉnh giai đoạn sort/shuffle. -->
+    <property>
+        <name>mapreduce.task.io.sort.mb</name>
+        <value>256</value>
+    </property>
+    <property>
+        <name>mapreduce.task.io.sort.factor</name>
+        <value>50</value>
+    </property>
+    <property>
+        <name>mapreduce.reduce.shuffle.parallelcopies</name>
+        <value>10</value>
+    </property>
+
+    <!-- ============ JobHistory Server ============ -->
+    <property>
+        <name>mapreduce.jobhistory.address</name>
+        <value>dinhkhuong-master:10020</value>
+    </property>
+    <property>
+        <name>mapreduce.jobhistory.webapp.address</name>
+        <value>0.0.0.0:19888</value>
+    </property>
+    <property>
+        <name>mapreduce.jobhistory.intermediate-done-dir</name>
+        <value>/mr-history/tmp</value>
+    </property>
+    <property>
+        <name>mapreduce.jobhistory.done-dir</name>
+        <value>/mr-history/done</value>
+    </property>
+
+</configuration>

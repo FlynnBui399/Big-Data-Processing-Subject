@@ -1,0 +1,12 @@
+Source: hadoop-docker do giảng viên cung cấp
+Exit code: 1 (expected before rename)
+fs.defaultFS: got hdfs://minhchau-master:9000, expected hdfs://dinhkhuong-master:9000
+yarn.resourcemanager.hostname: got minhchau-master, expected dinhkhuong-master
+yarn.resourcemanager.address: got minhchau-master:8032, expected dinhkhuong-master:8032
+yarn.resourcemanager.scheduler.address: got minhchau-master:8030, expected dinhkhuong-master:8030
+yarn.resourcemanager.resource-tracker.address: got minhchau-master:8031, expected dinhkhuong-master:8031
+yarn.resourcemanager.admin.address: got minhchau-master:8033, expected dinhkhuong-master:8033
+yarn.log.server.url: got http://minhchau-master:19888/jobhistory/logs, expected http://dinhkhuong-master:19888/jobhistory/logs
+mapreduce.jobhistory.address: got minhchau-master:10020, expected dinhkhuong-master:10020
+workers: got minhchau-slave1,minhchau-slave2, expected xuanthanh-slave1,tanphat-slave2
+worker waits for the wrong NameNode

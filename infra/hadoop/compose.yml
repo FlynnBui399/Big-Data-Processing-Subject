@@ -1,0 +1,46 @@
+x-hadoop: &hadoop
+  image: ship-schedule-hadoop:3.4.3
+  build: .
+  networks: [hadoop-net]
+
+services:
+  dinhkhuong-master:
+    <<: *hadoop
+    container_name: dinhkhuong-master
+    hostname: dinhkhuong-master
+    profiles: [master]
+    command: [master]
+    ports:
+      - "127.0.0.1:9870:9870"
+      - "127.0.0.1:8088:8088"
+      - "127.0.0.1:19888:19888"
+    volumes:
+      - master-data:/hadoop
+
+  xuanthanh-slave1:
+    <<: *hadoop
+    container_name: xuanthanh-slave1
+    hostname: xuanthanh-slave1
+    profiles: [slave1]
+    command: [worker]
+    volumes:
+      - slave1-data:/hadoop
+
+  tanphat-slave2:
+    <<: *hadoop
+    container_name: tanphat-slave2
+    hostname: tanphat-slave2
+    profiles: [slave2]
+    command: [worker]
+    volumes:
+      - slave2-data:/hadoop
+
+networks:
+  hadoop-net:
+    external: true
+    name: ${HADOOP_NETWORK:-hadoop-multi}
+
+volumes:
+  master-data:
+  slave1-data:
+  slave2-data:

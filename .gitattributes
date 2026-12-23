@@ -1,2 +1,3 @@
 Dataset/*.csv -text whitespace=cr-at-eol
 ingestion/staging/20261222T212424_4fff9eb8/* -text whitespace=cr-at-eol
+infra/hadoop/*.sh text eol=lf

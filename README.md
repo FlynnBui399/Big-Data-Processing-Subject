@@ -42,4 +42,4 @@ Xem [hướng dẫn Ingestion](ingestion/README.md) để chạy crawler, kiểm
 | 4. Metadata, Catalog & Governance | [governance/](governance/) | Quản lý lược đồ, đăng ký bảng với Hive Metastore và lưu vết chất lượng dữ liệu |
 | 5. Consumption | [consumption/](consumption/) | Trực quan hóa lịch tàu và dự báo lưu lượng theo giờ từ Gold |
 
-Hạ tầng dùng chung nằm trong [infra/](infra/), gồm Docker Compose, Hadoop HDFS và YARN, Spark và Hive Metastore cho cụm 1 master và 2 worker.
+Hạ tầng [Hadoop trên Docker](infra/hadoop/README.md) chạy HDFS và YARN với một master và hai worker trên ba máy. Spark và Hive Metastore nằm trong phạm vi triển khai tiếp theo.

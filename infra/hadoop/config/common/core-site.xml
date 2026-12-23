@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<!--
+  core-site.xml - cấu hình lõi, ĐẶT GIỐNG NHAU trên master và mọi slave.
+  Tương ứng mục 7.3 trong tài liệu.
+-->
+<configuration>
+
+    <!-- Địa chỉ "cổng vào" của HDFS. Mọi lệnh `hdfs dfs -...` đều đi qua đây.
+         dinhkhuong-master là tên service trong docker-compose, Docker tự phân giải DNS. -->
+    <property>
+        <name>fs.defaultFS</name>
+        <value>hdfs://dinhkhuong-master:9000</value>
+    </property>
+
+    <!-- Kích thước buffer khi đọc/ghi file. Mặc định 4096 (4 KB), tăng lên 128 KB
+         để giảm số lần gọi hệ thống khi xử lý file lớn. -->
+    <property>
+        <name>io.file.buffer.size</name>
+        <value>131072</value>
+    </property>
+
+    <!-- Thư mục tạm chung của Hadoop. Đặt ra ngoài /tmp để không mất khi restart. -->
+    <property>
+        <name>hadoop.tmp.dir</name>
+        <value>/hadoop/tmp</value>
+    </property>
+
+    <!-- Cho phép user hadoop mạo danh (proxy) user khác - cần cho JobHistoryServer. -->
+    <property>
+        <name>hadoop.proxyuser.hadoopminhchau.hosts</name>
+        <value>*</value>
+    </property>
+    <property>
+        <name>hadoop.proxyuser.hadoopminhchau.groups</name>
+        <value>*</value>
+    </property>
+
+</configuration>

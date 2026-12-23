@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<!--
+  yarn-site.xml - cấu hình YARN, ĐẶT GIỐNG NHAU trên master và mọi slave.
+  Tương ứng mục 7.5 trong tài liệu.
+-->
+<configuration>
+
+    <!-- ============ ResourceManager (chạy trên master) ============ -->
+
+    <!-- Chỉ cần khai hostname, YARN tự suy ra 5 địa chỉ bên dưới.
+         Vẫn ghi rõ từng cái để bạn thấy mỗi cổng làm gì. -->
+    <property>
+        <name>yarn.resourcemanager.hostname</name>
+        <value>dinhkhuong-master</value>
+    </property>
+
+    <property>
+        <name>yarn.resourcemanager.address</name>            <!-- client nộp job -->
+        <value>dinhkhuong-master:8032</value>
+    </property>
+    <property>
+        <name>yarn.resourcemanager.scheduler.address</name>  <!-- AM xin tài nguyên -->
+        <value>dinhkhuong-master:8030</value>
+    </property>
+    <property>
+        <name>yarn.resourcemanager.resource-tracker.address</name> <!-- NodeManager báo cáo -->
+        <value>dinhkhuong-master:8031</value>
+    </property>
+    <property>
+        <name>yarn.resourcemanager.admin.address</name>      <!-- lệnh quản trị -->
+        <value>dinhkhuong-master:8033</value>
+    </property>
+    <property>
+        <name>yarn.resourcemanager.webapp.address</name>     <!-- giao diện web -->
+        <value>0.0.0.0:8088</value>
+    </property>
+
+    <!-- Bộ lập lịch. CapacityScheduler là mặc định của Hadoop 3. -->
+    <property>
+        <name>yarn.resourcemanager.scheduler.class</name>
+        <value>org.apache.hadoop.yarn.server.resourcemanager.scheduler.capacity.CapacityScheduler</value>
+    </property>
+
+    <!-- Đơn vị cấp phát nhỏ nhất / lớn nhất cho 1 container (MB). -->
+    <property>
+        <name>yarn.scheduler.minimum-allocation-mb</name>
+        <value>512</value>
+    </property>
+    <property>
+        <name>yarn.scheduler.maximum-allocation-mb</name>
+        <value>4096</value>
+    </property>
+
+    <!-- ============ NodeManager (chạy trên mọi slave) ============ -->
+
+    <!-- Tổng RAM / CPU mà node này cho YARN dùng.
+         Tài liệu để 8192 MB vì máy ảo to; trong Docker trên laptop nên để nhỏ.
+         Chỉnh theo RAM bạn cấp cho Docker Desktop. -->
+    <property>
+        <name>yarn.nodemanager.resource.memory-mb</name>
+        <value>4096</value>
+    </property>
+    <property>
+        <name>yarn.nodemanager.resource.cpu-vcores</name>
+        <value>2</value>
+    </property>
+
+    <!-- Dịch vụ phụ trợ bắt buộc để MapReduce làm bước shuffle. THIẾU LÀ JOB TREO. -->
+    <property>
+        <name>yarn.nodemanager.aux-services</name>
+        <value>mapreduce_shuffle</value>
+    </property>
+    <property>
+        <name>yarn.nodemanager.aux-services.mapreduce_shuffle.class</name>
+        <value>org.apache.hadoop.mapred.ShuffleHandler</value>
+    </property>
+
+    <!-- Thư mục làm việc và log của container trên máy local. -->
+    <property>
+        <name>yarn.nodemanager.local-dirs</name>
+        <value>/hadoop/yarn/local</value>
+    </property>
+    <property>
+        <name>yarn.nodemanager.log-dirs</name>
+        <value>/hadoop/yarn/logs</value>
+    </property>
+    <property>
+        <name>yarn.nodemanager.log.retain-seconds</name>
+        <value>10800</value>
+    </property>
+
+    <!-- Biến môi trường được phép truyền vào container của job. -->
+    <property>
+        <name>yarn.nodemanager.env-whitelist</name>
+        <value>JAVA_HOME,HADOOP_COMMON_HOME,HADOOP_HDFS_HOME,HADOOP_CONF_DIR,CLASSPATH_PREPEND_DISTCACHE,HADOOP_YARN_HOME,HADOOP_HOME,PATH,LANG,TZ,HADOOP_MAPRED_HOME</value>
+    </property>
+
+    <!-- ====== 3 thiết lập RIÊNG CHO DOCKER, không có trong tài liệu ====== -->
+
+    <!-- Java trong container hay bị tính dư bộ nhớ ảo -> YARN giết container oan.
+         Tắt kiểm tra vmem là cách xử lý phổ biến nhất. -->
+    <property>
+        <name>yarn.nodemanager.vmem-check-enabled</name>
+        <value>false</value>
+    </property>
+    <property>
+        <name>yarn.nodemanager.pmem-check-enabled</name>
+        <value>false</value>
+    </property>
+
+    <!-- Ổ đĩa Docker thường đầy >90%; mặc định YARN sẽ đánh dấu node là UNHEALTHY
+         và không nhận job nào. Nâng ngưỡng lên 99%. -->
+    <property>
+        <name>yarn.nodemanager.disk-health-checker.max-disk-utilization-per-disk-percentage</name>
+        <value>99.0</value>
+    </property>
+
+    <!-- ============ Gom log ============ -->
+    <property>
+        <name>yarn.log-aggregation-enable</name>
+        <value>true</value>
+    </property>
+    <property>
+        <name>yarn.nodemanager.remote-app-log-dir</name>
+        <value>/tmp/logs</value>
+    </property>
+    <property>
+        <name>yarn.log-aggregation.retain-seconds</name>
+        <value>-1</value>
+    </property>
+    <property>
+        <name>yarn.log.server.url</name>
+        <value>http://dinhkhuong-master:19888/jobhistory/logs</value>
+    </property>
+
+</configuration>

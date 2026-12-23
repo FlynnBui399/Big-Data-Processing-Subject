@@ -1,0 +1,6 @@
+# File 'workers' (Hadoop 2 gọi là 'slaves') - mục 8 trong tài liệu.
+# Liệt kê hostname các máy chạy DataNode + NodeManager, mỗi máy 1 dòng.
+# File này chỉ start-all.sh / stop-all.sh trên master dùng tới.
+# Muốn thêm slave3: thêm 1 dòng ở đây VÀ thêm service vào compose.yml.
+xuanthanh-slave1
+tanphat-slave2
