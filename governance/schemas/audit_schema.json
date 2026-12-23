@@ -1,0 +1,26 @@
+{
+  "table_name": "ship_lakehouse.ingestion_audit",
+  "location": "hdfs://dinhkhuong-master:9000/lakehouse/silver/ingestion_audit",
+  "format": "delta",
+  "partition_by": ["batch_id"],
+  "columns": [
+    {"name": "run_id", "type": "STRING", "nullable": false},
+    {"name": "batch_id", "type": "STRING", "nullable": false},
+    {"name": "run_ts", "type": "TIMESTAMP", "nullable": false},
+    {"name": "operation_type", "type": "STRING", "nullable": false, "description": "INIT_LOAD | REPLAY_IDEMPOTENT | MERGE_UPDATE"},
+    {"name": "schedule_date_min", "type": "DATE", "nullable": false},
+    {"name": "schedule_date_max", "type": "DATE", "nullable": false},
+    {"name": "bronze_rows", "type": "BIGINT", "nullable": false},
+    {"name": "silver_rows_after", "type": "BIGINT", "nullable": false},
+    {"name": "rows_inserted", "type": "BIGINT", "nullable": false},
+    {"name": "rows_updated", "type": "BIGINT", "nullable": false},
+    {"name": "rows_deleted", "type": "BIGINT", "nullable": false},
+    {"name": "missing_call_sign_rows", "type": "BIGINT", "nullable": false},
+    {"name": "missing_route_rows", "type": "BIGINT", "nullable": false},
+    {"name": "missing_dwt_rows", "type": "BIGINT", "nullable": false},
+    {"name": "exact_duplicate_rows", "type": "BIGINT", "nullable": false},
+    {"name": "silver_delta_version", "type": "BIGINT", "nullable": false},
+    {"name": "yarn_application_id", "type": "STRING", "nullable": false},
+    {"name": "status", "type": "STRING", "nullable": false}
+  ]
+}

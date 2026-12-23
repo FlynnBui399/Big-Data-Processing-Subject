@@ -1,0 +1,15 @@
+[
+  {"route_raw": "VŨNG TÀU - THỊ VẢI", "route_id": "VUNG_TAU_THI_VAI", "route_name": "Vũng Tàu - Thị Vải"},
+  {"route_raw": "SOÀI RẠP", "route_id": "SOAI_RAP", "route_name": "Soài Rạp"},
+  {"route_raw": "SÀI GÒN - VŨNG TÀU", "route_id": "SAI_GON_VUNG_TAU", "route_name": "Sài Gòn - Vũng Tàu"},
+  {"route_raw": "", "route_id": "UNKNOWN", "route_name": "Chưa xác định"},
+  {"route_raw": "SONG DINH", "route_id": "SONG_DINH", "route_name": "Sông Dinh"},
+  {"route_raw": "ĐỒNG TRANH - GÒ GIA", "route_id": "DONG_TRANH_GO_GIA", "route_name": "Đồng Tranh - Gò Gia"},
+  {"route_raw": "SÔNG DỪA", "route_id": "SONG_DUA", "route_name": "Sông Dừa"},
+  {"route_raw": "LUONG BEN DAM", "route_id": "LUONG_BEN_DAM", "route_name": "Luồng Bến Đầm"},
+  {"route_raw": "CHUYÊN DỤNG LONG SƠN", "route_id": "CHUYEN_DUNG_LONG_SON", "route_name": "Chuyên dụng Long Sơn"},
+  {"route_raw": "ĐỒNG NAI", "route_id": "DONG_NAI", "route_name": "Đồng Nai"},
+  {"route_raw": "LUONG CON SON", "route_id": "LUONG_CON_SON", "route_name": "Luồng Côn Sơn"},
+  {"route_raw": "KHU NEO VUNG TAU", "route_id": "KHU_NEO_VUNG_TAU", "route_name": "Khu neo Vũng Tàu"},
+  {"route_raw": "SÔNG TIỀN", "route_id": "SONG_TIEN", "route_name": "Sông Tiền"}
+]
