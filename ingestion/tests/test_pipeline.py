@@ -11,17 +11,18 @@ from unittest.mock import patch
 
 from lxml import html
 
-from ingestion.__main__ import run
-from ingestion.crawler.crawl_lich_tau import DATE_COLUMN, TABLES, ScheduleCrawler
-from ingestion.pipeline.collect import create_batch
-from ingestion.validation.audit import TIME_COLUMNS, file_hash, inspect_batch, verify_batch, write_batch
-from ingestion.validation.check_source import review_dates
+from ingestion.crawler import DATE_COLUMN, TABLES, ScheduleCrawler
+from ingestion.export import create_batch, write_batch
+from ingestion.hdfs import publish
+from ingestion.main import run
+from ingestion.tools.check_source import review_dates
+from ingestion.validation import TIME_COLUMNS, file_hash, inspect_batch, verify_batch
 
 
 def sample(day):
     tables = {}
-    for name, (_, _, columns) in TABLES.items():
-        row = dict.fromkeys(columns, "MẪU")
+    for name, table_info in TABLES.items():
+        row = dict.fromkeys(table_info["columns"], "MẪU")
         row.update({
             DATE_COLUMN: str(day), "STT": "1", "Tàu lai": "LAI 1, LAI 2",
             "Hô hiệu": "", TIME_COLUMNS[name]: "10:30",
@@ -70,7 +71,7 @@ class IngestionTests(unittest.TestCase):
             ("proposal_match", {"tau_den": True}),
         ]
         for change in changes:
-            with self.subTest(change=change), patch("ingestion.__main__.publish") as publish:
+            with self.subTest(change=change), patch("ingestion.main.publish") as publish:
                 manifest = json.loads(original)
                 section = manifest
                 for key in change[:-2]:
@@ -144,6 +145,44 @@ class IngestionTests(unittest.TestCase):
         )
         self.assertFalse(ScheduleCrawler.matches_day(page, self.end))
 
+    def test_html_returns_three_tables_including_empty_cells(self):
+        # Dùng HTML mẫu để kiểm tra XPath và thứ tự cột khi máy không có mạng.
+        expected = sample(self.end)
+        sections = []
+        for name, table in TABLES.items():
+            row = expected[name][0]
+            headers = "".join(f"<th>{col}</th>" for col in table["columns"])
+            cells = "".join(f"<td>{row[col]}</td>" for col in table["columns"])
+            sections.append(
+                f'<div class="cssCaptionControl">{table["caption"]}</div><div></div>'
+                f'<div><table id="ctl22_GridView_{table["suffix"]}">'
+                f"<tr>{headers}</tr><tr>{cells}</tr></table></div>"
+            )
+        page = html.fromstring('<div id="setupC1">' + "".join(sections) + "</div>")
+        self.assertEqual(ScheduleCrawler.parse_tables(page, self.end), expected)
+
+    def test_invalid_time_is_kept_but_excluded_from_peak_hour(self):
+        # Giờ sai vẫn còn trong CSV và nhật ký, nhưng không được tính vào giờ cao điểm.
+        for day in (self.start, self.end):
+            rows = sample(day)
+            rows["tau_roi"][0][TIME_COLUMNS["tau_roi"]] = "25:00"
+            self.save_day(day, rows)
+        run(self.args)
+        manifest = verify_batch(self.folder)
+        self.assertEqual(manifest["warnings"]["invalid_time"], 2)
+        self.assertEqual(manifest["tables"]["tau_roi"], {"rows": 2, "peak_hour": None, "peak_count": 0})
+        self.assertIn("25:00", (self.folder / "tau_roi.csv").read_text(encoding="utf-8-sig"))
+
+    def test_existing_hdfs_batch_is_only_checked(self):
+        # Giả lập HDFS đã có mã đợt này. Pipeline phải đối chiếu và tránh tải lên lần nữa.
+        self.finish_sample()
+        with patch("ingestion.hdfs.hdfs") as command, patch("ingestion.hdfs.check_remote") as check:
+            command.return_value.stdout = "hdfs://localhost:9000"
+            command.return_value.returncode = 0
+            publish(self.folder, "/bronze")
+            check.assert_called_once_with(f"/bronze/{self.folder.name}", verify_batch(self.folder))
+            self.assertEqual([call.args[1] for call in command.call_args_list], ["-confKey", "-test"])
+
     def test_missing_group_blocks_publication(self):
         self.save_day(self.start, sample(self.start))
         missing = sample(self.end)
@@ -158,7 +197,7 @@ class IngestionTests(unittest.TestCase):
         first = sample(self.start)
         first["tau_den"].append({**first["tau_den"][0], "STT": "2"})
         self.save_day(self.start, first)
-        with patch("ingestion.pipeline.collect.ScheduleCrawler") as crawler:
+        with patch("ingestion.crawler.ScheduleCrawler") as crawler:
             crawler.return_value.fetch.return_value = sample(self.end)
             run(self.args)
             run(self.args)

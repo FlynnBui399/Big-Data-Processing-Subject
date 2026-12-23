@@ -6,12 +6,11 @@ import json
 import re
 from collections import Counter
 from contextlib import ExitStack
-from datetime import date, datetime
+from datetime import datetime
 from itertools import groupby
 from operator import itemgetter
 
-from ingestion.crawler.crawl_lich_tau import DATE_COLUMN, SCHEDULE_URL, TABLES
-from ingestion.pipeline.collect import dates
+from ingestion.crawler import DATE_COLUMN, SCHEDULE_URL, TABLES, dates
 
 TIME_COLUMNS = {
     "tau_den": "Dự kiến đến VT",
@@ -28,35 +27,44 @@ PROPOSAL_STATS = {
 
 
 def csv_columns(name):
-    return (DATE_COLUMN, *TABLES[name][2], "batch_id", "ingest_ts")
+    return (DATE_COLUMN, *TABLES[name]["columns"], "batch_id", "ingest_ts")
 
 
 def file_hash(path):
+    """Tính SHA-256 theo từng khối 1 MB để phát hiện tệp bị thay đổi sau khi xuất."""
     digest = hashlib.sha256()
     with path.open("rb") as stream:
-        for block in iter(lambda: stream.read(1024 * 1024), b""):
+        while block := stream.read(1024 * 1024):
             digest.update(block)
     return digest.hexdigest()
 
 
-def row_issues(name, row, seen):
-    # Mỗi bảng, mỗi ngày có một tập khóa riêng. Giữ cả dòng nghi trùng ở Bronze.
-    moment = row[TIME_COLUMNS[name]]
-    moorings = tuple(row[col] for col in TABLES[name][2] if col.startswith("Vị trí neo đậu"))
-    vessel = row["Hô hiệu"] or row["Tên tàu"]
-    key = (vessel, moment, row["Tuyến luồng"], *moorings)
+def check_row(name, row, seen):
+    """Trả về một cảnh báo nếu dòng thiếu ô, sai giờ hoặc trùng khóa. Giữ nguyên dữ liệu."""
+    columns = TABLES[name]["columns"]
     issues = {}
-    missing = [col for col in TABLES[name][2] if not row[col].strip()]
+    missing = [column for column in columns if not row[column].strip()]
     if missing:
         issues["missing_fields"] = missing
+
+    # Mỗi bảng dùng một cột giờ khác nhau. Giờ hợp lệ từ 00:00 đến 23:59.
+    moment = row[TIME_COLUMNS[name]]
     if not re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", moment):
         issues["invalid_time"] = moment
+
+    # Dùng tên tàu nếu thiếu hô hiệu. Với tàu di chuyển, lấy cả vị trí đi và đến.
+    vessel = row["Hô hiệu"] or row["Tên tàu"]
     if vessel and moment:
+        moorings = [row[col] for col in columns if col.startswith("Vị trí neo đậu")]
+        key = (vessel, moment, row["Tuyến luồng"], *moorings)
         if key in seen:
             issues["duplicate_of_stt"] = seen[key]
         else:
             seen[key] = row["STT"]
-    return issues
+
+    if issues:
+        return {"date": row[DATE_COLUMN], "table": name, "stt": row["STT"], **issues}
+    return None
 
 
 def read_table(stream, name, info):
@@ -74,116 +82,93 @@ def read_table(stream, name, info):
         yield day, rows
 
 
-def audit_day(name, rows, hourly, warnings, quality):
-    """Phân biệt trùng khóa và giống toàn bộ cột nguồn trừ STT trong cùng ngày."""
-    seen = {}
-    signatures = set()
-    for row in rows:
-        issues = row_issues(name, row, seen)
-        if "invalid_time" not in issues:
-            hourly[row[TIME_COLUMNS[name]][:2]] += 1
-        signature = tuple(row[col] for col in TABLES[name][2] if col != "STT")
-        if "duplicate_of_stt" in issues:
-            quality["exact" if signature in signatures else "same_key"] += 1
-            if not row["Hô hiệu"]:
-                quality["no_call_sign"] += 1
-        signatures.add(signature)
-        if issues:
-            warnings.update(issues.keys())
-            quality["blanks"].update(issues.get("missing_fields", []))
-            yield {"date": row[DATE_COLUMN], "table": name, "stt": row["STT"], **issues}
-
-
-def summarize(folder, info, *, write_audit=False):
-    """Tính lại thống kê từ CSV. Khi kiểm tra, đối chiếu từng cảnh báo với nhật ký."""
-    start, end = date.fromisoformat(info["start"]), date.fromisoformat(info["end"])
-    if end < start or info["start"] != str(start) or info["end"] != str(end):
-        raise ValueError("Khoảng ngày không hợp lệ.")
-    daily_counts = {}
-    warnings = Counter()
-    quality = {"exact": 0, "same_key": 0, "no_call_sign": 0, "blanks": Counter()}
-    hourly = {name: Counter() for name in TABLES}
+def read_daily_tables(folder, info):
+    """Lần lượt lấy dữ liệu từ ba CSV theo thứ tự ngày rồi bảng, giống thứ tự của nhật ký."""
+    # ExitStack đóng cả ba tệp khi đọc xong, kể cả khi có lỗi.
     with ExitStack() as files:
-        mode = "w" if write_audit else "r"
-        audit = files.enter_context((folder / "_audit.jsonl").open(mode, encoding="utf-8"))
         groups = {}
         for name in TABLES:
-            stream = files.enter_context(
-                (folder / f"{name}.csv").open(encoding="utf-8-sig", newline="")
-            )
+            path = folder / f"{name}.csv"
+            stream = files.enter_context(path.open(encoding="utf-8-sig", newline=""))
             groups[name] = read_table(stream, name, info)
 
-        for day in dates(start, end):
+        for day in dates(info):
             expected = day.isoformat()
-            daily_counts[expected] = {}
             for name, groups_by_day in groups.items():
                 actual, rows = next(groups_by_day, (None, []))
                 if actual != expected:
                     raise ValueError(f"{name}.csv thiếu hoặc sai thứ tự ngày {expected}.")
-                daily_counts[expected][name] = len(rows)
-                for event in audit_day(name, rows, hourly[name], warnings, quality):
-                    if write_audit:
-                        audit.write(json.dumps(event, ensure_ascii=False) + "\n")
-                    elif json.loads(next(audit, "null")) != event:
-                        raise ValueError(f"_audit.jsonl sai ở {name} ngày {expected}, STT {event['stt']}.")
+                yield expected, name, rows
 
         for name, groups_by_day in groups.items():
             if next(groups_by_day, None) is not None:
                 raise ValueError(f"{name}.csv có dữ liệu ngoài khoảng ngày khai báo.")
-        if not write_audit and next(audit, None) is not None:
+
+
+def audit_day(name, rows, hourly, warnings, quality):
+    """Tính lại cảnh báo và thống kê của một bảng trong một ngày từ các dòng CSV."""
+    events = []
+    seen = {}           # Khóa hoạt động → STT đầu tiên có khóa đó.
+    signatures = set()  # Nội dung tất cả cột nguồn trừ STT của những dòng đã đọc.
+    for row in rows:
+        event = check_row(name, row, seen) or {}
+        if "invalid_time" not in event:
+            hour = row[TIME_COLUMNS[name]][:2]
+            hourly[hour] += 1
+
+        # Hai hoạt động cùng khóa vẫn có thể khác DWT, đại lý hoặc các cột khác.
+        signature = tuple(row[col] for col in TABLES[name]["columns"] if col != "STT")
+        if "duplicate_of_stt" in event:
+            if signature in signatures:
+                quality["exact"] += 1
+            else:
+                quality["same_key"] += 1
+            if not row["Hô hiệu"]:
+                quality["no_call_sign"] += 1
+        signatures.add(signature)
+
+        if event:
+            for issue in ("missing_fields", "invalid_time", "duplicate_of_stt"):
+                if issue in event:
+                    warnings[issue] += 1
+            quality["blanks"].update(event.get("missing_fields", []))
+            events.append(event)
+    return events
+
+
+def summarize(folder, info):
+    """Đọc lại CSV và đối chiếu từng cảnh báo với nhật ký, kể cả thứ tự các dòng."""
+    daily_counts = {}
+    warnings = Counter()
+    quality = {"exact": 0, "same_key": 0, "no_call_sign": 0, "blanks": Counter()}
+    hourly = {name: Counter() for name in TABLES}
+
+    with (folder / "_audit.jsonl").open(encoding="utf-8") as audit:
+        for day, name, rows in read_daily_tables(folder, info):
+            if day not in daily_counts:
+                daily_counts[day] = {}
+            daily_counts[day][name] = len(rows)
+            events = audit_day(name, rows, hourly[name], warnings, quality)
+            for event in events:
+                saved = next(audit, None)
+                if saved is None or json.loads(saved) != event:
+                    raise ValueError(f"_audit.jsonl sai ở {name} ngày {day}, STT {event['stt']}.")
+        if next(audit, None) is not None:
             raise ValueError("_audit.jsonl chứa cảnh báo thừa.")
 
+    # Giờ cao điểm là khung giờ có nhiều mục kế hoạch nhất trong cả đợt.
     tables = {}
     for name in TABLES:
-        peak = hourly[name].most_common(1)
+        peak_hour, peak_count = hourly[name].most_common(1)[0] if hourly[name] else (None, 0)
         tables[name] = {
             "rows": sum(daily[name] for daily in daily_counts.values()),
-            "peak_hour": peak[0][0] if peak else None,
-            "peak_count": peak[0][1] if peak else 0,
+            "peak_hour": peak_hour,
+            "peak_count": peak_count,
         }
     summary = {"tables": tables, "warnings": dict(warnings), "daily_counts": daily_counts}
     if (info["start"], info["end"]) == ("2025-08-01", "2026-12-20"):
         summary["proposal_match"] = {name: tables[name] == PROPOSAL_STATS[name] for name in TABLES}
     return summary, quality
-
-
-def write_batch(work, output):
-    info = json.loads((work / "batch.json").read_text(encoding="utf-8"))
-    start, end = date.fromisoformat(info["start"]), date.fromisoformat(info["end"])
-    counts = {}
-    with ExitStack() as files:
-        writers = {}
-        for name in TABLES:
-            stream = files.enter_context(
-                (output / f"{name}.csv").open("w", encoding="utf-8-sig", newline="")
-            )
-            writers[name] = csv.DictWriter(stream, fieldnames=csv_columns(name))
-            writers[name].writeheader()
-
-        for day in dates(start, end):
-            schedule = json.loads((work / f"{day}.json").read_text(encoding="utf-8"))
-            if schedule.keys() != TABLES.keys() or not all(schedule.values()):
-                raise ValueError(f"{day} thiếu một trong ba nhóm hoạt động.")
-            counts[str(day)] = {name: len(rows) for name, rows in schedule.items()}
-            for name, rows in schedule.items():
-                source_columns = {DATE_COLUMN, *TABLES[name][2]}
-                for row in rows:
-                    if row.get(DATE_COLUMN) != str(day) or row.keys() != source_columns:
-                        raise ValueError(f"Sai ngày hoặc cấu trúc dữ liệu ở {day}, {name}.")
-                    writers[name].writerow({
-                        **row, "batch_id": info["batch_id"], "ingest_ts": info["ingest_ts"]
-                    })
-
-    summary, _ = summarize(output, info, write_audit=True)
-    if summary["daily_counts"] != counts:
-        raise ValueError("Số dòng CSV theo ngày khác dữ liệu nguồn.")
-    manifest = {
-        **info, **summary,
-        "sha256": {filename: file_hash(output / filename) for filename in OUTPUT_FILES},
-    }
-    (output / "_manifest.json").write_text(
-        json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8"
-    )
 
 
 def inspect_batch(folder):
@@ -199,6 +184,8 @@ def inspect_batch(folder):
         raise ValueError("ingest_ts không khớp batch_id trong _manifest.json.")
     if manifest.get("source") != SCHEDULE_URL:
         raise ValueError("Nguồn dữ liệu trong _manifest.json khác địa chỉ lịch tàu.")
+
+    # Bước 1. Kiểm tra toàn vẹn của ba CSV và nhật ký bằng SHA-256.
     checksums = manifest.get("sha256")
     if not isinstance(checksums, dict) or set(checksums) != set(OUTPUT_FILES):
         raise ValueError("Danh sách tệp trong sha256 của _manifest.json không hợp lệ.")
@@ -206,6 +193,7 @@ def inspect_batch(folder):
         if file_hash(folder / filename) != checksums[filename]:
             raise ValueError(f"Nội dung {filename} đã thay đổi kể từ khi kiểm tra.")
 
+    # Bước 2. Tính lại các số liệu, kể cả khi các tệp có SHA-256 khớp.
     try:
         actual, quality = summarize(folder, manifest)
     except csv.Error as error:

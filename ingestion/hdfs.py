@@ -8,7 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from uuid import uuid4
 
-from ingestion.validation.audit import verify_batch
+from ingestion.validation import verify_batch
 
 DEFAULT_ROOT = "/lakehouse/bronze/ship_schedule"
 
@@ -54,6 +54,8 @@ def check_remote(remote, expected):
 
 
 def publish(folder, root):
+    """Nạp thêm một đợt mới hoặc đối chiếu đợt cùng mã đã có trên HDFS."""
+    # Xác nhận đích là HDFS để tránh ghi nhầm vào ổ đĩa cục bộ.
     root = root.rstrip("/")
     if not re.fullmatch(r"/[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*", root):
         raise ValueError("Đường dẫn HDFS phải có dạng /lakehouse/bronze/ship_schedule.")
@@ -65,6 +67,7 @@ def publish(folder, root):
     destination = f"{root}/{folder.name}"
     probe = hdfs("dfs", "-test", "-e", destination, check=False)
     if probe.returncode == 0:
+        # Chạy lại cùng batch_id chỉ kiểm tra bản đã có, không ghi đè dữ liệu Bronze.
         check_remote(destination, expected)
         print(f"Đã kiểm tra lại đợt hiện có trên HDFS {destination}")
         return
@@ -76,6 +79,7 @@ def publish(folder, root):
     hdfs("dfs", "-mkdir", "-p", pending)
     try:
         batch_path = f"{pending}/{folder.name}"
+        # -put tải lên, -get trong check_remote đọc lại, cuối cùng -mv công bố cả đợt.
         hdfs("dfs", "-put", folder.name, pending, cwd=folder.parent)
         check_remote(batch_path, expected)
         # Nếu một tiến trình khác vừa công bố cùng mã đợt, chỉ chấp nhận dữ liệu khớp.

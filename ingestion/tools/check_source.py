@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+import sys
 from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
@@ -10,8 +11,8 @@ from pathlib import Path
 import requests
 from lxml.etree import ParserError
 
-from ingestion.crawler.crawl_lich_tau import DATE_COLUMN, TABLES, ScheduleCrawler
-from ingestion.validation.audit import verify_batch
+from ingestion.crawler import DATE_COLUMN, TABLES, ScheduleCrawler
+from ingestion.validation import verify_batch
 
 
 def review_dates(folder, manifest):
@@ -34,7 +35,9 @@ def review_dates(folder, manifest):
 def compare_source(folder, manifest):
     selected = review_dates(folder, manifest)
     saved = defaultdict(lambda: defaultdict(list))
-    for name, (_, _, columns) in TABLES.items():
+    # Chỉ so các cột lấy từ web và ngày lịch. batch_id, ingest_ts do pipeline tự thêm.
+    for name, table_info in TABLES.items():
+        columns = table_info["columns"]
         with (folder / f"{name}.csv").open(encoding="utf-8-sig", newline="") as stream:
             for row in csv.DictReader(stream):
                 day = row[DATE_COLUMN]
@@ -64,6 +67,10 @@ def compare_source(folder, manifest):
 
 
 def main():
+    # Giữ đúng dấu tiếng Việt khi chuyển kết quả ra tệp hoặc terminal trên Windows.
+    for stream in (sys.stdout, sys.stderr):
+        if not stream.isatty():
+            stream.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path, help="Thư mục đợt đã hoàn tất")
     folder = parser.parse_args().folder
