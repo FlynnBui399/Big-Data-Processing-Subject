@@ -1,0 +1,11 @@
+{
+  "batch_id_base": "20261222T212424_4fff9eb8",
+  "silver_version": 2,
+  "gold_versions": {
+    "gold_traffic_hourly_route": 0,
+    "gold_ship_details": 0,
+    "gold_hourly_features": 0
+  },
+  "exported_at": "2026-12-23T16:08:51",
+  "yarn_application_id": "application_1798039201612_0010"
+}
