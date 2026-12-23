@@ -142,15 +142,28 @@ df_v0 = spark.read.format("delta").option("versionAsOf", 0).table("ship_lakehous
 
 ---
 
-## 5. Việc cần làm tiếp ngay sau khi nhận bàn giao
+## 5. Trạng thái hoàn thành các lớp trên nhánh `main` và bước cuối trước Demo
 
-- **Phát (`feature/silver-delta`):**
-  1. Chốt `governance/schemas/silver_schema.json` (30 cột), `route_mapping.json` (13 tuyến) và đẩy fixture Silver mẫu lên Git cho Thanh.
-  2. Xây dựng `processing/bronze_to_silver/` đọc Bronze, chuẩn hóa (lưu ý: tiền tố `* ` ở `Tên tàu`, `Hô hiệu` rỗng/`KHONG` → `NULL`, regex tách số cuối chuỗi cho `Loại hàng hóa` như `XANG MOGAS 95 6884` + chuẩn hóa dấu tiếng Việt, tách đếm `Tàu lai`, 183 cảnh báo trùng khóa gồm 170 khác tàu và 13 giống hệt), ghi Delta phân vùng `year_month` + `ingestion_audit`.
-  3. Viết và chạy kiểm chứng đủ 4 ca ACID: **Idempotency**, **`MERGE INTO` ngày `2026-12-20`**, **Schema Enforcement**, **Time Travel**.
-- **Thanh (`feature/gold-serving`):**
-  1. Tạo `governance/catalog/gold_ddl.sql` và xây dựng `processing/silver_to_gold/` sinh 3 bảng Gold (đảm bảo `gold_hourly_features` có đúng **12.168 mốc giờ kín** `2025-08-01 00:00` → `2026-12-20 23:00`, điền 0 giờ rỗng, 6 biến lag/rolling chỉ dùng quá khứ `PRECEDING`).
-  2. Dựng Dashboard Streamlit (`consumption/dashboard/app.py`: Heatmap giờ × thứ, xếp hạng tuyến theo lượt/DWT, tra cứu tàu, thẻ giám sát cập nhật từ `ingestion_audit`) và mô hình GRU cơ bản so `MAE`/`RMSE` với `Naive Seasonal (168h)` + ngưỡng cảnh báo `P90/P95` từ tập Train.
-- **Khương (`main` / `feature/cluster-bronze`):**
-  1. Chuẩn bị script Benchmark `processing/benchmark/` (CSV thô vs Delta phân vùng tháng, ≥3 lượt đo + thử tải `2×`/`5×`).
-  2. Phối hợp hẹn cả 3 máy ghép Tailscale (`lakehouse-cluster`) để chạy lấy bằng chứng phân tán thật ngày `25/12` và tổng duyệt Demo ngày `27/12`.
+Toàn bộ mã nguồn kỹ thuật từ `LH-01` đến `LH-06` (Hạ tầng, Bronze, Silver + 4 ACID + đối soát, Gold 12.168h, Benchmark `1×–10×`, GRU và Dashboard Streamlit) đã được kiểm chứng trên cụm YARN và gộp hoàn chỉnh vào nhánh **`main`**. Xem đặc tả chi tiết và giải thích từng tệp tại [docs/SPECIFICATION.md](../docs/SPECIFICATION.md).
+
+Các lệnh kiểm thử nhanh từng phần cho từng thành viên sau khi `git pull origin main`:
+
+- **Phát (`Silver + ACID + Đối soát`):**
+  ```bash
+  docker exec -u hadoopdinhkhuong -w /workspace dinhkhuong-master spark-submit /workspace/processing/bronze_to_silver/job.py --batch-id 20261222T212424_4fff9eb8 --mode init
+  docker exec -u hadoopdinhkhuong -w /workspace dinhkhuong-master spark-submit /workspace/processing/bronze_to_silver/verify_acid.py --adjust-batch <batch_id_2026_12_20>
+  docker exec -u hadoopdinhkhuong -w /workspace dinhkhuong-master spark-submit /workspace/processing/validation/reconcile_silver.py
+  ```
+- **Thanh (`Gold + GRU + Dashboard`):**
+  ```bash
+  docker exec -u hadoopdinhkhuong -w /workspace dinhkhuong-master spark-submit /workspace/processing/silver_to_gold/job.py
+  docker exec -u hadoopdinhkhuong -w /workspace dinhkhuong-master spark-submit /workspace/processing/silver_to_gold/verify_gold.py
+  python consumption/forecasting/train_gru.py
+  python -m streamlit run consumption/dashboard/app.py
+  ```
+- **Khương (`Hạ tầng + Benchmark + Ghép 3 máy Tailscale`):**
+  ```bash
+  docker exec -u hadoopdinhkhuong -w /workspace dinhkhuong-master spark-submit /workspace/processing/benchmark/run_benchmark.py
+  python processing/benchmark/plot_benchmark.py
+  ```
+  Phối hợp cả 3 máy ghép Tailscale (`lakehouse-cluster`, `HADOOP_NETWORK=hadoop-multi`) để chụp ảnh minh chứng chạy phân tán thật cho báo cáo Word và tổng duyệt Demo 15 phút trước ngày `27/12/2026`.
