@@ -1,5 +1,7 @@
 # Chạy lại Lakehouse lịch tàu
 
+Xem [quy trình chạy cả ba nguồn](CONTEXT.md) để nạp thời tiết, thông báo hàng hải và kiểm tra mô hình mở rộng sau bước dựng cụm.
+
 Chạy các lệnh từ thư mục gốc của repo. Phần Docker dưới đây dùng **Windows PowerShell**. Thành viên dùng Ubuntu hoặc ghép ba máy có thể chọn lệnh tương ứng trong [hướng dẫn Hadoop](../infra/hadoop/README.md).
 
 ## 1. Mở Dashboard từ snapshot

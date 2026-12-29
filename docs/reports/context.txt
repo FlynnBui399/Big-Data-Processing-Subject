@@ -1,0 +1,31 @@
+﻿[DONE] {'operation_type': 'INIT_LOAD', 'batch_id': '20261222T212424_4fff9eb8', 'silver_delta_version': 0, 'silver_rows_after': 115636, 'rows_inserted': 115636, 'rows_updated': 0, 'rows_deleted': 0, 'application_id': 'application_1798534129656_0001'}
+[DONE] Hoàn thành 3 bảng Gold trên YARN: {'gold_traffic_hourly_route': 0, 'gold_ship_details': 0, 'gold_hourly_features': 0}
+  Silver v0 : rows=115636 | total_dwt=1,812,392,121.00
+  Gold traffic : rows=115636 | total_dwt=1,812,392,121.00
+  Gold details : rows=115636
+PASS: Toàn bộ 3 bảng Gold khớp tuyệt đối Silver và đủ 12.168 mốc giờ kín.
+Validated 48672 hours x locations, 100 notices, full archive=True
+{'engine': 'yarn', 'application': 'application_1798534129656_0004', 'versions': {'silver_weather_hourly': 0, 'silver_maritime_notices': 0, 'gold_port_context': 0}, 'source_sha256': 'c66fb0139824bbc34d4efcd6bce1c8743d235b2ff98bd865c1f1aae260bda1d2', 'base_application': 'application_1798534129656_0002', 'weather_rows': 48672, 'documents': 100, 'hours': 12168, 'events': 115636}
+application_1798534129656_0004 [original job name omitted] SPARK hadoopdinhkhuong root.default FINISHED SUCCEEDED 100% N/A
+application_1798534129656_0003 LH04-Verify-Gold SPARK hadoopdinhkhuong root.default FINISHED SUCCEEDED 100% N/A
+application_1798534129656_0002 LH04-Silver-To-Gold-v0 SPARK hadoopdinhkhuong root.default FINISHED SUCCEEDED 100% N/A
+application_1798534129656_0001 LH03-Silver-init-20261222T212424_4fff9eb8 SPARK hadoopdinhkhuong root.default FINISHED SUCCEEDED 100% N/A
+         TBL_NAME
+---------------------------
+ bronze_tau_den
+ bronze_tau_di_chuyen
+ bronze_tau_roi
+ gold_hourly_features
+ gold_port_context
+ gold_ship_details
+ gold_traffic_hourly_route
+ ingestion_audit
+ silver_maritime_notices
+ silver_ship_events
+ silver_weather_hourly
+(11 rows)
+PDF count verified after HDFS rename:
+           1          100          142834093 /lakehouse/bronze/context/maritime_notices/PDF
+Status: HEALTHY
+ Average block replication:	2.0
+The filesystem under path '/lakehouse' is HEALTHY

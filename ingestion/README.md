@@ -1,5 +1,7 @@
 # Ingestion lịch tàu Cảng vụ Hàng hải TP.HCM
 
+Chạy `python -m ingestion.collect_context` để tải thời tiết và PDF sau khi cài `ingestion/requirements.txt`. Xem [hướng dẫn thu thập, kiểm tra và nạp HDFS](../docs/CONTEXT.md).
+
 Pipeline thu thập ba bảng lịch tàu theo ngày, kiểm tra từng đợt và tùy chọn nạp vào Bronze trên HDFS. Nếu đã có repo và cần dùng dữ liệu cho bước tiếp theo, mở [Dataset/](../Dataset/) để lấy ba CSV của đợt 507 ngày. [Thông tin bộ dữ liệu và cách đọc](../README.md#dữ-liệu-dùng-chung)
 
 ## Đọc code theo luồng chạy

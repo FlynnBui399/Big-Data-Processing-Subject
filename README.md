@@ -1,5 +1,7 @@
 # Lakehouse lịch tàu Cảng vụ Hàng hải TP.HCM
 
+**[Bản mở rộng 507 ngày và hướng dẫn chạy](docs/CONTEXT.md)** bổ sung 48.672 bản ghi thời tiết từ Open-Meteo / ECMWF và 100 thông báo hàng hải. Tab 5 hỗ trợ tra cứu và tải dữ liệu theo giờ. Tab 4 so sánh GRU gốc với GRU có thêm hai nguồn. Các số liệu kiểm chứng bên dưới mô tả hệ thống lịch tàu ban đầu.
+
 Đồ án học phần **Xử lý Dữ liệu lớn (HKI 2026–2027)** xây dựng hoàn chỉnh **kiến trúc Data Lakehouse 5 lớp** trên cụm **Hadoop HDFS + YARN + Apache Spark 3.5.10 + Delta Lake 3.3.0 + Hive Metastore (PostgreSQL)** để phân tích lịch điều động tàu thuyền và dự báo lưu lượng theo giờ, tuyến luồng.
 
 > **Tài liệu chính của dự án:**

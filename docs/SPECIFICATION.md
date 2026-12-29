@@ -1,5 +1,7 @@
 # Đặc tả kỹ thuật hệ thống Data Lakehouse lịch tàu Cảng vụ Hàng hải TP.HCM
 
+Phần dưới mô tả phiên bản lịch tàu ban đầu. [Phụ lục ba nguồn](CONTEXT.md) bổ sung hai bảng Silver, một bảng Gold, tab thứ năm và đánh giá GRU có thời tiết và thông báo hàng hải.
+
 > **Học phần:** Xử lý Dữ liệu lớn (HKI 2026–2027) · **Giảng viên:** ThS. Lê Thị Minh Châu  
 > **Đề tài:** Thiết kế và triển khai kiến trúc Data Lakehouse phân tích lịch tàu và hỗ trợ dự báo lưu lượng, nguy cơ tắc nghẽn theo giờ và tuyến luồng  
 > **Trạng thái:** Đã triển khai và kiểm chứng đầy đủ 5 lớp Lakehouse (`LH-01` → `LH-06`) trên cụm Hadoop + YARN + Spark + Delta Lake + Hive Metastore
