@@ -3,6 +3,7 @@
 Đồ án học phần **Xử lý Dữ liệu lớn (HKI 2026–2027)** xây dựng hoàn chỉnh **kiến trúc Data Lakehouse 5 lớp** trên cụm **Hadoop HDFS + YARN + Apache Spark 3.5.10 + Delta Lake 3.3.0 + Hive Metastore (PostgreSQL)** để phân tích lịch điều động tàu thuyền và dự báo lưu lượng theo giờ, tuyến luồng.
 
 > **Tài liệu chính của dự án:**
+> - [Bắt đầu và bàn giao cho người tiếp quản](docs/README.md)
 > - [Đặc tả kỹ thuật hệ thống đầy đủ (kiến trúc, lược đồ, kết quả kiểm chứng & hướng dẫn giải thích code)](docs/SPECIFICATION.md)
 > - [Hướng dẫn vận hành & bàn giao cho nhóm](infra/HANDOFF.md)
 > - [Hướng dẫn triển khai cụm Docker Dual-Mode (1 máy local & 3 máy qua Tailscale)](infra/hadoop/README.md)
@@ -72,4 +73,4 @@ pip install -r consumption/requirements.txt
 python -m streamlit run consumption/dashboard/app.py
 ```
 
-Xem đầy đủ các lệnh chạy lại từng tầng (`Bronze`, `Silver + ACID`, `Gold`, `Benchmark`, `GRU`) tại mục 8 của [docs/SPECIFICATION.md](docs/SPECIFICATION.md#8-quy-tr%C3%ACnh-ch%E1%BA%A1y-l%E1%BA%A1i-to%C3%A0n-h%E1%BB%87-th%E1%BB%91ng-runbook).
+Xem các lệnh chạy lại từng tầng và cách chọn phiên bản Silver trong [hướng dẫn vận hành](docs/RUNBOOK.md).

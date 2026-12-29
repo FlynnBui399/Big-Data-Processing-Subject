@@ -1,0 +1,13 @@
+8 PowerShell snippets parse successfully.
+Compose resolves 3 Hadoop services and 2 Hive services on hadoop-local.
+Fresh Serving API read verified Silver v2 and 115636 details.
+Runtime claims checked against 28/12 baseline logs.
+README.md: 20 links checked.
+docs/README.md: 14 links checked.
+docs/RUNBOOK.md: 10 links checked.
+docs/SPECIFICATION.md: 7 links checked.
+docs/reports/tasks/lakehouse-docs-handoff/README.md: 8 links checked.
+docs/reports/tasks/lakehouse-docs-handoff/superpowers/plan.md: 1 links checked.
+docs/reports/tasks/lakehouse-docs-handoff/superpowers/spec.md: 0 links checked.
+docs/reports/tasks/lakehouse-docs-handoff/evidence/workflow.md: 5 links checked.
+Tracked baseline and required task folder layout validated.

@@ -321,29 +321,7 @@ docker exec -u hadoopdinhkhuong dinhkhuong-master yarn node -list
 
 ### 8.2. Chạy tuần tự 5 lớp Lakehouse trên cụm YARN
 
-```powershell
-# Bước 1 — Nạp dữ liệu Bronze chuẩn 507 ngày + đợt cập nhật ngày 2026-12-20 lên HDFS
-docker exec -u hadoopdinhkhuong -w /workspace dinhkhuong-master python3 -m ingestion --resume 20261222T212424_4fff9eb8 --hdfs
-docker exec -u hadoopdinhkhuong -w /workspace dinhkhuong-master python3 -m ingestion --start 2026-12-20 --hdfs
-
-# Bước 2 — Chạy Bronze → Silver, kiểm chứng 4 tính chất ACID và đối soát
-# (Thay mã batch sau --adjust-batch bằng mã vừa sinh ở lệnh --start 2026-12-20 phía trên)
-docker exec -u hadoopdinhkhuong -w /workspace dinhkhuong-master spark-submit /workspace/processing/bronze_to_silver/job.py --batch-id 20261222T212424_4fff9eb8 --mode init
-docker exec -u hadoopdinhkhuong -w /workspace dinhkhuong-master spark-submit /workspace/processing/bronze_to_silver/verify_acid.py --adjust-batch 20261223T221422_b41a2602
-docker exec -u hadoopdinhkhuong -w /workspace dinhkhuong-master spark-submit /workspace/processing/validation/reconcile_silver.py
-
-# Bước 3 — Chạy Silver → Gold (12.168h), kiểm chứng và xuất Serving Snapshot
-docker exec -u hadoopdinhkhuong -w /workspace dinhkhuong-master spark-submit /workspace/processing/silver_to_gold/job.py
-docker exec -u hadoopdinhkhuong -w /workspace dinhkhuong-master spark-submit /workspace/processing/silver_to_gold/verify_gold.py
-
-# Bước 4 — Chạy Benchmark CSV vs Delta (1x–10x) và vẽ biểu đồ
-docker exec -u hadoopdinhkhuong -w /workspace dinhkhuong-master spark-submit /workspace/processing/benchmark/run_benchmark.py
-python processing/benchmark/plot_benchmark.py
-
-# Bước 5 — Huấn luyện mô hình GRU và bật Dashboard Streamlit trên máy client
-python consumption/forecasting/train_gru.py
-python -m streamlit run consumption/dashboard/app.py
-```
+Thực hiện theo [hướng dẫn chạy lại](RUNBOOK.md#3-nạp-bronze-và-kiểm-tra-sparkhive). Hướng dẫn có lựa chọn chạy từ batch chuẩn với Silver `v0` hoặc tái lập Silver `v2` bằng batch điều chỉnh gốc, cùng các mốc kiểm tra Silver, Gold, Serving API, benchmark và GRU.
 
 - **Dashboard Streamlit:** `http://localhost:8501`
 - **HDFS NameNode Web UI:** `http://127.0.0.1:9870`
