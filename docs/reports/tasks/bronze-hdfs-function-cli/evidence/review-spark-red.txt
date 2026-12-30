@@ -1,0 +1,89 @@
+﻿docker : Setting default log level to "WARN".
+At line:6 char:1
++ docker exec -u hadoopdinhkhuong -w /workspace "$project-master" bash  ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Setting default log level to "WARN".:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/30 09:46:40 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java 
+classes where applicable
+
+[Stage 0:>                                                        (0 + 12) / 12]
+
+[Stage 0:===============================================>         (10 + 2) / 12]
+
+                                                                                
+
+[Stage 1:>                                                          (0 + 1) / 1]
+
+[Stage 3:>                                                        (0 + 12) / 50]
+
+[Stage 3:=============>                                          (12 + 12) / 50]
+
+[Stage 3:=====================>                                  (19 + 15) / 50]
+
+[Stage 3:================================>                       (29 + 13) / 50]
+
+[Stage 3:=================================================>       (43 + 7) / 50]
+
+                                                                                
+
+[Stage 5:===============>                                        (14 + 13) / 50]
+
+[Stage 5:================================>                       (29 + 12) / 50]
+
+                                                                                
+
+[Stage 14:=====================================>                 (34 + 12) / 50]
+
+                                                                                
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, 
+laddr=('127.0.0.1', 43010), raddr=('127.0.0.1', 44977)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, 
+laddr=('127.0.0.1', 51822), raddr=('127.0.0.1', 36429)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+FF
+======================================================================
+FAIL: test_clean_text_uses_requested_delta_version 
+(processing.test_pipeline_spark_cli.SparkCliBoundaryTests.test_clean_text_uses_requested_delta_version)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/processing/test_pipeline_spark_cli.py", line 35, in test_clean_text_uses_requested_delta_version
+    self.assertEqual(result.first()["name"], "original")
+AssertionError: 'replaced' != 'original'
+- replaced
++ original
+
+
+======================================================================
+FAIL: test_gold_checks_the_effective_snapshot_option_before_starting_spark (processing.test_pipeline_spark_cli.SparkCli
+BoundaryTests.test_gold_checks_the_effective_snapshot_option_before_starting_spark)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/processing/test_pipeline_spark_cli.py", line 22, in 
+test_gold_checks_the_effective_snapshot_option_before_starting_spark
+    invoke(args, remainder)
+  File "/workspace/pipeline.py", line 235, in invoke
+    result = function(remainder)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/processing/silver_to_gold/job.py", line 77, in main
+    spark = get_spark(f"LH04-Silver-To-Gold-v{args.silver_version}")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1193, in _execute_mock_call
+    raise effect
+AssertionError: Spark started
+
+----------------------------------------------------------------------
+Ran 2 tests in 41.775s
+
+FAILED (failures=2)

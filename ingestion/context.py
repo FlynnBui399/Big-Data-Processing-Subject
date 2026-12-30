@@ -86,6 +86,14 @@ def validate(folder, full=False):
     print(f"Validated {len(seen)} hours x locations, {len(docs)} notices, full archive={full}")
 
 
+def publish_files(source, paths, root=BRONZE):
+    for parent in sorted({Path(name).parent for name in paths}):
+        target = f"{root}/{parent.as_posix()}"
+        subprocess.run(["hdfs", "dfs", "-mkdir", "-p", target], check=True)
+        files = [str(source / name) for name in paths if Path(name).parent == parent]
+        subprocess.run(["hdfs", "dfs", "-put", "-f", *files, target], check=True)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("source", type=Path, nargs="?", default=STAGE)
@@ -102,11 +110,7 @@ def main():
         if full:
             paths = [line.split("  ", 1)[1] for line in (args.source / "SHA256SUMS.txt").read_text().splitlines()]
             paths.append("SHA256SUMS.txt")
-        for parent in sorted({Path(name).parent for name in paths}):
-            target = f"{BRONZE}/{parent.as_posix()}"
-            subprocess.run(["hdfs", "dfs", "-mkdir", "-p", target], check=True)
-            files = [str(args.source / name) for name in paths if Path(name).parent == parent]
-            subprocess.run(["hdfs", "dfs", "-put", "-f", *files, target], check=True)
+        publish_files(args.source, paths)
 
 
 if __name__ == "__main__":

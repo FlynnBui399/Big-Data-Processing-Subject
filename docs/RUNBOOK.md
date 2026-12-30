@@ -16,6 +16,8 @@ python -m streamlit run consumption/dashboard/app.py
 
 Mở `http://localhost:8501`. Kiểm tra KPI mặc định **115.636 lượt** và thử chuyển chuỗi dự báo sang `ALL`. Có thể làm bước này trước khi bật Docker. [Mã Dashboard](../consumption/dashboard/app.py)
 
+Để thử riêng một hàm Bronze → Gold từ terminal, dùng [`python3 -m pipeline`](reports/tasks/bronze-hdfs-function-cli/README.md) với tên hàm, `--input` và `--output`. Để chạy tay trọn chuỗi 25 bước từ raw (hoặc 20 bước từ Bronze) đến snapshot Consumption bằng 44 lệnh độc lập, xem [hướng dẫn chạy tay từng lệnh](reports/tasks/manual-bronze-to-serving/README.md).
+
 ## 2. Dựng cụm local
 
 Bật Docker Desktop với Linux Engine. Cụm local gồm ba container Hadoop/Spark và hai container Hive/PostgreSQL trên một máy. Chạy với các volume mới khi cần tái lập lịch sử phiên bản từ đầu. Các service đặt tên container cố định, nên khi dựng cụm thử song song cần dùng tên và mạng riêng. [Cấu hình và yêu cầu tài nguyên](../infra/hadoop/README.md)

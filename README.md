@@ -75,4 +75,4 @@ pip install -r consumption/requirements.txt
 python -m streamlit run consumption/dashboard/app.py
 ```
 
-Xem các lệnh chạy lại từng tầng và cách chọn phiên bản Silver trong [hướng dẫn vận hành](docs/RUNBOOK.md).
+Xem các lệnh chạy lại từng tầng và cách chọn phiên bản Silver trong [hướng dẫn vận hành](docs/RUNBOOK.md), hoặc [hướng dẫn tự chạy tay 25 bước từ raw đến Consumption (44 lệnh CLI)](docs/reports/tasks/manual-bronze-to-serving/README.md).

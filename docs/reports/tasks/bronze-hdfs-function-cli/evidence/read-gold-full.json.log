@@ -1,0 +1,10 @@
+{
+  "snapshot_dir": "/tmp/cli-delta-gold",
+  "gold_root": "hdfs://dinhkhuong-master:9000/lakehouse/gold",
+  "silver_version": 0,
+  "gold_versions": {
+    "gold_traffic_hourly_route": 0,
+    "gold_ship_details": 0,
+    "gold_hourly_features": 0
+  }
+}

@@ -65,7 +65,7 @@ foreach ($series in 'ALL','VUNG_TAU_THI_VAI') {
 python -m streamlit run consumption/dashboard/app.py
 ```
 
-Dùng `Remove-Item Env:SHIP_SNAPSHOT` trong PowerShell để trở lại snapshot đi kèm. Để chạy riêng hai nguồn sau job Gold, dùng `python3 -m ingestion.context --hdfs` rồi `spark-submit processing/context.py --yarn --snapshot <thư_mục_snapshot>` trong master tại `/workspace`.
+Dùng `Remove-Item Env:SHIP_SNAPSHOT` trong PowerShell để trở lại snapshot đi kèm. Để chạy riêng hai nguồn sau job Gold, dùng `python3 -m ingestion.context --hdfs` rồi `spark-submit processing/context.py --yarn --snapshot <thư_mục_snapshot>` trong master tại `/workspace`. Nếu muốn tự chạy từng lệnh `python -m pipeline` / `python3 -m pipeline` cho cả ba nguồn từ raw hoặc từ Bronze đến snapshot Consumption mà không dùng script điều phối, xem [hướng dẫn chạy tay 25 bước (44 lệnh)](reports/tasks/manual-bronze-to-serving/README.md).
 
 ## Đánh giá hồi cứu trên snapshot đi kèm
 

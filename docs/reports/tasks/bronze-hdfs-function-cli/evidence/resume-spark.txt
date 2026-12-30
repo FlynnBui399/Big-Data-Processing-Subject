@@ -1,0 +1,28 @@
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/30 14:23:35 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+test_edge_cases_normalization_and_keys (processing.bronze_to_silver.tests.test_transforms.SilverTransformTests.test_edge_cases_normalization_and_keys) ... 26/12/30 14:23:47 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=7, family=2, type=1, proto=6, laddr=('127.0.0.1', 39642), raddr=('127.0.0.1', 46215)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_aggregations_and_zero_leakage_timeseries (processing.silver_to_gold.tests.test_gold.GoldTransformTests.test_aggregations_and_zero_leakage_timeseries) ... /usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 56460), raddr=('127.0.0.1', 35837)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 33686), raddr=('127.0.0.1', 33699)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 57922), raddr=('127.0.0.1', 35237)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_clean_text_uses_requested_delta_version (processing.test_pipeline_spark_cli.SparkCliBoundaryTests.test_clean_text_uses_requested_delta_version) ... /usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 54314), raddr=('127.0.0.1', 41507)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_gold_checks_the_effective_snapshot_option_before_starting_spark (processing.test_pipeline_spark_cli.SparkCliBoundaryTests.test_gold_checks_the_effective_snapshot_option_before_starting_spark) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 41.399s
+
+OK

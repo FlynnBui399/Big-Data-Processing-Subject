@@ -1,0 +1,66 @@
+=== ContextTests.test_port_context (SHIP_SNAPSHOT from post-fix export_consumption) ===
+python : test_port_context (processing.test_context.ContextTests.test_port_context) ... ok
+At line:9 char:10
++ $out1 = (python -X utf8 -m unittest -v processing.test_context.Contex ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_port_conte...context) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+----------------------------------------------------------------------
+Ran 1 test in 0.681s
+
+OK
+
+=== 7-table serving_client verification (pinned v0 after v1 writes) ===
+{
+  "meta": {
+    "batch_id_base": "20261222T212424_4fff9eb8",
+    "silver_version": 0,
+    "gold_versions": {
+      "gold_traffic_hourly_route": 0,
+      "gold_ship_details": 0,
+      "gold_hourly_features": 0,
+      "gold_port_context": 0
+    },
+    "exported_at": "2026-12-30T16:08:33",
+    "yarn_application_id": "application_1798643637708_0026"
+  },
+  "context": {
+    "engine": "yarn",
+    "application": "application_1798643637708_0019",
+    "versions": {
+      "silver_weather_hourly": 0,
+      "silver_maritime_notices": 0,
+      "gold_port_context": 0
+    },
+    "source_sha256": "c66fb0139824bbc34d4efcd6bce1c8743d235b2ff98bd865c1f1aae260bda1d2",
+    "base_application": "application_1798643637708_0026",
+    "weather_rows": 48672,
+    "documents": 100,
+    "hours": 12168,
+    "events": 115636
+  },
+  "traffic_rows": 75944,
+  "traffic_events": 115636,
+  "traffic_dwt": 1812392121.0,
+  "details_rows": 115636,
+  "details_distinct_keys": 115636,
+  "features_rows": 60840,
+  "features_series": [
+    "ALL",
+    "SAI_GON_VUNG_TAU",
+    "SOAI_RAP",
+    "SONG_DINH",
+    "VUNG_TAU_THI_VAI"
+  ],
+  "port_rows": 12168,
+  "port_events": 115636,
+  "weather_rows": 48672,
+  "notices_rows": 100,
+  "audit_rows": 1,
+  "audit_versions": [
+    0
+  ]
+}
+SERVING_CLIENT_POST_FIX_PINNED_V0_ALL_OK

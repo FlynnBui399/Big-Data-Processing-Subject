@@ -1,0 +1,55 @@
+﻿Batch 20261230T210052_eccd5ce7 | 2026-12-19 → 2026-12-20
+Batch 20261230T210052_27abebee | 2026-12-19 → 2026-12-20
+Batch 20261230T210053_1f82f720 | 2026-12-19 → 2026-12-20
+Đã kiểm tra lại đợt hiện có trên HDFS /bronze/20261230T210053_1f82f720
+Batch 20261230T210053_b4adb94a | 2026-12-19 → 2026-12-20
+Batch 20261230T210053_115454bd | 2026-12-19 → 2026-12-20
+Đã kiểm tra đủ 3 bảng cho 2 ngày, tổng 6 dòng tại C:\Users\lanph\AppData\Local\Temp\tmp_x4vz_fv\20261230T210053_115454bd
+tau_den.csv | 2 dòng | giờ cao điểm 10h (2 dòng)
+tau_roi.csv | 2 dòng | giờ cao điểm thiếu giờ hợp lệ
+tau_di_chuyen.csv | 2 dòng | giờ cao điểm 10h (2 dòng)
+6 dòng có ô trống, 2 giờ sai định dạng.
+Ô trống theo cột | Hô hiệu 6
+0 dòng trùng khóa | 0 giống toàn bộ cột nguồn trừ STT | 0 khác nội dung | 0 thiếu hô hiệu
+Chi tiết từng dòng trong _audit.jsonl
+Batch 20261230T210053_35f5681d | 2026-12-19 → 2026-12-20
+Batch 20261230T210053_7f89f864 | 2026-12-19 → 2026-12-20
+Batch 20261230T210053_deac6f09 | 2026-12-19 → 2026-12-20
+2026-12-20 | tau_den 1 | tau_roi 1 | tau_di_chuyen 1
+Đã kiểm tra đủ 3 bảng cho 2 ngày, tổng 7 dòng tại C:\Users\lanph\AppData\Local\Temp\tmp_hdud9j_\20261230T210053_deac6f09
+tau_den.csv | 3 dòng | giờ cao điểm 10h (3 dòng)
+tau_roi.csv | 2 dòng | giờ cao điểm 10h (2 dòng)
+tau_di_chuyen.csv | 2 dòng | giờ cao điểm 10h (2 dòng)
+7 dòng có ô trống, 0 giờ sai định dạng.
+Ô trống theo cột | Hô hiệu 7
+1 dòng trùng khóa | 1 giống toàn bộ cột nguồn trừ STT | 0 khác nội dung | 1 thiếu hô hiệu
+Chi tiết từng dòng trong _audit.jsonl
+Đã kiểm tra đủ 3 bảng cho 2 ngày, tổng 7 dòng tại C:\Users\lanph\AppData\Local\Temp\tmp_hdud9j_\20261230T210053_deac6f09
+tau_den.csv | 3 dòng | giờ cao điểm 10h (3 dòng)
+tau_roi.csv | 2 dòng | giờ cao điểm 10h (2 dòng)
+tau_di_chuyen.csv | 2 dòng | giờ cao điểm 10h (2 dòng)
+7 dòng có ô trống, 0 giờ sai định dạng.
+Ô trống theo cột | Hô hiệu 7
+1 dòng trùng khóa | 1 giống toàn bộ cột nguồn trừ STT | 0 khác nội dung | 1 thiếu hô hiệu
+Chi tiết từng dòng trong _audit.jsonl
+Batch 20261230T210053_07860998 | 2026-12-19 → 2026-12-20
+Batch 20261230T210054_d1a6b805 | 2026-12-19 → 2026-12-20
+Batch 20261230T210054_2b046797 | 2026-12-19 → 2026-12-20
+Batch 20261230T210054_3516250a | 2026-12-19 → 2026-12-20
+python.exe : .......................2026-12-30 21:00:58.242 WARNING 
+streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning 
+can be ignored when running in bare mode.
+At line:3 char:1
++ & 'C:/ProgramData/anaconda3/python.exe' -X utf8 -m unittest processin ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (..................g in bare mode.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+....
+----------------------------------------------------------------------
+Ran 27 tests in 20.637s
+
+OK
+Validated 48672 hours x locations, 100 notices, full archive=False
+Indexed 3 links, 0 reviewed matches
+Validated 48672 hours x locations, 100 notices, full archive=False

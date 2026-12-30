@@ -1,8 +1,11 @@
 """Nạp một đợt đã kiểm tra bằng HDFS CLI, chỉ công bố sau khi đọc lại thành công."""
 
+import argparse
+import json
 import re
 import shutil
 import subprocess
+import sys
 from functools import cache
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -91,3 +94,26 @@ def publish(folder, root):
     finally:
         hdfs("dfs", "-rm", "-r", "-skipTrash", pending, check=False)
     print(f"Đã kiểm tra và nạp Bronze {filesystem.rstrip('/')}{destination}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Chạy một thao tác HDFS từ terminal.")
+    parser.add_argument("function", choices=("command_prefix",))
+    parser.add_argument("command", choices=("dfs", "getconf"))
+    parser.add_argument("--output", type=Path, help="Tệp JSON đầu ra. Mặc định in ra terminal.")
+    args = parser.parse_args()
+    try:
+        result = json.dumps(command_prefix(args.command), ensure_ascii=False) + "\n"
+        if args.output is None:
+            print(result, end="")
+        else:
+            args.output.write_text(result, encoding="utf-8")
+    except (OSError, RuntimeError, subprocess.SubprocessError) as error:
+        parser.exit(1, f"{error}\n")
+
+
+if __name__ == "__main__":
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+    main()

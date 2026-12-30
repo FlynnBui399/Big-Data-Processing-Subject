@@ -1,0 +1,16 @@
+{
+  "engine": "yarn",
+  "application": "application_1798623564928_0006",
+  "versions": {
+    "silver_weather_hourly": 0,
+    "silver_maritime_notices": 0,
+    "gold_port_context": 0
+  },
+  "collection_sha256": "bf122b950a1850d4560319154cc640cfc4dbc588b8a105fc0167e0dcff3bc6c6",
+  "source_sha256": "c66fb0139824bbc34d4efcd6bce1c8743d235b2ff98bd865c1f1aae260bda1d2",
+  "base_application": "application_1798623564928_0005",
+  "weather_rows": 48672,
+  "documents": 100,
+  "hours": 12168,
+  "events": 115636
+}

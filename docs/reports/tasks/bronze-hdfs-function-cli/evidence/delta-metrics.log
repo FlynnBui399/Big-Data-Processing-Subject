@@ -1,0 +1,166 @@
+Đã lưu /tmp/metrics.json
+26/12/30 09:46:47 INFO SparkContext: Running Spark version 3.5.10
+26/12/30 09:46:47 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/30 09:46:47 INFO SparkContext: Java version 11.0.33.1
+26/12/30 09:46:47 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/30 09:46:47 INFO ResourceUtils: ==============================================================
+26/12/30 09:46:47 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/30 09:46:47 INFO ResourceUtils: ==============================================================
+26/12/30 09:46:47 INFO SparkContext: Submitted application: get_latest_delta_metrics
+26/12/30 09:46:47 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memoryOverhead -> name: memoryOverhead, amount: 512, script: , vendor: , cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1536, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/30 09:46:47 INFO ResourceProfile: Limiting resource is cpus at 1 tasks per executor
+26/12/30 09:46:47 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/30 09:46:48 INFO SecurityManager: Changing view acls to: hadoopdinhkhuong
+26/12/30 09:46:48 INFO SecurityManager: Changing modify acls to: hadoopdinhkhuong
+26/12/30 09:46:48 INFO SecurityManager: Changing view acls groups to: 
+26/12/30 09:46:48 INFO SecurityManager: Changing modify acls groups to: 
+26/12/30 09:46:48 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: hadoopdinhkhuong; groups with view permissions: EMPTY; users with modify permissions: hadoopdinhkhuong; groups with modify permissions: EMPTY
+26/12/30 09:46:48 INFO Utils: Successfully started service 'sparkDriver' on port 38035.
+26/12/30 09:46:48 INFO SparkEnv: Registering MapOutputTracker
+26/12/30 09:46:48 INFO SparkEnv: Registering BlockManagerMaster
+26/12/30 09:46:48 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/30 09:46:48 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/30 09:46:48 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/30 09:46:48 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-cd8a996c-8fd8-4cd6-ba5d-9676444663e5
+26/12/30 09:46:48 INFO MemoryStore: MemoryStore started with capacity 741.6 MiB
+26/12/30 09:46:48 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/30 09:46:49 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/30 09:46:49 WARN Utils: Service 'SparkUI' could not bind on port 4040. Attempting port 4041.
+26/12/30 09:46:49 INFO Utils: Successfully started service 'SparkUI' on port 4041.
+26/12/30 09:46:49 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at dinhkhuong-master/172.19.0.4:8032
+26/12/30 09:46:50 INFO Configuration: resource-types.xml not found
+26/12/30 09:46:50 INFO ResourceUtils: Unable to find 'resource-types.xml'.
+26/12/30 09:46:50 INFO Client: Verifying our application has not requested more than the maximum memory capability of the cluster (4096 MB per container)
+26/12/30 09:46:50 INFO Client: Will allocate AM container, with 768 MB memory including 256 MB overhead
+26/12/30 09:46:50 INFO Client: Setting up container launch context for our AM
+26/12/30 09:46:50 INFO Client: Setting up the launch environment for our AM container
+26/12/30 09:46:50 INFO Client: Preparing resources for our AM container
+26/12/30 09:46:50 INFO Client: Uploading resource file:/opt/spark/python/lib/pyspark.zip -> hdfs://dinhkhuong-master:9000/user/hadoopdinhkhuong/.sparkStaging/application_1798623564928_0004/pyspark.zip
+26/12/30 09:46:51 INFO Client: Uploading resource file:/opt/spark/python/lib/py4j-0.10.9.7-src.zip -> hdfs://dinhkhuong-master:9000/user/hadoopdinhkhuong/.sparkStaging/application_1798623564928_0004/py4j-0.10.9.7-src.zip
+26/12/30 09:46:51 INFO Client: Uploading resource file:/tmp/spark-8ea86c99-219e-41e4-84a9-281a5fd733cb/__spark_conf__8955126433711108491.zip -> hdfs://dinhkhuong-master:9000/user/hadoopdinhkhuong/.sparkStaging/application_1798623564928_0004/__spark_conf__.zip
+26/12/30 09:46:51 INFO SecurityManager: Changing view acls to: hadoopdinhkhuong
+26/12/30 09:46:51 INFO SecurityManager: Changing modify acls to: hadoopdinhkhuong
+26/12/30 09:46:51 INFO SecurityManager: Changing view acls groups to: 
+26/12/30 09:46:51 INFO SecurityManager: Changing modify acls groups to: 
+26/12/30 09:46:51 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: hadoopdinhkhuong; groups with view permissions: EMPTY; users with modify permissions: hadoopdinhkhuong; groups with modify permissions: EMPTY
+26/12/30 09:46:51 INFO Client: Submitting application application_1798623564928_0004 to ResourceManager
+26/12/30 09:46:51 INFO YarnClientImpl: Submitted application application_1798623564928_0004
+26/12/30 09:46:52 INFO Client: Application report for application_1798623564928_0004 (state: ACCEPTED)
+26/12/30 09:46:52 INFO Client: 
+	 client token: N/A
+	 diagnostics: AM container is launched, waiting for AM container to Register with RM
+	 ApplicationMaster host: N/A
+	 ApplicationMaster RPC port: -1
+	 queue: root.default
+	 start time: 1798624011794
+	 final status: UNDEFINED
+	 tracking URL: http://dinhkhuong-master:8088/proxy/application_1798623564928_0004/
+	 user: hadoopdinhkhuong
+26/12/30 09:46:57 INFO YarnClientSchedulerBackend: Add WebUI Filter. org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter, Map(PROXY_HOSTS -> xuanthanh-slave1, PROXY_URI_BASES -> http://xuanthanh-slave1:8088/proxy/application_1798623564928_0004), /proxy/application_1798623564928_0004
+26/12/30 09:46:58 INFO Client: Application report for application_1798623564928_0004 (state: RUNNING)
+26/12/30 09:46:58 INFO Client: 
+	 client token: N/A
+	 diagnostics: N/A
+	 ApplicationMaster host: 172.19.0.2
+	 ApplicationMaster RPC port: -1
+	 queue: root.default
+	 start time: 1798624011794
+	 final status: UNDEFINED
+	 tracking URL: http://dinhkhuong-master:8088/proxy/application_1798623564928_0004/
+	 user: hadoopdinhkhuong
+26/12/30 09:46:58 INFO YarnClientSchedulerBackend: Application application_1798623564928_0004 has started running.
+26/12/30 09:46:58 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 33117.
+26/12/30 09:46:58 INFO NettyBlockTransferService: Server created on dinhkhuong-master:33117
+26/12/30 09:46:58 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/30 09:46:58 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, dinhkhuong-master, 33117, None)
+26/12/30 09:46:58 INFO BlockManagerMasterEndpoint: Registering block manager dinhkhuong-master:33117 with 741.6 MiB RAM, BlockManagerId(driver, dinhkhuong-master, 33117, None)
+26/12/30 09:46:58 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, dinhkhuong-master, 33117, None)
+26/12/30 09:46:58 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, dinhkhuong-master, 33117, None)
+26/12/30 09:46:58 INFO ServerInfo: Adding filter to /jobs: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/30 09:46:58 INFO ServerInfo: Adding filter to /jobs/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/30 09:46:58 INFO ServerInfo: Adding filter to /jobs/job: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/30 09:46:58 INFO ServerInfo: Adding filter to /jobs/job/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/30 09:46:58 INFO ServerInfo: Adding filter to /stages: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/30 09:46:58 INFO ServerInfo: Adding filter to /stages/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/30 09:46:58 INFO ServerInfo: Adding filter to /stages/stage: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/30 09:46:58 INFO ServerInfo: Adding filter to /stages/stage/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/30 09:46:58 INFO ServerInfo: Adding filter to /stages/pool: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/30 09:46:58 INFO ServerInfo: Adding filter to /stages/pool/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/30 09:46:58 INFO ServerInfo: Adding filter to /storage: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/30 09:46:58 INFO ServerInfo: Adding filter to /storage/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/30 09:46:58 INFO ServerInfo: Adding filter to /storage/rdd: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/30 09:46:58 INFO ServerInfo: Adding filter to /storage/rdd/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/30 09:46:58 INFO ServerInfo: Adding filter to /environment: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/30 09:46:58 INFO ServerInfo: Adding filter to /environment/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/30 09:46:58 INFO ServerInfo: Adding filter to /executors: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/30 09:46:58 INFO YarnSchedulerBackend$YarnSchedulerEndpoint: ApplicationMaster registered as NettyRpcEndpointRef(spark-client://YarnAM)
+26/12/30 09:46:58 INFO ServerInfo: Adding filter to /executors/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/30 09:46:58 INFO ServerInfo: Adding filter to /executors/threadDump: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/30 09:46:58 INFO ServerInfo: Adding filter to /executors/threadDump/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/30 09:46:58 INFO ServerInfo: Adding filter to /executors/heapHistogram: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/30 09:46:58 INFO ServerInfo: Adding filter to /executors/heapHistogram/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/30 09:46:58 INFO ServerInfo: Adding filter to /static: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/30 09:46:58 INFO ServerInfo: Adding filter to /: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/30 09:46:58 INFO ServerInfo: Adding filter to /api: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/30 09:46:58 INFO ServerInfo: Adding filter to /jobs/job/kill: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/30 09:46:58 INFO ServerInfo: Adding filter to /stages/stage/kill: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/30 09:46:58 INFO ServerInfo: Adding filter to /metrics/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/30 09:47:05 INFO YarnSchedulerBackend$YarnDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.19.0.3:35308) with ID 1,  ResourceProfileId 0
+26/12/30 09:47:06 INFO BlockManagerMasterEndpoint: Registering block manager tanphat-slave2:46711 with 741.6 MiB RAM, BlockManagerId(1, tanphat-slave2, 46711, None)
+26/12/30 09:47:06 INFO YarnSchedulerBackend$YarnDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.19.0.2:59114) with ID 2,  ResourceProfileId 0
+26/12/30 09:47:06 INFO YarnClientSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.8
+26/12/30 09:47:06 INFO BlockManagerMasterEndpoint: Registering block manager xuanthanh-slave1:36191 with 741.6 MiB RAM, BlockManagerId(2, xuanthanh-slave1, 36191, None)
+26/12/30 09:47:07 INFO SharedState: Setting hive.metastore.warehouse.dir ('null') to the value of spark.sql.warehouse.dir.
+26/12/30 09:47:07 INFO SharedState: Warehouse path is 'hdfs://dinhkhuong-master:9000/lakehouse/warehouse'.
+26/12/30 09:47:07 INFO ServerInfo: Adding filter to /SQL: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/30 09:47:07 INFO ServerInfo: Adding filter to /SQL/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/30 09:47:07 INFO ServerInfo: Adding filter to /SQL/execution: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/30 09:47:07 INFO ServerInfo: Adding filter to /SQL/execution/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/30 09:47:07 INFO ServerInfo: Adding filter to /static/sql: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/30 09:47:09 INFO DelegatingLogStore: LogStore LogStoreAdapter(io.delta.storage.HDFSLogStore) is used for scheme hdfs
+26/12/30 09:47:09 INFO DeltaLog: Loading version 0.
+26/12/30 09:47:11 INFO Snapshot: [tableId=6ebb9d74-a602-4b07-829f-9e9a4109ae6f] Created snapshot Snapshot(path=hdfs://dinhkhuong-master:9000/lakehouse/silver/silver_ship_events/_delta_log, version=0, metadata=Metadata(ab607761-47bc-4a61-ae0b-5d56e34bcad6,null,null,Format(parquet,Map()),{"type":"struct","fields":[{"name":"event_key","type":"string","nullable":true,"metadata":{}},{"name":"activity_type","type":"string","nullable":true,"metadata":{}},{"name":"schedule_date","type":"date","nullable":true,"metadata":{}},{"name":"event_ts","type":"timestamp","nullable":true,"metadata":{}},{"name":"year_month","type":"string","nullable":true,"metadata":{}},{"name":"leave_vt_ts","type":"timestamp","nullable":true,"metadata":{}},{"name":"vessel_name","type":"string","nullable":true,"metadata":{}},{"name":"vessel_name_raw","type":"string","nullable":true,"metadata":{}},{"name":"is_marked_star","type":"boolean","nullable":true,"metadata":{}},{"name":"nationality","type":"string","nullable":true,"metadata":{}},{"name":"call_sign","type":"string","nullable":true,"metadata":{}},{"name":"dwt","type":"double","nullable":true,"metadata":{}},{"name":"length_m","type":"double","nullable":true,"metadata":{}},{"name":"draft_m","type":"double","nullable":true,"metadata":{}},{"name":"cargo_raw","type":"string","nullable":true,"metadata":{}},{"name":"cargo_type","type":"string","nullable":true,"metadata":{}},{"name":"cargo_quantity","type":"double","nullable":true,"metadata":{}},{"name":"cargo_unit","type":"string","nullable":true,"metadata":{}},{"name":"anchorage_from","type":"string","nullable":true,"metadata":{}},{"name":"anchorage_to","type":"string","nullable":true,"metadata":{}},{"name":"tug_boats","type":{"type":"array","elementType":"string","containsNull":true},"nullable":true,"metadata":{}},{"name":"tug_count","type":"integer","nullable":true,"metadata":{}},{"name":"agent","type":"string","nullable":true,"metadata":{}},{"name":"route_raw","type":"string","nullable":true,"metadata":{}},{"name":"route_id","type":"string","nullable":true,"metadata":{}},{"name":"route_name","type":"string","nullable":true,"metadata":{}},{"name":"source_stt","type":"integer","nullable":true,"metadata":{}},{"name":"is_exact_duplicate","type":"boolean","nullable":true,"metadata":{}},{"name":"batch_id","type":"string","nullable":true,"metadata":{}},{"name":"ingest_ts","type":"timestamp","nullable":true,"metadata":{}}]},List(year_month),Map(),Some(1798623947159)), logSegment=LogSegment(hdfs://dinhkhuong-master:9000/lakehouse/silver/silver_ship_events/_delta_log,0,WrappedArray(HdfsNamedFileStatus{path=hdfs://dinhkhuong-master:9000/lakehouse/silver/silver_ship_events/_delta_log/00000000000000000000.json; isDirectory=false; length=337528; replication=2; blocksize=268435456; modification_time=1798623976809; access_time=1798623976745; owner=hadoopdinhkhuong; group=supergroup; permission=rw-r--r--; isSymlink=false; hasAcl=false; isEncrypted=false; isErasureCoded=false}),org.apache.spark.sql.delta.EmptyCheckpointProvider$@4cfbc42,1798623976809), checksumOpt=Some(VersionChecksum(Some(c1cc97ec-9c53-469c-a0bf-885f2694a8c4),16070439,136,None,None,1,1,None,Some(List()),Some(List()),Metadata(ab607761-47bc-4a61-ae0b-5d56e34bcad6,null,null,Format(parquet,Map()),{"type":"struct","fields":[{"name":"event_key","type":"string","nullable":true,"metadata":{}},{"name":"activity_type","type":"string","nullable":true,"metadata":{}},{"name":"schedule_date","type":"date","nullable":true,"metadata":{}},{"name":"event_ts","type":"timestamp","nullable":true,"metadata":{}},{"name":"year_month","type":"string","nullable":true,"metadata":{}},{"name":"leave_vt_ts","type":"timestamp","nullable":true,"metadata":{}},{"name":"vessel_name","type":"string","nullable":true,"metadata":{}},{"name":"vessel_name_raw","type":"string","nullable":true,"metadata":{}},{"name":"is_marked_star","type":"boolean","nullable":true,"metadata":{}},{"name":"nationality","type":"string","nullable":true,"metadata":{}},{"name":"call_sign","type":"string","nullable":true,"metadata":{}},{"name":"dwt","type":"double","nullable":true,"metadata":{}},{"name":"length_m","type":"double","nullable":true,"metadata":{}},{"name":"draft_m","type":"double","nullable":true,"metadata":{}},{"name":"cargo_raw","type":"string","nullable":true,"metadata":{}},{"name":"cargo_type","type":"string","nullable":true,"metadata":{}},{"name":"cargo_quantity","type":"double","nullable":true,"metadata":{}},{"name":"cargo_unit","type":"string","nullable":true,"metadata":{}},{"name":"anchorage_from","type":"string","nullable":true,"metadata":{}},{"name":"anchorage_to","type":"string","nullable":true,"metadata":{}},{"name":"tug_boats","type":{"type":"array","elementType":"string","containsNull":true},"nullable":true,"metadata":{}},{"name":"tug_count","type":"integer","nullable":true,"metadata":{}},{"name":"agent","type":"string","nullable":true,"metadata":{}},{"name":"route_raw","type":"string","nullable":true,"metadata":{}},{"name":"route_id","type":"string","nullable":true,"metadata":{}},{"name":"route_name","type":"string","nullable":true,"metadata":{}},{"name":"source_stt","type":"integer","nullable":true,"metadata":{}},{"name":"is_exact_duplicate","type":"boolean","nullable":true,"metadata":{}},{"name":"batch_id","type":"string","nullable":true,"metadata":{}},{"name":"ingest_ts","type":"timestamp","nullable":true,"metadata":{}}]},List(year_month),Map(),Some(1798623947159)),Protocol(1,2),None,None,None)))
+26/12/30 09:47:11 INFO DeltaLog: Updated snapshot to Snapshot(path=hdfs://dinhkhuong-master:9000/lakehouse/silver/silver_ship_events/_delta_log, version=0, metadata=Metadata(ab607761-47bc-4a61-ae0b-5d56e34bcad6,null,null,Format(parquet,Map()),{"type":"struct","fields":[{"name":"event_key","type":"string","nullable":true,"metadata":{}},{"name":"activity_type","type":"string","nullable":true,"metadata":{}},{"name":"schedule_date","type":"date","nullable":true,"metadata":{}},{"name":"event_ts","type":"timestamp","nullable":true,"metadata":{}},{"name":"year_month","type":"string","nullable":true,"metadata":{}},{"name":"leave_vt_ts","type":"timestamp","nullable":true,"metadata":{}},{"name":"vessel_name","type":"string","nullable":true,"metadata":{}},{"name":"vessel_name_raw","type":"string","nullable":true,"metadata":{}},{"name":"is_marked_star","type":"boolean","nullable":true,"metadata":{}},{"name":"nationality","type":"string","nullable":true,"metadata":{}},{"name":"call_sign","type":"string","nullable":true,"metadata":{}},{"name":"dwt","type":"double","nullable":true,"metadata":{}},{"name":"length_m","type":"double","nullable":true,"metadata":{}},{"name":"draft_m","type":"double","nullable":true,"metadata":{}},{"name":"cargo_raw","type":"string","nullable":true,"metadata":{}},{"name":"cargo_type","type":"string","nullable":true,"metadata":{}},{"name":"cargo_quantity","type":"double","nullable":true,"metadata":{}},{"name":"cargo_unit","type":"string","nullable":true,"metadata":{}},{"name":"anchorage_from","type":"string","nullable":true,"metadata":{}},{"name":"anchorage_to","type":"string","nullable":true,"metadata":{}},{"name":"tug_boats","type":{"type":"array","elementType":"string","containsNull":true},"nullable":true,"metadata":{}},{"name":"tug_count","type":"integer","nullable":true,"metadata":{}},{"name":"agent","type":"string","nullable":true,"metadata":{}},{"name":"route_raw","type":"string","nullable":true,"metadata":{}},{"name":"route_id","type":"string","nullable":true,"metadata":{}},{"name":"route_name","type":"string","nullable":true,"metadata":{}},{"name":"source_stt","type":"integer","nullable":true,"metadata":{}},{"name":"is_exact_duplicate","type":"boolean","nullable":true,"metadata":{}},{"name":"batch_id","type":"string","nullable":true,"metadata":{}},{"name":"ingest_ts","type":"timestamp","nullable":true,"metadata":{}}]},List(year_month),Map(),Some(1798623947159)), logSegment=LogSegment(hdfs://dinhkhuong-master:9000/lakehouse/silver/silver_ship_events/_delta_log,0,WrappedArray(HdfsNamedFileStatus{path=hdfs://dinhkhuong-master:9000/lakehouse/silver/silver_ship_events/_delta_log/00000000000000000000.json; isDirectory=false; length=337528; replication=2; blocksize=268435456; modification_time=1798623976809; access_time=1798623976745; owner=hadoopdinhkhuong; group=supergroup; permission=rw-r--r--; isSymlink=false; hasAcl=false; isEncrypted=false; isErasureCoded=false}),org.apache.spark.sql.delta.EmptyCheckpointProvider$@4cfbc42,1798623976809), checksumOpt=Some(VersionChecksum(Some(c1cc97ec-9c53-469c-a0bf-885f2694a8c4),16070439,136,None,None,1,1,None,Some(List()),Some(List()),Metadata(ab607761-47bc-4a61-ae0b-5d56e34bcad6,null,null,Format(parquet,Map()),{"type":"struct","fields":[{"name":"event_key","type":"string","nullable":true,"metadata":{}},{"name":"activity_type","type":"string","nullable":true,"metadata":{}},{"name":"schedule_date","type":"date","nullable":true,"metadata":{}},{"name":"event_ts","type":"timestamp","nullable":true,"metadata":{}},{"name":"year_month","type":"string","nullable":true,"metadata":{}},{"name":"leave_vt_ts","type":"timestamp","nullable":true,"metadata":{}},{"name":"vessel_name","type":"string","nullable":true,"metadata":{}},{"name":"vessel_name_raw","type":"string","nullable":true,"metadata":{}},{"name":"is_marked_star","type":"boolean","nullable":true,"metadata":{}},{"name":"nationality","type":"string","nullable":true,"metadata":{}},{"name":"call_sign","type":"string","nullable":true,"metadata":{}},{"name":"dwt","type":"double","nullable":true,"metadata":{}},{"name":"length_m","type":"double","nullable":true,"metadata":{}},{"name":"draft_m","type":"double","nullable":true,"metadata":{}},{"name":"cargo_raw","type":"string","nullable":true,"metadata":{}},{"name":"cargo_type","type":"string","nullable":true,"metadata":{}},{"name":"cargo_quantity","type":"double","nullable":true,"metadata":{}},{"name":"cargo_unit","type":"string","nullable":true,"metadata":{}},{"name":"anchorage_from","type":"string","nullable":true,"metadata":{}},{"name":"anchorage_to","type":"string","nullable":true,"metadata":{}},{"name":"tug_boats","type":{"type":"array","elementType":"string","containsNull":true},"nullable":true,"metadata":{}},{"name":"tug_count","type":"integer","nullable":true,"metadata":{}},{"name":"agent","type":"string","nullable":true,"metadata":{}},{"name":"route_raw","type":"string","nullable":true,"metadata":{}},{"name":"route_id","type":"string","nullable":true,"metadata":{}},{"name":"route_name","type":"string","nullable":true,"metadata":{}},{"name":"source_stt","type":"integer","nullable":true,"metadata":{}},{"name":"is_exact_duplicate","type":"boolean","nullable":true,"metadata":{}},{"name":"batch_id","type":"string","nullable":true,"metadata":{}},{"name":"ingest_ts","type":"timestamp","nullable":true,"metadata":{}}]},List(year_month),Map(),Some(1798623947159)),Protocol(1,2),None,None,None)))
+26/12/30 09:47:16 INFO CodeGenerator: Code generated in 518.87581 ms
+26/12/30 09:47:17 INFO CodeGenerator: Code generated in 39.043339 ms
+26/12/30 09:47:17 INFO SparkContext: Starting job: getHistory at DeltaTableOperations.scala:57
+26/12/30 09:47:17 INFO DAGScheduler: Got job 0 (getHistory at DeltaTableOperations.scala:57) with 2 output partitions
+26/12/30 09:47:17 INFO DAGScheduler: Final stage: ResultStage 0 (getHistory at DeltaTableOperations.scala:57)
+26/12/30 09:47:17 INFO DAGScheduler: Parents of final stage: List()
+26/12/30 09:47:17 INFO DAGScheduler: Missing parents: List()
+26/12/30 09:47:17 INFO DAGScheduler: Submitting ResultStage 0 (MapPartitionsRDD[6] at getHistory at DeltaTableOperations.scala:57), which has no missing parents
+26/12/30 09:47:17 INFO MemoryStore: Block broadcast_0 stored as values in memory (estimated size 179.2 KiB, free 741.4 MiB)
+26/12/30 09:47:17 INFO MemoryStore: Block broadcast_0_piece0 stored as bytes in memory (estimated size 57.1 KiB, free 741.4 MiB)
+26/12/30 09:47:17 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on dinhkhuong-master:33117 (size: 57.1 KiB, free: 741.5 MiB)
+26/12/30 09:47:17 INFO SparkContext: Created broadcast 0 from broadcast at DAGScheduler.scala:1611
+26/12/30 09:47:17 INFO DAGScheduler: Submitting 2 missing tasks from ResultStage 0 (MapPartitionsRDD[6] at getHistory at DeltaTableOperations.scala:57) (first 15 tasks are for partitions Vector(0, 1))
+26/12/30 09:47:17 INFO YarnScheduler: Adding task set 0.0 with 2 tasks resource profile 0
+26/12/30 09:47:17 INFO TaskSetManager: Starting task 0.0 in stage 0.0 (TID 0) (xuanthanh-slave1, executor 2, partition 0, PROCESS_LOCAL, 9135 bytes) 
+26/12/30 09:47:17 INFO TaskSetManager: Starting task 1.0 in stage 0.0 (TID 1) (tanphat-slave2, executor 1, partition 1, PROCESS_LOCAL, 9135 bytes) 
+26/12/30 09:47:18 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on xuanthanh-slave1:36191 (size: 57.1 KiB, free: 741.5 MiB)
+26/12/30 09:47:18 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on tanphat-slave2:46711 (size: 57.1 KiB, free: 741.5 MiB)
+26/12/30 09:47:20 INFO TaskSetManager: Finished task 0.0 in stage 0.0 (TID 0) in 3164 ms on xuanthanh-slave1 (executor 2) (1/2)
+26/12/30 09:47:22 INFO TaskSetManager: Finished task 1.0 in stage 0.0 (TID 1) in 4611 ms on tanphat-slave2 (executor 1) (2/2)
+26/12/30 09:47:22 INFO YarnScheduler: Removed TaskSet 0.0, whose tasks have all completed, from pool 
+26/12/30 09:47:22 INFO DAGScheduler: ResultStage 0 (getHistory at DeltaTableOperations.scala:57) finished in 4.943 s
+26/12/30 09:47:22 INFO DAGScheduler: Job 0 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/30 09:47:22 INFO YarnScheduler: Killing all running tasks in stage 0: Stage finished
+26/12/30 09:47:22 INFO DAGScheduler: Job 0 finished: getHistory at DeltaTableOperations.scala:57, took 5.004107 s
+26/12/30 09:47:22 INFO CodeGenerator: Code generated in 62.18032 ms
+26/12/30 09:47:22 INFO CodeGenerator: Code generated in 45.748021 ms
+26/12/30 09:47:22 INFO SparkContext: SparkContext is stopping with exitCode 0.
+26/12/30 09:47:22 INFO SparkUI: Stopped Spark web UI at http://dinhkhuong-master:4041
+26/12/30 09:47:22 INFO YarnClientSchedulerBackend: Interrupting monitor thread
+26/12/30 09:47:22 INFO YarnClientSchedulerBackend: Shutting down all executors
+26/12/30 09:47:22 INFO YarnSchedulerBackend$YarnDriverEndpoint: Asking each executor to shut down
+26/12/30 09:47:22 INFO YarnClientSchedulerBackend: YARN client scheduler backend Stopped
+26/12/30 09:47:22 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
+26/12/30 09:47:23 INFO MemoryStore: MemoryStore cleared
+26/12/30 09:47:23 INFO BlockManager: BlockManager stopped
+26/12/30 09:47:23 INFO BlockManagerMaster: BlockManagerMaster stopped
+26/12/30 09:47:23 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
+26/12/30 09:47:23 INFO SparkContext: Successfully stopped SparkContext
+26/12/30 09:47:23 INFO ShutdownHookManager: Shutdown hook called
+26/12/30 09:47:23 INFO ShutdownHookManager: Deleting directory /tmp/spark-8ea86c99-219e-41e4-84a9-281a5fd733cb/pyspark-84caef1b-e18f-4a29-b99a-4ba4990ebd0f
+26/12/30 09:47:23 INFO ShutdownHookManager: Deleting directory /tmp/spark-8ea86c99-219e-41e4-84a9-281a5fd733cb
+26/12/30 09:47:23 INFO ShutdownHookManager: Deleting directory /tmp/spark-f7dd7a50-8bee-4c51-96ef-dcb39c103f7c

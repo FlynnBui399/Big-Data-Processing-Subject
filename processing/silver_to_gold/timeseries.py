@@ -10,10 +10,20 @@ DEFAULT_END_TS = "2026-12-20 23:00:00"
 FOCUS_ROUTES = ["VUNG_TAU_THI_VAI", "SOAI_RAP", "SAI_GON_VUNG_TAU", "SONG_DINH"]
 
 
+def aggregate_hourly(df: DataFrame, series_col) -> DataFrame:
+    return df.groupBy(series_col.alias("series_id"), "hour_ts").agg(
+        F.count("*").alias("event_count"),
+        F.sum(F.when(F.col("activity_type") == "ARRIVAL", 1).otherwise(0)).alias("arrival_count"),
+        F.sum(F.when(F.col("activity_type") == "DEPARTURE", 1).otherwise(0)).alias("departure_count"),
+        F.sum(F.when(F.col("activity_type") == "SHIFTING", 1).otherwise(0)).alias("shifting_count"),
+        F.sum(F.coalesce(F.col("dwt"), F.lit(0.0))).alias("total_dwt"),
+    )
+
+
 def build_hourly_features(
     spark: SparkSession,
     silver_df: DataFrame,
-    silver_version: int,
+    silver_version: int | None,
     start_ts: str = DEFAULT_START_TS,
     end_ts: str = DEFAULT_END_TS,
     focus_routes: list[str] | None = None,
@@ -31,15 +41,6 @@ def build_hourly_features(
 
     # 2. Tổng hợp số lượt theo từng giờ cho toàn hệ thống (ALL) và các tuyến trọng điểm.
     base = silver_df.withColumn("hour_ts", F.date_trunc("hour", F.col("event_ts")))
-
-    def aggregate_hourly(df: DataFrame, series_col) -> DataFrame:
-        return df.groupBy(series_col.alias("series_id"), "hour_ts").agg(
-            F.count("*").alias("event_count"),
-            F.sum(F.when(F.col("activity_type") == "ARRIVAL", 1).otherwise(0)).alias("arrival_count"),
-            F.sum(F.when(F.col("activity_type") == "DEPARTURE", 1).otherwise(0)).alias("departure_count"),
-            F.sum(F.when(F.col("activity_type") == "SHIFTING", 1).otherwise(0)).alias("shifting_count"),
-            F.sum(F.coalesce(F.col("dwt"), F.lit(0.0))).alias("total_dwt"),
-        )
 
     all_hourly = aggregate_hourly(base, F.lit("ALL"))
     route_hourly = aggregate_hourly(base.filter(F.col("route_id").isin(routes)), F.col("route_id"))
@@ -72,7 +73,7 @@ def build_hourly_features(
         .withColumn("rolling_mean_3h", F.avg("event_count").over(w.rowsBetween(-3, -1)))
         .withColumn("rolling_mean_24h", F.avg("event_count").over(w.rowsBetween(-24, -1)))
         .withColumn("rolling_std_24h", F.stddev_samp("event_count").over(w.rowsBetween(-24, -1)))
-        .withColumn("source_silver_version", F.lit(int(silver_version)).cast("bigint"))
+        .withColumn("source_silver_version", F.lit(silver_version).cast("bigint"))
         .select(
             "series_id",
             "hour_ts",

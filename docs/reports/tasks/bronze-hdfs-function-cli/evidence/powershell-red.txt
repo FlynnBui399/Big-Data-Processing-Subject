@@ -1,0 +1,23 @@
+﻿python.exe : F
+At line:3 char:1
++ & 'C:/ProgramData/anaconda3/python.exe' -X utf8 -m unittest processin ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (F:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+======================================================================
+FAIL: test_reads_json_saved_by_windows_powershell_redirection 
+(processing.test_pipeline_cli.PipelineCliTests.test_reads_json_saved_by_windows_powershell_redirection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\lanph\OneDrive\Desktop\Big-Data-Processing-Subject\processing\test_pipeline_cli.py", line 70, in 
+test_reads_json_saved_by_windows_powershell_redirection
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : check: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.478s
+
+FAILED (failures=1)

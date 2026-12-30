@@ -61,55 +61,67 @@ def local(snapshot, source=STAGE):
     return {"engine": "duckdb"}
 
 
+def publish(spark, snapshot, name, frame, base="hdfs://dinhkhuong-master:9000/lakehouse"):
+    from processing.silver_to_gold.job import save_and_register_delta
+
+    if name not in (W, N, G):
+        raise ValueError(f"Unknown context table: {name}")
+    tier = name.split("_")[0]
+    path = f"{base}/{tier}/{name}"
+    version = save_and_register_delta(spark, frame, name, path)
+    pinned = spark.read.format("delta").option("versionAsOf", version).load(path)
+    pinned.createOrReplaceTempView(name)
+    temp = f"{base}/gold/_serving_snapshot/{name}"
+    pinned.coalesce(1).write.mode("overwrite").parquet(temp)
+    folder = snapshot / name
+    folder.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["hdfs", "dfs", "-get", "-f", temp + "/part-*.parquet", str(folder / "context.parquet")], check=True)
+    return version
+
+
+WEATHER_SCHEMA = ("location_id STRING, hour_vn TIMESTAMP, temperature_2m DOUBLE, "
+    "relative_humidity_2m INT, precipitation DOUBLE, pressure_msl DOUBLE, cloud_cover INT, "
+    "wind_speed_10m DOUBLE, wind_direction_10m INT, wind_gusts_10m DOUBLE")
+NOTICE_SCHEMA = ("issued_date DATE, document_id STRING, issuer STRING, source_title STRING, "
+    "domain STRING, source_page STRING, pdf_url STRING, local_path STRING, pages INT, bytes BIGINT, "
+    "sha256 STRING, first_page_text STRING, notes STRING")
+
+
+def bronze_csv(spark, path, schema):
+    return (spark.read.options(header=True, mode="FAILFAST", escape='"', multiLine=True, enforceSchema=False)
+            .schema(schema).csv(path))
+
+
 def yarn(snapshot, meta):
     from governance.catalog.spark_session import get_spark
-    from processing.silver_to_gold.job import save_and_register_delta
 
     spark = get_spark("Port-context")
     try:
         base = "hdfs://dinhkhuong-master:9000/lakehouse"
-        reader = spark.read.options(header=True, mode="FAILFAST", escape='"', multiLine=True)
-        weather = reader.schema("location_id STRING, hour_vn TIMESTAMP, temperature_2m DOUBLE, "
-            "relative_humidity_2m INT, precipitation DOUBLE, pressure_msl DOUBLE, cloud_cover INT, "
-            "wind_speed_10m DOUBLE, wind_direction_10m INT, wind_gusts_10m DOUBLE").csv(f"{BRONZE}/{WEATHER}")
-        notices = reader.schema("issued_date DATE, document_id STRING, issuer STRING, source_title STRING, "
-            "domain STRING, source_page STRING, pdf_url STRING, local_path STRING, pages INT, bytes BIGINT, "
-            "sha256 STRING, first_page_text STRING, notes STRING").csv(f"{BRONZE}/{NOTICES}")
+        weather = bronze_csv(spark, f"{BRONZE}/{WEATHER}", WEATHER_SCHEMA)
+        notices = bronze_csv(spark, f"{BRONZE}/{NOTICES}", NOTICE_SCHEMA)
         if (weather.count() != 48672 or weather.dropDuplicates(["location_id", "hour_vn"]).count() != 48672
                 or notices.count() != 100 or notices.select("document_id").distinct().count() != 100):
             raise ValueError("Invalid Bronze coverage")
-        versions = {}
-        def publish(name, frame):
-            tier = name.split("_")[0]
-            path = f"{base}/{tier}/{name}"
-            versions[name] = save_and_register_delta(spark, frame, name, path)
-            pinned = spark.read.format("delta").option("versionAsOf", versions[name]).load(path)
-            pinned.createOrReplaceTempView(name)
-            temp = f"{base}/gold/_serving_snapshot/{name}"
-            pinned.coalesce(1).write.mode("overwrite").parquet(temp)
-            folder = snapshot / name
-            folder.mkdir(exist_ok=True)
-            subprocess.run(["hdfs", "dfs", "-get", "-f", temp + "/part-*.parquet", str(folder / "context.parquet")], check=True)
-
-        publish(W, weather)
-        publish(N, notices)
+        versions = {W: publish(spark, snapshot, W, weather, base),
+                    N: publish(spark, snapshot, N, notices, base)}
         spark.read.format("delta").option("versionAsOf", meta["gold_versions"]["gold_hourly_features"]).load(
             base + "/gold/gold_hourly_features").createOrReplaceTempView("ship_hours")
         gold = spark.sql(QUERY)
         gold.createOrReplaceTempView(G)
         check(spark.sql(TOTALS).first())
-        publish(G, gold)
+        versions[G] = publish(spark, snapshot, G, gold, base)
         return {"engine": "yarn", "application": spark.sparkContext.applicationId, "versions": versions}
     finally:
         spark.stop()
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--yarn", action="store_true")
     parser.add_argument("--snapshot", type=Path, default=SNAPSHOT)
     parser.add_argument("--source", type=Path, default=STAGE)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     meta = json.loads((args.snapshot / "_serving_meta.json").read_text())
     report = yarn(args.snapshot, meta) if args.yarn else local(args.snapshot, args.source)
     if args.source.resolve() != STAGE.resolve():
@@ -118,6 +130,7 @@ def main():
                   weather_rows=48672, documents=100, hours=12168, events=115636)
     (args.snapshot / "_context.json").write_text(json.dumps(report, indent=2))
     print(report)
+    return report
 
 
 if __name__ == "__main__":

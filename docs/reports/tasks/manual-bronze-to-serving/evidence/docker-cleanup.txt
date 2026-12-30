@@ -1,0 +1,34 @@
+=== Tear down isolated Docker cluster manual44-34392 ===
+ Container manual44-34392-hive-metastore Stopping 
+ Container manual44-34392-hive-metastore Stopped 
+ Container manual44-34392-hive-metastore Removing 
+ Container manual44-34392-hive-metastore Removed 
+ Container manual44-34392-hms-postgres Stopping 
+ Container manual44-34392-hms-postgres Stopped 
+ Container manual44-34392-hms-postgres Removing 
+ Container manual44-34392-hms-postgres Removed 
+ Volume manual44-34392-hive_hms-pgdata Removing 
+ Volume manual44-34392-hive_hms-pgdata Removed 
+ Container manual44-34392-xuanthanh-slave1 Stopping 
+ Container manual44-34392-master Stopping 
+ Container manual44-34392-tanphat-slave2 Stopping 
+ Container manual44-34392-tanphat-slave2 Stopped 
+ Container manual44-34392-tanphat-slave2 Removing 
+ Container manual44-34392-tanphat-slave2 Removed 
+ Container manual44-34392-xuanthanh-slave1 Stopped 
+ Container manual44-34392-xuanthanh-slave1 Removing 
+ Container manual44-34392-xuanthanh-slave1 Removed 
+ Container manual44-34392-master Stopped 
+ Container manual44-34392-master Removing 
+ Container manual44-34392-master Removed 
+ Volume manual44-34392-hadoop_slave1-data Removing 
+ Volume manual44-34392-hadoop_master-data Removing 
+ Volume manual44-34392-hadoop_slave2-data Removing 
+ Volume manual44-34392-hadoop_slave1-data Removed 
+ Volume manual44-34392-hadoop_master-data Removed 
+ Volume manual44-34392-hadoop_slave2-data Removed 
+manual44-34392
+Removed temporary ingestion/staging/demo44
+=== Remaining containers matching manual44-34392 ===
+=== Remaining networks matching manual44-34392 ===
+CLEANUP_OK

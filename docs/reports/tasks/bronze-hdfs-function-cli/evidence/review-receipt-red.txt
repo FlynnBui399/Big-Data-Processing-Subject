@@ -1,0 +1,22 @@
+﻿python.exe : E
+At line:4 char:1
++ & 'C:/ProgramData/anaconda3/python.exe' -X utf8 -m unittest processin ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (E:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+======================================================================
+ERROR: test_publish_receipt_is_enough_input_for_the_remote_check 
+(processing.test_pipeline_cli.PipelineCliTests.test_publish_receipt_is_enough_input_for_the_remote_check)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\lanph\OneDrive\Desktop\Big-Data-Processing-Subject\processing\test_pipeline_cli.py", line 93, in 
+test_publish_receipt_is_enough_input_for_the_remote_check
+    self.assertEqual(json.load(stream)["uri"], "hdfs:///bronze/my batch")
+                     ~~~~~~~~~~~~~~~~~^^^^^^^
+KeyError: 'uri'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.802s
+
+FAILED (errors=1)
