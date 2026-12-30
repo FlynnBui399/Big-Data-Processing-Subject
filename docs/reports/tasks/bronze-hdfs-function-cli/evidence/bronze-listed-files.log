@@ -1,5 +1,0 @@
-{
-  "returncode": 0,
-  "stdout": "Found 5 items\n-rw-r--r--   2 hadoopdinhkhuong supergroup    7509887 2026-12-30 09:40 hdfs:///lakehouse/bronze/ship_schedule/20261222T212424_4fff9eb8/_audit.jsonl\n-rw-r--r--   2 hadoopdinhkhuong supergroup      52020 2026-12-30 09:40 hdfs:///lakehouse/bronze/ship_schedule/20261222T212424_4fff9eb8/_manifest.json\n-rw-r--r--   2 hadoopdinhkhuong supergroup    8435846 2026-12-30 09:40 hdfs:///lakehouse/bronze/ship_schedule/20261222T212424_4fff9eb8/tau_den.csv\n-rw-r--r--   2 hadoopdinhkhuong supergroup    5031809 2026-12-30 09:40 hdfs:///lakehouse/bronze/ship_schedule/20261222T212424_4fff9eb8/tau_di_chuyen.csv\n-rw-r--r--   2 hadoopdinhkhuong supergroup    8339702 2026-12-30 09:40 hdfs:///lakehouse/bronze/ship_schedule/20261222T212424_4fff9eb8/tau_roi.csv\n",
-  "stderr": ""
-}

@@ -1,105 +1,0 @@
-Setting default log level to "WARN".
-To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
-26/12/30 16:09:03 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
-test_edge_cases_normalization_and_keys (processing.bronze_to_silver.tests.test_transforms.SilverTransformTests.test_edge_cases_normalization_and_keys) ... 26/12/30 16:09:15 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
-[Stage 3:>                                                          (0 + 3) / 3]                                                                                /usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=7, family=2, type=1, proto=6, laddr=('127.0.0.1', 50878), raddr=('127.0.0.1', 35975)>
-  self._sock = None
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-ok
-test_aggregations_and_zero_leakage_timeseries (processing.silver_to_gold.tests.test_gold.GoldTransformTests.test_aggregations_and_zero_leakage_timeseries) ... [Stage 0:>                                                        (0 + 12) / 12]                                                                                /usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 43530), raddr=('127.0.0.1', 38765)>
-  self._sock = None
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 47266), raddr=('127.0.0.1', 39261)>
-  self._sock = None
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 47862), raddr=('127.0.0.1', 36979)>
-  self._sock = None
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-ok
-test_clean_text_uses_requested_delta_version (processing.test_pipeline_spark_cli.SparkCliBoundaryTests.test_clean_text_uses_requested_delta_version) ... [Stage 0:>                                                        (0 + 12) / 12][Stage 0:===============================================>         (10 + 2) / 12]                                                                                [Stage 3:===========>                                            (10 + 13) / 50][Stage 3:====================>                                   (18 + 13) / 50][Stage 3:===============================================>         (42 + 8) / 50]                                                                                /usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 45178), raddr=('127.0.0.1', 39687)>
-  self._sock = None
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-ok
-test_gold_checks_the_effective_snapshot_option_before_starting_spark (processing.test_pipeline_spark_cli.SparkCliBoundaryTests.test_gold_checks_the_effective_snapshot_option_before_starting_spark) ... ok
-test_export_consumption_pins_v0_after_v1_write_and_supports_existing_empty_dir (processing.test_manual_spark.ManualLayerTests.test_export_consumption_pins_v0_after_v1_write_and_supports_existing_empty_dir) ... [Stage 0:>                                                        (0 + 12) / 12][Stage 0:====>                                                    (1 + 11) / 12]                                                                                [Stage 3:============================================>           (40 + 10) / 50]                                                                                /usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 34404), raddr=('127.0.0.1', 45743)>
-  self._sock = None
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-ok
-test_invalid_context_does_not_write_delta (processing.test_manual_spark.ManualLayerTests.test_invalid_context_does_not_write_delta) ... ok
-test_no_export_without_verification_or_over_existing_folder (processing.test_manual_spark.ManualLayerTests.test_no_export_without_verification_or_over_existing_folder) ... ok
-test_read_delta_receipt_pins_old_version (processing.test_manual_spark.ManualLayerTests.test_read_delta_receipt_pins_old_version) ... /usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 55514), raddr=('127.0.0.1', 45451)>
-  self._sock = None
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-ok
-test_spark_operation_pins_gold_receipt_version_without_leaking_across_frames (processing.test_manual_spark.ManualLayerTests.test_spark_operation_pins_gold_receipt_version_without_leaking_across_frames) ... /usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 55594), raddr=('127.0.0.1', 32921)>
-  self._sock = None
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 35514), raddr=('127.0.0.1', 44103)>
-  self._sock = None
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 45154), raddr=('127.0.0.1', 38315)>
-  self._sock = None
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 40158), raddr=('127.0.0.1', 37323)>
-  self._sock = None
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 53140), raddr=('127.0.0.1', 45523)>
-  self._sock = None
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 57138), raddr=('127.0.0.1', 41439)>
-  self._sock = None
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-ok
-test_union_requires_each_activity_and_same_batch (processing.test_manual_spark.ManualLayerTests.test_union_requires_each_activity_and_same_batch) ... /usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 56606), raddr=('127.0.0.1', 36727)>
-  self._sock = None
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 35474), raddr=('127.0.0.1', 40123)>
-  self._sock = None
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 37644), raddr=('127.0.0.1', 46041)>
-  self._sock = None
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 47458), raddr=('127.0.0.1', 41057)>
-  self._sock = None
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 45670), raddr=('127.0.0.1', 33475)>
-  self._sock = None
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 41244), raddr=('127.0.0.1', 40131)>
-  self._sock = None
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 44916), raddr=('127.0.0.1', 34069)>
-  self._sock = None
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 39122), raddr=('127.0.0.1', 35367)>
-  self._sock = None
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 43604), raddr=('127.0.0.1', 32893)>
-  self._sock = None
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-ok
-test_verify_layers_rejects_tampered_port_sources_and_invalid_context_silver (processing.test_manual_spark.ManualLayerTests.test_verify_layers_rejects_tampered_port_sources_and_invalid_context_silver) ... ok
-test_verify_layers_validates_weather_and_notices_silver_tables (processing.test_manual_spark.ManualLayerTests.test_verify_layers_validates_weather_and_notices_silver_tables) ... ok
-test_verify_rejects_missing_receipts_and_bad_table_names (processing.test_manual_spark.ManualLayerTests.test_verify_rejects_missing_receipts_and_bad_table_names) ... ok
-test_write_silver_persists_keyed_frame_without_reading_csv_and_rejects_bad_keys (processing.test_manual_spark.ManualLayerTests.test_write_silver_persists_keyed_frame_without_reading_csv_and_rejects_bad_keys) ... /usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 51076), raddr=('127.0.0.1', 37621)>
-  self._sock = None
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 57320), raddr=('127.0.0.1', 42943)>
-  self._sock = None
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 38812), raddr=('127.0.0.1', 43147)>
-  self._sock = None
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 47024), raddr=('127.0.0.1', 41613)>
-  self._sock = None
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/usr/lib/python3.12/socket.py:778: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 34498), raddr=('127.0.0.1', 35309)>
-  self._sock = None
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-ok
-
-----------------------------------------------------------------------
-Ran 14 tests in 88.957s
-
-OK
-[DONE] {'operation_type': 'INIT_LOAD', 'batch_id': '20261222T212424_4fff9eb8', 'silver_path': 'file:///tmp/tmpwhb0ij9r/silver', 'audit_path': 'file:///tmp/tmpwhb0ij9r/audit', 'audit_version': 0, 'silver_delta_version': 0, 'silver_rows_after': 2, 'rows_inserted': 2, 'rows_updated': 0, 'rows_deleted': 0, 'application_id': 'local-1798646977985'}

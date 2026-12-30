@@ -1,8 +1,0 @@
-﻿docker : Đã kiểm tra và nạp Bronze hdfs://dinhkhuong-master:9000/bronze-cli/20261222T212424_4fff9eb8
-At line:6 char:1
-+ docker exec -u hadoopdinhkhuong -w /workspace $master python3 -m pipe ...
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (Đã kiểm tra và ...212424_4fff9eb8:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
-Đã lưu /tmp/custom-bronze.json

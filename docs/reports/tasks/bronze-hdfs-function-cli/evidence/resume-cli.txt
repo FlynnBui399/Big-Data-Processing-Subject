@@ -1,4 +1,0 @@
-33 names, each listed once, documented and callable with --help
-Unknown function, empty --input, missing stats and malformed --arg rejected
-dfs org.apache.hadoop.fs.FsShell
-getconf org.apache.hadoop.hdfs.tools.GetConf

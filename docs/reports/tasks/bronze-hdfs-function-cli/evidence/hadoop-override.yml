@@ -1,8 +1,0 @@
-services:
-  dinhkhuong-master:
-    container_name: ${SHIP_CLI_TEST}-master
-    ports: !reset []
-  xuanthanh-slave1:
-    container_name: ${SHIP_CLI_TEST}-slave1
-  tanphat-slave2:
-    container_name: ${SHIP_CLI_TEST}-slave2

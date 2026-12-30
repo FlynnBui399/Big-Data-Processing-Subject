@@ -1,5 +1,0 @@
-services:
-  hms-postgres:
-    container_name: ${SHIP_CLI_TEST}-postgres
-  hive-metastore:
-    container_name: ${SHIP_CLI_TEST}-metastore

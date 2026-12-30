@@ -1,190 +1,0 @@
-=== CLUSTER STATE: ISOLATED MANUAL44-34392 ===
-2026-12-30T16:05:32Z
-=== STEP 24 (POST-FIX): verify_layers (validating 4 Gold + 2 Context Silver + Audit + expected_port) ===
-Setting default log level to "WARN".
-To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
-26/12/30 16:05:37 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
-26/12/30 16:06:02 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
-[Stage 0:>                                                          (0 + 1) / 1][Stage 2:>                                                         (0 + 2) / 50][Stage 2:=>                                                        (1 + 2) / 50][Stage 2:==>                                                       (2 + 2) / 50][Stage 2:==>                                                       (2 + 3) / 50][Stage 2:===>                                                      (3 + 2) / 50][Stage 2:====>                                                     (4 + 2) / 50][Stage 2:=====>                                                    (5 + 2) / 50][Stage 2:======>                                                   (6 + 2) / 50][Stage 2:========>                                                 (7 + 2) / 50][Stage 2:=========>                                                (8 + 2) / 50][Stage 2:==========>                                               (9 + 2) / 50][Stage 2:===========>                                             (10 + 2) / 50][Stage 2:============>                                            (11 + 2) / 50][Stage 2:=============>                                           (12 + 2) / 50][Stage 2:==============>                                          (13 + 2) / 50][Stage 2:===============>                                         (14 + 2) / 50][Stage 2:==================>                                      (16 + 2) / 50][Stage 2:===================>                                     (17 + 2) / 50][Stage 2:=====================>                                   (19 + 2) / 50][Stage 2:======================>                                  (20 + 2) / 50][Stage 2:=======================>                                 (21 + 2) / 50][Stage 2:==========================>                              (23 + 2) / 50][Stage 2:============================>                            (25 + 2) / 50][Stage 2:===============================>                         (28 + 2) / 50][Stage 2:==================================>                      (30 + 2) / 50][Stage 2:====================================>                    (32 + 3) / 50][Stage 2:=========================================>               (36 + 2) / 50][Stage 2:============================================>            (39 + 2) / 50][Stage 2:==================================================>      (44 + 2) / 50][Stage 2:====================================================>    (46 + 2) / 50][Stage 2:=======================================================> (49 + 1) / 50]                                                                                [Stage 7:=====>                                                    (5 + 2) / 50][Stage 7:===========>                                             (10 + 2) / 50][Stage 7:==============>                                          (13 + 2) / 50][Stage 7:=====================>                                   (19 + 2) / 50][Stage 7:==============================>                          (27 + 2) / 50][Stage 7:=======================================>                 (35 + 2) / 50][Stage 7:==================================================>      (44 + 1) / 50]                                                                                [Stage 8:>                                                          (0 + 2) / 2][Stage 8:=============================>                             (1 + 1) / 2]                                                                                [Stage 16:==========>                                              (9 + 3) / 50][Stage 16:=============>                                          (12 + 2) / 50][Stage 16:=================>                                      (16 + 2) / 50][Stage 16:======================>                                 (20 + 2) / 50][Stage 16:==========================>                             (24 + 2) / 50][Stage 16:===============================>                        (28 + 2) / 50][Stage 16:====================================>                   (33 + 2) / 50][Stage 16:=========================================>              (37 + 2) / 50][Stage 16:=============================================>          (41 + 1) / 50][Stage 16:=================================================>      (44 + 1) / 50][Stage 16:==================================================>     (45 + 1) / 50][Stage 16:===================================================>    (46 + 1) / 50][Stage 16:======================================================> (49 + 1) / 50]                                                                                [Stage 27:============>                                           (11 + 2) / 50][Stage 27:=====================>                                  (19 + 2) / 50][Stage 27:============================>                           (25 + 2) / 50][Stage 27:====================================>                   (33 + 2) / 50][Stage 27:=============================================>          (41 + 2) / 50][Stage 27:======================================================> (49 + 1) / 50]                                                                                [Stage 34:===========================================>            (39 + 2) / 50]                                                                                [Stage 40:>                                                         (0 + 2) / 4][Stage 40:==============>                                           (1 + 2) / 4][Stage 40:=============================>                            (2 + 2) / 4]                                                                                [Stage 46:=============>                                          (12 + 2) / 50][Stage 46:==========================>                             (24 + 2) / 50][Stage 46:========================================>               (36 + 2) / 50][Stage 46:====================================================>   (47 + 1) / 50]                                                                                [Stage 51:============>                                           (11 + 2) / 50][Stage 51:====================>                                   (18 + 2) / 50][Stage 51:============================>                           (25 + 2) / 50][Stage 51:==================================>                     (31 + 2) / 50][Stage 51:==========================================>             (38 + 2) / 50][Stage 51:==================================================>     (45 + 2) / 50]                                                                                [Stage 53:====================================>                   (33 + 2) / 50][Stage 53:==================================================>     (45 + 2) / 50]                                                                                [Stage 67:===================>                                    (17 + 2) / 50][Stage 67:============================>                           (25 + 2) / 50][Stage 67:==================================>                     (31 + 2) / 50][Stage 67:==========================================>             (38 + 2) / 50][Stage 67:=================================================>      (44 + 2) / 50]                                                                                [Stage 81:=================>                                      (16 + 2) / 50][Stage 81:==========================>                             (24 + 2) / 50][Stage 81:====================================>                   (33 + 2) / 50][Stage 81:===============================================>        (42 + 2) / 50]                                                                                [Stage 95:=====================>                                  (19 + 2) / 50][Stage 95:==============================>                         (27 + 2) / 50][Stage 95:======================================>                 (34 + 2) / 50][Stage 95:============================================>           (40 + 2) / 50][Stage 95:=====================================================>  (48 + 2) / 50]                                                                                [Stage 121:===================================================>   (47 + 1) / 50]                                                                                [Stage 133:===============>                                       (14 + 2) / 50][Stage 133:========================>                              (22 + 2) / 50][Stage 133:===============================>                       (29 + 2) / 50][Stage 133:======================================>                (35 + 2) / 50][Stage 133:================================================>      (44 + 2) / 50]                                                                                Đã lưu /tmp/demo44/verified-v2.json
-{
-  "verified": true,
-  "batch_id": "20261222T212424_4fff9eb8",
-  "silver_version": 0,
-  "tables": {
-    "gold_traffic_hourly_route": {
-      "hdfs_path": "hdfs://dinhkhuong-master:9000/lakehouse/gold/gold_traffic_hourly_route",
-      "result": 0,
-      "path": "hdfs://dinhkhuong-master:9000/lakehouse/gold/gold_traffic_hourly_route",
-      "version": 0,
-      "name": "gold_traffic_hourly_route"
-    },
-    "gold_ship_details": {
-      "hdfs_path": "hdfs://dinhkhuong-master:9000/lakehouse/gold/gold_ship_details",
-      "result": 0,
-      "path": "hdfs://dinhkhuong-master:9000/lakehouse/gold/gold_ship_details",
-      "version": 0,
-      "name": "gold_ship_details"
-    },
-    "gold_port_context": {
-      "name": "gold_port_context",
-      "path": "hdfs://dinhkhuong-master:9000/lakehouse/gold/gold_port_context",
-      "version": 0,
-      "rows": 12168,
-      "application": "application_1798643637708_0019",
-      "sources": {
-        "gold_hourly_features": {
-          "hdfs_path": "hdfs://dinhkhuong-master:9000/lakehouse/gold/gold_hourly_features",
-          "result": 0,
-          "path": "hdfs://dinhkhuong-master:9000/lakehouse/gold/gold_hourly_features",
-          "version": 0,
-          "name": "gold_hourly_features"
-        },
-        "silver_weather_hourly": {
-          "name": "silver_weather_hourly",
-          "path": "hdfs://dinhkhuong-master:9000/lakehouse/silver/silver_weather_hourly",
-          "version": 0,
-          "rows": 48672
-        },
-        "silver_maritime_notices": {
-          "name": "silver_maritime_notices",
-          "path": "hdfs://dinhkhuong-master:9000/lakehouse/silver/silver_maritime_notices",
-          "version": 0,
-          "rows": 100
-        }
-      }
-    },
-    "gold_hourly_features": {
-      "hdfs_path": "hdfs://dinhkhuong-master:9000/lakehouse/gold/gold_hourly_features",
-      "result": 0,
-      "path": "hdfs://dinhkhuong-master:9000/lakehouse/gold/gold_hourly_features",
-      "version": 0,
-      "name": "gold_hourly_features"
-    },
-    "silver_weather_hourly": {
-      "name": "silver_weather_hourly",
-      "path": "hdfs://dinhkhuong-master:9000/lakehouse/silver/silver_weather_hourly",
-      "version": 0,
-      "rows": 48672
-    },
-    "silver_maritime_notices": {
-      "name": "silver_maritime_notices",
-      "path": "hdfs://dinhkhuong-master:9000/lakehouse/silver/silver_maritime_notices",
-      "version": 0,
-      "rows": 100
-    },
-    "ingestion_audit": {
-      "path": "hdfs://dinhkhuong-master:9000/lakehouse/silver/ingestion_audit",
-      "version": 0
-    }
-  },
-  "hours": 12168,
-  "events": 115636,
-  "totals": [
-    12168,
-    12168,
-    115636,
-    4,
-    4,
-    2400
-  ],
-  "application": "application_1798643637708_0026"
-}
-
-=== STEP 25 (POST-FIX): export_consumption into fresh snapshot (reading pinned v0 after v1 writes exist!) ===
-Setting default log level to "WARN".
-To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
-26/12/30 16:07:12 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
-26/12/30 16:07:33 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
-[Stage 0:>                                                          (0 + 1) / 1][Stage 2:>                                                         (0 + 2) / 50][Stage 2:=>                                                        (1 + 2) / 50][Stage 2:===>                                                      (3 + 2) / 50][Stage 2:====>                                                     (4 + 2) / 50][Stage 2:======>                                                   (6 + 2) / 50][Stage 2:=========>                                                (8 + 2) / 50][Stage 2:===========>                                             (10 + 2) / 50][Stage 2:=============>                                           (12 + 2) / 50][Stage 2:===============>                                         (14 + 2) / 50][Stage 2:==================>                                      (16 + 2) / 50][Stage 2:====================>                                    (18 + 2) / 50][Stage 2:======================>                                  (20 + 2) / 50][Stage 2:=======================>                                 (21 + 2) / 50][Stage 2:==========================>                              (23 + 2) / 50][Stage 2:============================>                            (25 + 2) / 50][Stage 2:===============================>                         (28 + 2) / 50][Stage 2:====================================>                    (32 + 2) / 50][Stage 2:=========================================>               (36 + 2) / 50][Stage 2:=============================================>           (40 + 2) / 50][Stage 2:===================================================>     (45 + 2) / 50][Stage 2:=======================================================> (49 + 1) / 50]                                                                                [Stage 7:=====================>                                   (19 + 2) / 50][Stage 7:====================================>                    (32 + 1) / 50][Stage 7:=================================================>       (43 + 1) / 50]                                                                                [Stage 8:>                                                          (0 + 1) / 1]                                                                                [Stage 11:=============>                                          (12 + 2) / 50][Stage 11:=====================>                                  (19 + 2) / 50][Stage 11:==========================>                             (24 + 2) / 50][Stage 11:==================================>                     (31 + 2) / 50][Stage 11:=======================================>                (35 + 2) / 50][Stage 11:============================================>           (40 + 2) / 50][Stage 11:==================================================>     (45 + 2) / 50]                                                                                [Stage 17:>                                                         (0 + 1) / 1]                                                                                [Stage 20:================>                                       (15 + 2) / 50][Stage 20:==========================>                             (24 + 2) / 50][Stage 20:===================================>                    (32 + 2) / 50][Stage 20:===========================================>            (39 + 2) / 50][Stage 20:==================================================>     (45 + 2) / 50]                                                                                [Stage 29:==============>                                         (13 + 2) / 50][Stage 29:======================>                                 (20 + 2) / 50][Stage 29:===============================>                        (28 + 2) / 50][Stage 29:=======================================>                (35 + 2) / 50][Stage 29:=============================================>          (41 + 2) / 50][Stage 29:====================================================>   (47 + 2) / 50]                                                                                [Stage 38:=================>                                      (16 + 2) / 50][Stage 38:==========================>                             (24 + 2) / 50][Stage 38:====================================>                   (33 + 2) / 50][Stage 38:=============================================>          (41 + 2) / 50][Stage 38:====================================================>   (47 + 2) / 50]                                                                                [Stage 47:================>                                       (15 + 2) / 50][Stage 47:========================>                               (22 + 2) / 50][Stage 47:===============================>                        (28 + 2) / 50][Stage 47:====================================>                   (33 + 3) / 50][Stage 47:================================================>       (43 + 2) / 50]                                                                                [Stage 56:=================>                                      (16 + 2) / 50][Stage 56:=======================>                                (21 + 2) / 50][Stage 56:===============================>                        (28 + 2) / 50][Stage 56:========================================>               (36 + 2) / 50][Stage 56:================================================>       (43 + 2) / 50]                                                                                Deleted hdfs://dinhkhuong-master:9000/lakehouse/gold/_serving_snapshot/36d70d35e25a4812a2596da023d47cf9
-{
-  "snapshot_dir": "/tmp/demo44/snapshot-final",
-  "tables": [
-    "gold_traffic_hourly_route",
-    "gold_ship_details",
-    "gold_hourly_features",
-    "ingestion_audit",
-    "silver_weather_hourly",
-    "silver_maritime_notices",
-    "gold_port_context"
-  ],
-  "silver_version": 0
-}
-total 44
-drwxr-xr-x 9 hadoopdinhkhuong hadoopdinhkhuong 4096 Dec 30 16:08 .
-drwxr-xr-x 5 hadoopdinhkhuong hadoopdinhkhuong 4096 Dec 30 16:08 ..
--rw-r--r-- 1 hadoopdinhkhuong hadoopdinhkhuong  413 Dec 30 16:08 _context.json
--rw-r--r-- 1 hadoopdinhkhuong hadoopdinhkhuong  319 Dec 30 16:08 _serving_meta.json
-drwxr-xr-x 2 hadoopdinhkhuong hadoopdinhkhuong 4096 Dec 30 16:08 gold_hourly_features
-drwxr-xr-x 2 hadoopdinhkhuong hadoopdinhkhuong 4096 Dec 30 16:08 gold_port_context
-drwxr-xr-x 2 hadoopdinhkhuong hadoopdinhkhuong 4096 Dec 30 16:08 gold_ship_details
-drwxr-xr-x 2 hadoopdinhkhuong hadoopdinhkhuong 4096 Dec 30 16:07 gold_traffic_hourly_route
-drwxr-xr-x 2 hadoopdinhkhuong hadoopdinhkhuong 4096 Dec 30 16:08 ingestion_audit
-drwxr-xr-x 2 hadoopdinhkhuong hadoopdinhkhuong 4096 Dec 30 16:08 silver_maritime_notices
-drwxr-xr-x 2 hadoopdinhkhuong hadoopdinhkhuong 4096 Dec 30 16:08 silver_weather_hourly
-=== _serving_meta.json ===
-{
-  "batch_id_base": "20261222T212424_4fff9eb8",
-  "silver_version": 0,
-  "gold_versions": {
-    "gold_traffic_hourly_route": 0,
-    "gold_ship_details": 0,
-    "gold_hourly_features": 0,
-    "gold_port_context": 0
-  },
-  "exported_at": "2026-12-30T16:08:33",
-  "yarn_application_id": "application_1798643637708_0026"
-}
-=== _context.json ===
-{
-  "engine": "yarn",
-  "application": "application_1798643637708_0019",
-  "versions": {
-    "silver_weather_hourly": 0,
-    "silver_maritime_notices": 0,
-    "gold_port_context": 0
-  },
-  "source_sha256": "c66fb0139824bbc34d4efcd6bce1c8743d235b2ff98bd865c1f1aae260bda1d2",
-  "base_application": "application_1798643637708_0026",
-  "weather_rows": 48672,
-  "documents": 100,
-  "hours": 12168,
-  "events": 115636
-}
-=== REFUSE OVERWRITE EXISTING SNAPSHOT ===
-export_consumption: Chọn thư mục snapshot mới hoặc trống: /tmp/demo44/snapshot-final
-overwrite_rc=1
-=== HIVE TABLES ===
-Setting default log level to "WARN".
-To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
-26/12/30 16:08:37 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
-Spark Web UI available at http://dinhkhuong-master:4040
-Spark master: yarn, Application Id: application_1798643637708_0028
-bronze_tau_den
-bronze_tau_di_chuyen
-bronze_tau_roi
-gold_hourly_features
-gold_port_context
-gold_ship_details
-gold_traffic_hourly_route
-ingestion_audit
-silver_maritime_notices
-silver_ship_events
-silver_weather_hourly
-Time taken: 4.009 seconds, Fetched 11 row(s)
-=== HDFS FSCK ===
-Connecting to namenode via http://dinhkhuong-master:9870/fsck?ugi=hadoopdinhkhuong&path=%2Flakehouse
- Total files:	0
- Total block groups (validated):	0
- Minimally erasure-coded block groups:	0
- Over-erasure-coded block groups:	0
- Under-erasure-coded block groups:	0
- Unsatisfactory placement block groups:	0
- Average block group size:	0.0
- Missing block groups:		0
- Corrupt block groups:		0
- Missing internal blocks:	0
- Blocks queued for replication:	0
-FSCK ended at Wed Dec 30 16:08:59 GMT 2026 in 98 milliseconds
-
-
-The filesystem under path '/lakehouse' is HEALTHY
