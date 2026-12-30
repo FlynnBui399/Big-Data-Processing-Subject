@@ -1,0 +1,40 @@
+{
+  "batch_id": "20261222T210928_5fad1f2b",
+  "ingest_ts": "2026-12-22T21:09:28+07:00",
+  "start": "2026-12-20",
+  "end": "2026-12-20",
+  "source": "https://cangvuhanghaitphcm.gov.vn/index.aspx?page=shipschedule&cat=3146",
+  "tables": {
+    "tau_den": {
+      "rows": 88,
+      "peak_hour": "07",
+      "peak_count": 8
+    },
+    "tau_roi": {
+      "rows": 65,
+      "peak_hour": "05",
+      "peak_count": 9
+    },
+    "tau_di_chuyen": {
+      "rows": 53,
+      "peak_hour": "14",
+      "peak_count": 8
+    }
+  },
+  "warnings": {
+    "missing_fields": 122
+  },
+  "daily_counts": {
+    "2026-12-20": {
+      "tau_den": 88,
+      "tau_roi": 65,
+      "tau_di_chuyen": 53
+    }
+  },
+  "sha256": {
+    "tau_den.csv": "98281d850f1fcef78663176f20e473be0847b5174c2c4a0227426d57a62dcfa9",
+    "tau_roi.csv": "4248d32c8f57949c95b3b41bfabb734e7e8a7f36064fa0eed672aa5e86dd99a1",
+    "tau_di_chuyen.csv": "947e38cf721a5f81b8144d0febd5da978a158b12b68d4401c9587a2885e7b09e",
+    "_audit.jsonl": "7deb01f5ef5d2bfda57423bfd22dac1357f37055453a240a56c548c749da9edb"
+  }
+}
