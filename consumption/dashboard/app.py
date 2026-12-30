@@ -143,8 +143,8 @@ def main():
         if keyword.strip():
             kw = keyword.strip().upper()
             ship_view = ship_view[
-                ship_view["vessel_name"].fillna("").str.upper().str.contains(kw)
-                | ship_view["call_sign"].fillna("").str.upper().str.contains(kw)
+                ship_view["vessel_name"].fillna("").str.upper().str.contains(kw, regex=False)
+                | ship_view["call_sign"].fillna("").str.upper().str.contains(kw, regex=False)
             ]
 
         cols_show = [

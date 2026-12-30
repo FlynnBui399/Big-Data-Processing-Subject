@@ -57,6 +57,23 @@ class ContextTests(unittest.TestCase):
             self.assertAlmostEqual((extra.actual - extra.pred_gru).abs().mean(),
                                    metrics["results_on_test"]["gru"]["mae"], delta=0.001)
 
+    def test_ship_search_is_literal(self):
+        from streamlit.testing.v1 import AppTest
+        app = AppTest.from_file(str(ROOT / "consumption/dashboard/app.py"), default_timeout=60).run()
+        self.assertFalse(app.exception)
+        # Lịch ngày 20/12 có cả tên tàu chứa dấu cộng và tàu có hô hiệu 5IM765.
+        for keyword, expected in [
+            ("HAI THUAN 06 (", []),
+            ("[", []),
+            ("+", ["MACALLAN 16 + RAUSAN"]),
+            (" hai thuan 06 ", ["HAI THUAN 06"]),
+            ("5im765", ["HAI THUAN 06"]),
+        ]:
+            with self.subTest(keyword=keyword):
+                app.text_input[0].input(keyword).run()
+                self.assertFalse(app.exception)
+                self.assertEqual(app.dataframe[1].value["vessel_name"].tolist(), expected)
+
     def test_dashboard(self):
         from streamlit.testing.v1 import AppTest
         app = AppTest.from_file(str(ROOT / "consumption/dashboard/app.py"), default_timeout=60).run()
