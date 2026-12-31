@@ -5,11 +5,28 @@ tính đồng nhất dữ liệu (cùng batch_id, cùng Silver version và cùng
 """
 
 import json
+import os
 from pathlib import Path
 
 import pandas as pd
 
-DEFAULT_SNAPSHOT_DIR = Path(__file__).resolve().parent / "serving_snapshot"
+DEFAULT_SNAPSHOT_DIR = Path(os.environ.get("SHIP_SNAPSHOT", Path(__file__).resolve().parent / "serving_snapshot"))
+FORECAST_DIR = (DEFAULT_SNAPSHOT_DIR / "forecasts" if "SHIP_SNAPSHOT" in os.environ
+                else Path(__file__).resolve().parent / "forecasting/outputs")
+
+
+def load_context(snapshot_dir=DEFAULT_SNAPSHOT_DIR):
+    report = json.loads((snapshot_dir / "_context.json").read_text())
+    if report["base_application"] != load_metadata(snapshot_dir)["yarn_application_id"]:
+        raise ValueError("Cần chạy lại processing.context cho phiên bản Gold hiện tại.")
+    gold = _read_table("gold_port_context", snapshot_dir)
+    gold["hour_ts"] = pd.to_datetime(gold.hour_ts, utc=True).dt.tz_convert("Asia/Ho_Chi_Minh").dt.tz_localize(None)
+    weather = _read_table("silver_weather_hourly", snapshot_dir)
+    if report["engine"] == "yarn":
+        weather["hour_vn"] = pd.to_datetime(weather.hour_vn, utc=True).dt.tz_convert("Asia/Ho_Chi_Minh").dt.tz_localize(None)
+    notices = _read_table("silver_maritime_notices", snapshot_dir)
+    notices["issued_date"] = pd.to_datetime(notices.issued_date).dt.date
+    return gold.sort_values("hour_ts"), weather, notices, report
 
 
 def load_metadata(snapshot_dir: Path = DEFAULT_SNAPSHOT_DIR) -> dict:

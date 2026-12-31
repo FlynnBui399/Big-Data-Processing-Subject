@@ -1,0 +1,70 @@
+{
+  "features": [
+    "event_count",
+    "hour_sin",
+    "hour_cos",
+    "weekday_sin",
+    "weekday_cos",
+    "lag_24h",
+    "lag_168h",
+    "rolling_mean_24h",
+    "temperature_c",
+    "rain_mm",
+    "wind_kmh",
+    "gust_kmh",
+    "notices_previous_day"
+  ],
+  "epochs": 25,
+  "context": {
+    "engine": "duckdb",
+    "source_sha256": "c66fb0139824bbc34d4efcd6bce1c8743d235b2ff98bd865c1f1aae260bda1d2",
+    "base_application": "application_1798039201612_0010",
+    "weather_rows": 48672,
+    "documents": 100,
+    "hours": 12168,
+    "events": 115636
+  },
+  "series_id": "VUNG_TAU_THI_VAI",
+  "batch_id_base": "20261222T212424_4fff9eb8",
+  "silver_version": 2,
+  "gold_hourly_features_version": 0,
+  "lookback_hours": 24,
+  "warmup_dropped_hours": 168,
+  "splits": {
+    "train": {
+      "start": "2025-08-09 00:00:00",
+      "end": "2026-08-31 23:00:00",
+      "samples": 9312
+    },
+    "val": {
+      "start": "2026-09-01 00:00:00",
+      "end": "2026-10-31 23:00:00",
+      "samples": 1464
+    },
+    "test": {
+      "start": "2026-11-01 00:00:00",
+      "end": "2026-12-20 23:00:00",
+      "samples": 1200
+    }
+  },
+  "thresholds_from_train": {
+    "p90_warn": 3.29,
+    "p95_high": 3.54
+  },
+  "results_on_test": {
+    "gru": {
+      "mae": 1.361,
+      "rmse": 1.7672
+    },
+    "naive_seasonal_168h": {
+      "mae": 1.9292,
+      "rmse": 2.6241
+    },
+    "mae_improvement_pct": 29.45,
+    "rmse_improvement_pct": 32.66
+  },
+  "test_alerts_count": {
+    "warn_or_higher": 64,
+    "high_risk": 24
+  }
+}

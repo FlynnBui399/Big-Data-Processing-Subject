@@ -21,9 +21,9 @@ from sklearn.preprocessing import StandardScaler
 from torch import nn
 from torch.utils.data import DataLoader, TensorDataset
 
-from consumption.serving_client import load_hourly_features, load_metadata
+from consumption.serving_client import FORECAST_DIR, load_hourly_features, load_metadata, load_context
 
-OUTPUT_DIR = Path(__file__).resolve().parent / "outputs"
+OUTPUT_DIR = FORECAST_DIR
 TRAIN_END = pd.Timestamp("2026-08-31 23:00:00")
 VAL_END = pd.Timestamp("2026-10-31 23:00:00")
 LOOKBACK = 24
@@ -99,7 +99,7 @@ def save_forecast_plot(pred_df: pd.DataFrame, series_id: str, p90: float, p95: f
     plt.close(fig)
 
 
-def train_and_evaluate(series_id: str = "VUNG_TAU_THI_VAI", epochs: int = 20):
+def train_and_evaluate(series_id: str = "VUNG_TAU_THI_VAI", epochs: int = 20, context=False):
     torch.manual_seed(42)
     np.random.seed(42)
 
@@ -122,6 +122,14 @@ def train_and_evaluate(series_id: str = "VUNG_TAU_THI_VAI", epochs: int = 20):
         "lag_168h",
         "rolling_mean_24h",
     ]
+
+    if context:
+        port, _, _, report = load_context()
+        extra = ["temperature_c", "rain_mm", "wind_kmh", "gust_kmh", "notices_previous_day"]
+        df = df.merge(port[["hour_ts", *extra]], how="left", on="hour_ts", validate="one_to_one")
+        if df[extra].isna().any().any():
+            raise ValueError("Missing hourly context")
+        feature_cols.extend(extra)
 
     # Fit StandardScaler CHỈ trên tập Train (tránh data leakage).
     train_mask_raw = (df["hour_ts"] <= TRAIN_END) & df["lag_168h"].notna()
@@ -200,14 +208,18 @@ def train_and_evaluate(series_id: str = "VUNG_TAU_THI_VAI", epochs: int = 20):
     )
     pred_df["alert_level"] = pred_df["pred_gru"].apply(lambda v: classify_alert(v, p90, p95))
 
-    pred_csv = OUTPUT_DIR / f"predictions_{series_id.lower()}.csv"
-    plot_png = OUTPUT_DIR / f"forecast_{series_id.lower()}.png"
-    metrics_json = OUTPUT_DIR / f"metrics_{series_id.lower()}.json"
+    key = series_id.lower() + ("_context" if context else "")
+    pred_csv = OUTPUT_DIR / f"predictions_{key}.csv"
+    plot_png = OUTPUT_DIR / f"forecast_{key}.png"
+    metrics_json = OUTPUT_DIR / f"metrics_{key}.json"
 
     pred_df.to_csv(pred_csv, index=False, encoding="utf-8-sig")
     save_forecast_plot(pred_df, series_id, p90, p95, plot_png)
 
     metrics = {
+        "features": feature_cols,
+        "epochs": epochs,
+        "context": report if context else None,
         "series_id": series_id,
         "batch_id_base": meta["batch_id_base"],
         "silver_version": meta["silver_version"],
@@ -239,8 +251,9 @@ def main():
     parser = argparse.ArgumentParser(description="Huấn luyện và đánh giá GRU cơ bản từ bảng Gold.")
     parser.add_argument("--series-id", default="VUNG_TAU_THI_VAI")
     parser.add_argument("--epochs", type=int, default=20)
+    parser.add_argument("--context", action="store_true")
     args = parser.parse_args()
-    train_and_evaluate(series_id=args.series_id, epochs=args.epochs)
+    train_and_evaluate(series_id=args.series_id, epochs=args.epochs, context=args.context)
 
 
 if __name__ == "__main__":

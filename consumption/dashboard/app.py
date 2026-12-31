@@ -14,13 +14,16 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from consumption.serving_client import (
+    DEFAULT_SNAPSHOT_DIR,
+    FORECAST_DIR,
+    load_context,
     load_ingestion_audit,
     load_metadata,
     load_ship_details,
     load_traffic_hourly_route,
 )
 
-FORECAST_OUT = ROOT / "consumption" / "forecasting" / "outputs"
+FORECAST_OUT = FORECAST_DIR
 WEEKDAY_ORDER = ["Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7", "Chủ Nhật"]
 ACTIVITY_LABELS = {"ARRIVAL": "Tàu đến", "DEPARTURE": "Tàu rời", "SHIFTING": "Di chuyển"}
 
@@ -28,7 +31,7 @@ st.set_page_config(page_title="Lakehouse Lịch Tàu TP.HCM", layout="wide")
 
 
 @st.cache_data
-def get_data():
+def get_data(version):
     return (
         load_metadata(),
         load_traffic_hourly_route(),
@@ -38,7 +41,8 @@ def get_data():
 
 
 def main():
-    meta, traffic, details, audit = get_data()
+    meta, traffic, details, audit = get_data((DEFAULT_SNAPSHOT_DIR / "_serving_meta.json").stat().st_mtime_ns)
+    available = (DEFAULT_SNAPSHOT_DIR / "_context.json").exists()
 
     st.title("Phân tích Lịch Tàu Cảng vụ Hàng hải TP.HCM — Tầng Gold Lakehouse")
     st.caption(
@@ -79,8 +83,8 @@ def main():
     c3.metric("Khung giờ cao điểm", peak_hour_text)
     c4.metric("Số tuyến luồng hiển thị", f"{filtered['route_id'].nunique()} / 13")
 
-    tab1, tab2, tab3, tab4 = st.tabs(
-        ["1. Heatmap Giờ × Thứ", "2. Xếp hạng Tuyến luồng", "3. Tra cứu Danh sách Tàu", "4. Dự báo GRU & Giám sát Cập nhật"]
+    tab1, tab2, tab3, tab4, tab5 = st.tabs(
+        ["1. Giờ × Thứ", "2. Tuyến luồng", "3. Danh sách tàu", "4. Dự báo GRU & kiểm toán", "5. Thời tiết & thông báo"]
     )
 
     with tab1:
@@ -151,10 +155,14 @@ def main():
         st.dataframe(ship_view[cols_show].sort_values(["hour_of_day", "vessel_name"]), width="stretch", hide_index=True)
 
     with tab4:
-        st.subheader("Dự báo lưu lượng giờ kế tiếp (GRU cơ bản vs Naive Seasonal 168h)")
+        st.subheader("Dự báo lưu lượng giờ kế tiếp trên tập kiểm tra")
         series_choice = st.selectbox("Chọn chuỗi dự báo", ["VUNG_TAU_THI_VAI", "ALL"])
-        m_path = FORECAST_OUT / f"metrics_{series_choice.lower()}.json"
-        p_path = FORECAST_OUT / f"predictions_{series_choice.lower()}.csv"
+        context = st.toggle("Thêm thời tiết và số thông báo lịch sử", disabled=not available)
+        key = series_choice.lower() + ("_context" if context else "")
+        m_path = FORECAST_OUT / f"metrics_{key}.json"
+        p_path = FORECAST_OUT / f"predictions_{key}.csv"
+        if context:
+            st.caption("Thử nghiệm hồi cứu dùng 24 giờ trước mốc dự báo. Thời tiết và số văn bản đại diện toàn vùng.")
 
         if m_path.is_file() and p_path.is_file():
             m = json.loads(m_path.read_text(encoding="utf-8"))
@@ -188,11 +196,52 @@ def main():
             st.write(f"Top khung giờ dự báo vượt ngưỡng cảnh báo (>= {p90:.1f} tàu/giờ) trong tập Test:")
             st.dataframe(alerts_df, width="stretch", hide_index=True)
         else:
-            st.info(f"Chưa có kết quả dự báo cho `{series_choice}`. Chạy `python -m consumption.forecasting.train_gru --series-id {series_choice}`.")
+            st.info(f"Chạy `python -m consumption.forecasting.train_gru --series-id {series_choice}{' --context' if context else ''}`.")
 
         st.divider()
         st.subheader("Giám sát độ trễ & Lịch sử cập nhật Lakehouse (ship_lakehouse.ingestion_audit)")
         st.dataframe(audit, width="stretch", hide_index=True)
+
+    with tab5:
+        if not available:
+            st.info("Chạy python -m processing.context để bổ sung hai nguồn vào snapshot.")
+            return
+        port, weather, docs, report = load_context()
+        st.subheader("Thời tiết khu vực và lịch tàu toàn cảng")
+        st.caption(f"Áp dụng khoảng ngày đã chọn cho toàn cảng, gồm mọi tuyến và hoạt động · Giờ Việt Nam · {report['engine']}")
+        port = port[port.hour_ts.dt.date.between(start_d, end_d)]
+        docs = docs[docs.issued_date.between(start_d, end_d)]
+        locations = {"VUNG_TAU": "Vũng Tàu", "NHA_BE": "Nhà Bè", "CAI_MEP": "Cái Mép", "SOAI_RAP": "Cửa Soài Rạp"}
+        a, b = st.columns(2)
+        loc = a.selectbox("Điểm tham chiếu", list(locations), format_func=locations.get)
+        fields = {"precipitation": "Mưa (mm)", "wind_speed_10m": "Gió (km/h)", "wind_gusts_10m": "Gió giật (km/h)",
+                  "temperature_2m": "Nhiệt độ (°C)", "relative_humidity_2m": "Độ ẩm (%)",
+                  "pressure_msl": "Áp suất (hPa)", "cloud_cover": "Mây (%)", "wind_direction_10m": "Hướng gió (°)"}
+        field = b.selectbox("Chỉ số theo giờ", list(fields), format_func=fields.get)
+        point = weather[weather.location_id == loc]
+        view = port[["hour_ts", "event_count"]].merge(point, left_on="hour_ts", right_on="hour_vn", validate="1:1")
+        chart = go.Figure()
+        chart.add_scatter(x=view.hour_ts, y=view.event_count, name="Lượt tàu", line_color="#126782")
+        chart.add_scatter(x=view.hour_ts, y=view[field], name=fields[field], yaxis="y2", line_color="#e07a38")
+        chart.update_layout(hovermode="x unified", yaxis_title="Lượt tàu", legend_orientation="h",
+                            yaxis2=dict(title=fields[field], overlaying="y", side="right", showgrid=False))
+        st.plotly_chart(chart, width="stretch")
+        st.caption("Open-Meteo / ECMWF IFS · CC BY 4.0 · Giá trị mô hình tại ô lưới gần điểm tham chiếu.")
+        st.download_button("Tải dữ liệu theo giờ", view.to_csv(index=False).encode("utf-8-sig"), f"{loc}.csv")
+        st.subheader("Thông báo hàng hải theo ngày ban hành")
+        st.caption("Ngày ban hành có thể khác ngày hiệu lực. Xem PDF để xác định tuyến và từng khoảng hạn chế. Danh mục có thể chưa đầy đủ.")
+        term = st.text_input("Tìm số hiệu hoặc tiêu đề").strip()
+        if term:
+            docs = docs[(docs.document_id + " " + docs.source_title).str.contains(term, case=False, regex=False)]
+        if st.checkbox("Chỉ hiện văn bản cần kiểm tra hoặc OCR"):
+            docs = docs[docs.first_page_text == "review_or_ocr"]
+        st.write(f"{len(docs)} văn bản · {docs.issued_date.nunique()} ngày ban hành")
+        st.dataframe(docs.sort_values("issued_date", ascending=False)[
+            ["issued_date", "document_id", "pdf_url", "source_title", "notes", "first_page_text"]],
+            column_config={"issued_date": "Ngày ban hành", "document_id": "Số hiệu",
+                           "pdf_url": st.column_config.LinkColumn("Bản gốc", display_text="Mở PDF"),
+                           "source_title": "Tiêu đề nguồn", "notes": "Ghi chú", "first_page_text": "Trạng thái"},
+            width="stretch", hide_index=True)
 
 
 if __name__ == "__main__":

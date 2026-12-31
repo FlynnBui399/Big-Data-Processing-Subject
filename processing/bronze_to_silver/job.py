@@ -157,8 +157,13 @@ def run_silver_job(
 ):
     """Chạy toàn bộ luồng Bronze -> Silver cho chế độ init (idempotent) hoặc merge (điều chỉnh)."""
     batch_dir = f"{bronze_root.rstrip('/')}/{batch_id}"
-    silver_df = build_silver_dataframe(spark, batch_dir, route_mapping_path).cache()
+    silver_df = build_silver_dataframe(spark, batch_dir, route_mapping_path)
+    return persist_silver(spark, silver_df, batch_id, mode, bronze_root, silver_path, audit_path, register_catalog)
 
+
+def persist_silver(spark, silver_df, batch_id, mode, bronze_root, silver_path, audit_path, register_catalog):
+    """Điểm ghi dùng chung cho job đầy đủ và bảng đã gắn khóa từ terminal."""
+    silver_df = silver_df.cache()
     is_existing = DeltaTable.isDeltaTable(spark, silver_path)
 
     if mode == "init" and not is_existing:
@@ -223,6 +228,9 @@ def run_silver_job(
     result = {
         "operation_type": operation_type,
         "batch_id": batch_id,
+        "silver_path": silver_path,
+        "audit_path": audit_path,
+        "audit_version": int(DeltaTable.forPath(spark, audit_path).history(1).first()["version"]),
         "silver_delta_version": version,
         "silver_rows_after": silver_rows_after,
         "rows_inserted": inserted,
@@ -234,7 +242,7 @@ def run_silver_job(
     return result
 
 
-def parse_args():
+def parse_args(argv=None):
     parser = argparse.ArgumentParser(description="Chạy pipeline Bronze -> Delta Silver.")
     parser.add_argument("--mode", choices=["init", "merge"], required=True)
     parser.add_argument("--batch-id", required=True)
@@ -242,14 +250,14 @@ def parse_args():
     parser.add_argument("--silver-path", default=DEFAULT_SILVER_PATH)
     parser.add_argument("--audit-path", default=DEFAULT_AUDIT_PATH)
     parser.add_argument("--route-mapping", default=DEFAULT_ROUTE_MAPPING)
-    return parser.parse_args()
+    return parser.parse_args(argv)
 
 
-def main():
-    args = parse_args()
+def main(argv=None):
+    args = parse_args(argv)
     spark = get_spark(f"LH03-Silver-{args.mode}-{args.batch_id}")
     try:
-        run_silver_job(
+        return run_silver_job(
             spark=spark,
             mode=args.mode,
             batch_id=args.batch_id,

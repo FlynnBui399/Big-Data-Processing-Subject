@@ -27,7 +27,7 @@ def weekday_label_expr(weekday_col):
     return expr
 
 
-def build_traffic_hourly_route(silver_df: DataFrame, silver_version: int) -> DataFrame:
+def build_traffic_hourly_route(silver_df: DataFrame, silver_version: int | None) -> DataFrame:
     """Tổng hợp số lượt tàu và tổng tải trọng DWT theo giờ, ngày, thứ, tuyến và loại hoạt động."""
     enriched = (
         silver_df.withColumn("hour_ts", F.date_trunc("hour", F.col("event_ts")))
@@ -54,11 +54,11 @@ def build_traffic_hourly_route(silver_df: DataFrame, silver_version: int) -> Dat
             F.avg("dwt").alias("avg_dwt"),
             F.sum("tug_count").alias("total_tug_count"),
         )
-        .withColumn("source_silver_version", F.lit(int(silver_version)).cast("bigint"))
+        .withColumn("source_silver_version", F.lit(silver_version).cast("bigint"))
     )
 
 
-def build_ship_details(silver_df: DataFrame, silver_version: int) -> DataFrame:
+def build_ship_details(silver_df: DataFrame, silver_version: int | None) -> DataFrame:
     """Tạo bảng tra cứu chi tiết tàu phục vụ bộ lọc giờ/tuyến trên Dashboard Streamlit."""
     return silver_df.select(
         "event_key",
@@ -82,5 +82,5 @@ def build_ship_details(silver_df: DataFrame, silver_version: int) -> DataFrame:
         "tug_count",
         "agent",
         "batch_id",
-        F.lit(int(silver_version)).cast("bigint").alias("source_silver_version"),
+        F.lit(silver_version).cast("bigint").alias("source_silver_version"),
     )
