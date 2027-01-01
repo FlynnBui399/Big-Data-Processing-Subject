@@ -1,5 +1,7 @@
 Dataset/*.csv -text whitespace=cr-at-eol
 Dataset/context/** -text whitespace=cr-at-eol
+ingestion/staging/20261222T210729_59facce5/* -text whitespace=cr-at-eol
+ingestion/staging/20261222T210928_5fad1f2b/* -text whitespace=cr-at-eol
 ingestion/staging/20261222T212424_4fff9eb8/* -text whitespace=cr-at-eol
 infra/hadoop/*.sh text eol=lf
 infra/run_pipeline.sh text eol=lf

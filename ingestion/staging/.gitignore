@@ -1,5 +1,17 @@
 *
 !.gitignore
+!/20261222T210729_59facce5/
+!/20261222T210729_59facce5/tau_den.csv
+!/20261222T210729_59facce5/tau_roi.csv
+!/20261222T210729_59facce5/tau_di_chuyen.csv
+!/20261222T210729_59facce5/_manifest.json
+!/20261222T210729_59facce5/_audit.jsonl
+!/20261222T210928_5fad1f2b/
+!/20261222T210928_5fad1f2b/tau_den.csv
+!/20261222T210928_5fad1f2b/tau_roi.csv
+!/20261222T210928_5fad1f2b/tau_di_chuyen.csv
+!/20261222T210928_5fad1f2b/_manifest.json
+!/20261222T210928_5fad1f2b/_audit.jsonl
 !/20261222T212424_4fff9eb8/
 !/20261222T212424_4fff9eb8/tau_den.csv
 !/20261222T212424_4fff9eb8/tau_roi.csv
