@@ -67,4 +67,13 @@ RUN set -eux; \
       "https://repo1.maven.org/maven2/io/delta/delta-storage/${DELTA_VERSION}/delta-storage-${DELTA_VERSION}.jar"; \
     chown -R "$HADOOP_USER:$HADOOP_USER" "$SPARK_HOME"
 
+# Login shells start with a clean environment, including when using /usr/bin/login.
+RUN printf '%s\n' \
+      "export JAVA_HOME=$JAVA_HOME" \
+      "export HADOOP_HOME=$HADOOP_HOME" \
+      "export HADOOP_CONF_DIR=$HADOOP_CONF_DIR" \
+      "export SPARK_HOME=$SPARK_HOME" \
+      'export PATH="$PATH:$SPARK_HOME/bin:$HADOOP_HOME/bin:$HADOOP_HOME/sbin"' \
+      > /etc/profile.d/hadoop.sh
+
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]

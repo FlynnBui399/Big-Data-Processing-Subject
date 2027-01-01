@@ -11,6 +11,7 @@ services:
     profiles: [master]
     command: [master]
     environment:
+      NODE_USER: dinhkhuonghadoop
       PYTHONPATH: /workspace
     ports:
       - "127.0.0.1:9870:9870"
@@ -27,6 +28,8 @@ services:
     hostname: xuanthanh-slave1
     profiles: [slave1]
     command: [worker]
+    environment:
+      NODE_USER: xuanthanhhadoop
     volumes:
       - slave1-data:/hadoop
 
@@ -36,6 +39,8 @@ services:
     hostname: tanphat-slave2
     profiles: [slave2]
     command: [worker]
+    environment:
+      NODE_USER: tanphathadoop
     volumes:
       - slave2-data:/hadoop
 

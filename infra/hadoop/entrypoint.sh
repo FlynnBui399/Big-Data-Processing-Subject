@@ -24,6 +24,10 @@ case "$role" in
     *) echo 'Chọn vai trò master hoặc worker.' >&2; exit 2 ;;
 esac
 
+if [[ -n ${NODE_USER:-} ]] && ! id -u "$NODE_USER" >/dev/null 2>&1; then
+    useradd --create-home --shell /bin/bash "$NODE_USER"
+fi
+
 mkdir -p /hadoop/dfs/{name,data} /hadoop/yarn/{local,logs} /hadoop/tmp
 chown -R "$HADOOP_USER:$HADOOP_USER" /hadoop
 
