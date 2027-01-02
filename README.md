@@ -4,11 +4,11 @@
 
 ## Thành viên thực hiện
 
-| MSSV | Họ và tên | Nút cụm | Phạm vi chính |
-| :---: | :--- | :--- | :--- |
-| `23110035` | **Trần Đình Khương** | `dinhkhuong-master` | Hạ tầng Docker/Hadoop/Spark/HMS, nạp Bronze, Benchmark `1×`–`10×` |
-| `23110052` | **Bùi Trần Tấn Phát** | `tanphat-slave2` | Bronze → Silver (Delta Lake), 4 kiểm chứng ACID, Audit & đối soát |
-| `23110060` | **Trần Huỳnh Xuân Thanh** | `xuanthanh-slave1` | Silver → Gold (12.168h), Serving API, Dashboard Streamlit, dự báo GRU |
+| Họ và tên | Nút cụm | Phạm vi chính |
+| :--- | :--- | :--- |
+| **Trần Đình Khương** | `dinhkhuong-master` | Hạ tầng Docker/Hadoop/Spark/HMS, nạp Bronze, Benchmark `1×`–`10×` |
+| **Bùi Trần Tấn Phát** | `tanphat-slave2` | Bronze → Silver (Delta Lake), 4 kiểm chứng ACID, Audit & đối soát |
+| **Trần Huỳnh Xuân Thanh** | `xuanthanh-slave1` | Silver → Gold (12.168h), Serving API, Dashboard Streamlit, dự báo GRU |
 
 ## Dữ liệu và 5 lớp Lakehouse
 
@@ -44,8 +44,6 @@ Mở `http://localhost:8501`.
 ### 2. Bật cụm 5 container local (1 Master – 2 Slave + Hive Metastore)
 
 ```powershell
-docker network create hadoop-local
-$env:HADOOP_NETWORK = "hadoop-local"
 docker compose -p lakehouse-local -f infra/hadoop/compose.yml --profile master --profile slave1 --profile slave2 up -d --build
 docker compose -p lakehouse-local -f infra/hive/compose.yml up -d --build
 
